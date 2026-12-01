@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il mito della caverna: la filosofia come liberazione — Echi di Sofia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ BASE (coerente con home) ============ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:          #141414;
+    --bg-elevated: #1c1c1c;
+    --bg-soft:     #222222;
+    --border:      #2e2e2e;
+    --border-soft: #242424;
+    --text:        #e6e6e6;
+    --text-muted:  #8a8a8a;
+    --text-dim:    #6a6a6a;
+    --accent:      #d4af37;
+    --accent-soft: rgba(212, 175, 55, 0.12);
+    --radius:      6px;
+    --font-mono:   'JetBrains Mono', monospace;
+    --font-body:   'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  ::selection { background: var(--accent-soft); color: var(--accent); }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ============ READING PROGRESS ============ */
+  .reading-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 100;
+    transition: width 0.05s linear;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+  }
+
+  /* ============ HEADER ============ */
+  header {
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0;
+    background: rgba(20, 20, 20, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 50;
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0; gap: 16px; flex-wrap: wrap;
+  }
+  .logo {
+    font-family: var(--font-mono); font-size: 14px;
+    letter-spacing: 0.5px; color: var(--text);
+  }
+  .logo .num { color: var(--accent); }
+  nav ul {
+    display: flex; gap: 22px; list-style: none;
+    font-family: var(--font-mono); font-size: 13px;
+  }
+  nav a { color: var(--text-muted); transition: color 0.2s; }
+  nav a:hover, nav a.is-active { color: var(--accent); }
+  .header-actions {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 12px;
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--text-muted); padding: 6px 12px;
+    border-radius: var(--radius); transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .icon { width: 24px; height: 24px; stroke-width: 1.75; flex-shrink: 0; display: block; }
+  .icon-sm { width: 16px; height: 16px; stroke-width: 2; }
+
+  /* ============ ARTICLE HEADER ============ */
+  .article { padding: 40px 0 80px; }
+
+  .breadcrumb {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 32px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .breadcrumb a { color: var(--text-muted); transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: var(--border); }
+  .breadcrumb .current { color: var(--text); }
+
+  .article-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+  }
+  .article-cat {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+  .article-meta .dot { color: var(--border); }
+
+  .article-title {
+    font-weight: 300;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+    max-width: 800px;
+  }
+  .article-title em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .article-deck {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .article-author {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, #b8942c 100%);
+    color: #141414;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .author-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .author-role {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ============ COVER ============ */
+  .article-cover {
+    width: 100%;
+    aspect-ratio: 960 / 400;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 60px;
+    background: var(--bg-elevated);
+  }
+  .article-cover svg { width: 100%; height: 100%; display: block; }
+
+  /* ============ ARTICLE LAYOUT (ToC + body) ============ */
+  .article-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  /* --- ToC sticky --- */
+  .article-toc {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+  .toc-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .article-toc ul {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .article-toc a {
+    display: block;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 6px 0 6px 12px;
+    border-left: 2px solid transparent;
+    transition: all 0.2s;
+    line-height: 1.4;
+  }
+  .article-toc a:hover { color: var(--text); }
+  .article-toc a.is-active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: linear-gradient(90deg, var(--accent-soft), transparent 60%);
+  }
+
+  /* --- Prose (tipografia editoriale) --- */
+  .prose {
+    max-width: 680px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  .prose p { margin-bottom: 1.5em; }
+
+  /* Drop cap sul primo paragrafo */
+  .prose > p:first-of-type::first-letter {
+    float: left;
+    font-family: var(--font-mono);
+    font-size: 4.4em;
+    line-height: 0.85;
+    margin: 0.08em 0.14em 0 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Titoli numerati */
+  .prose h2 {
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin: 2.5em 0 1em;
+    padding-top: 0.5em;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .prose h2 .h2-num {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .prose h3 {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 2em 0 0.8em;
+    color: var(--text);
+  }
+
+  /* Link nel testo */
+  .prose a {
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent-soft);
+    transition: border-color 0.2s;
+  }
+  .prose a:hover { border-bottom-color: var(--accent); }
+
+  /* Citazione */
+  .prose blockquote {
+    margin: 2em 0;
+    padding: 4px 0 4px 26px;
+    border-left: 3px solid var(--accent);
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--text);
+    position: relative;
+  }
+  .prose blockquote .quote-author {
+    display: block;
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Liste */
+  .prose ul, .prose ol {
+    margin: 0 0 1.5em;
+    padding-left: 1.4em;
+  }
+  .prose li {
+    margin-bottom: 0.6em;
+    padding-left: 0.4em;
+  }
+  .prose ul li::marker { color: var(--accent); }
+  .prose ol li::marker {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  /* Grassetto e corsivo */
+  .prose strong { font-weight: 600; color: var(--text); }
+  .prose em { font-style: italic; color: var(--accent); }
+
+  /* Callout / box di approfondimento */
+  .callout {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin: 2em 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .callout-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* Divider decorativo */
+  .divider {
+    text-align: center;
+    margin: 3em 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 12px;
+    opacity: 0.6;
+  }
+
+  /* Note a piè di pagina */
+  .prose sup a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 1px 6px;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    text-decoration: none;
+    margin-left: 2px;
+    border-bottom: 1px solid var(--accent);
+  }
+  .prose sup a:hover { background: var(--accent-soft); }
+
+  /* ============ ARTICLE FOOTER ============ */
+  .article-footer {
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .article-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .article-tags a {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: all 0.2s;
+  }
+  .article-tags a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ============ NEXT ARTICLE ============ */
+  .next-article {
+    margin-top: 80px;
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+  }
+  .next-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .next-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all 0.25s;
+  }
+  .next-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .next-card h3 {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+  .next-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .next-arrow {
+    color: var(--accent);
+    font-size: 26px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .next-card:hover .next-arrow { transform: translateX(6px); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .footer-inner {
+    display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center;
+    gap: 20px;
+  }
+  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .article-layout { grid-template-columns: 1fr; gap: 40px; }
+    .article-toc { display: none; }
+    .prose { max-width: 100%; }
+  }
+  @media (max-width: 640px) {
+    .header-inner { justify-content: center; text-align: center; }
+    nav ul { gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .article { padding: 24px 0 60px; }
+    .article-cover { margin-bottom: 40px; }
+    .prose { font-size: 16px; line-height: 1.75; }
+    .prose h2 { font-size: 22px; }
+    .prose blockquote { font-size: 17px; padding-left: 20px; }
+    .next-card { flex-direction: column; align-items: flex-start; text-align: left; }
+    .footer-inner { justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<!-- ============ ARTICLE ============ -->
+<article class="article container">
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb" aria-label="Percorso">
+    <a href="index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="#">Platone</a>
+    <span class="sep">/</span>
+    <span class="current">Il mito della caverna</span>
+  </nav>
+
+  <!-- Meta -->
+  <div class="article-meta">
+    <span class="article-cat">Platone</span>
+    <span class="dot">·</span>
+    <span>12 min di lettura</span>
+    <span class="dot">·</span>
+    <time datetime="2025-11-15">15 novembre 2025</time>
+  </div>
+
+  <!-- Titolo -->
+  <h1 class="article-title">Il mito della caverna: la filosofia come <em>liberazione</em></h1>
+
+  <!-- Deck -->
+  <p class="article-deck">Il celebre racconto di Platone non è solo un'allegoria della conoscenza. È una mappa per capire come usciamo dall'ignoranza — e perché spesso scegliamo di restarci.</p>
+
+  <!-- Autore -->
+  <div class="article-author">
+    <div class="author-avatar">E</div>
+    <div>
+      <div class="author-name">Redazione Echi di Sofia</div>
+      <div class="author-role">Filosofia antica</div>
+    </div>
+  </div>
+
+  <!-- Cover illustrata -->
+  <div class="article-cover">
+    <svg viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="lightGlow" cx="50%" cy="35%" r="50%">
+          <stop offset="0%" stop-color="#d4af37" stop-opacity="0.35"/>
+          <stop offset="60%" stop-color="#d4af37" stop-opacity="0.05"/>
+          <stop offset="100%" stop-color="#1c1c1c" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1c1c1c"/>
+          <stop offset="100%" stop-color="#141414"/>
+        </linearGradient>
+      </defs>
+      <rect width="960" height="400" fill="url(#bgGrad)"/>
+      <circle cx="480" cy="140" r="220" fill="url(#lightGlow)"/>
+      <g stroke="#d4af37" stroke-width="0.8" opacity="0.4">
+        <line x1="480" y1="140" x2="480" y2="30"/>
+        <line x1="480" y1="140" x2="370" y2="45"/>
+        <line x1="480" y1="140" x2="590" y2="45"/>
+        <line x1="480" y1="140" x2="300" y2="90"/>
+        <line x1="480" y1="140" x2="660" y2="90"/>
+        <line x1="480" y1="140" x2="270" y2="160"/>
+        <line x1="480" y1="140" x2="690" y2="160"/>
+        <line x1="480" y1="140" x2="310" y2="230"/>
+        <line x1="480" y1="140" x2="650" y2="230"/>
+      </g>
+      <circle cx="480" cy="140" r="42" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+      <circle cx="480" cy="140" r="30" fill="#d4af37" opacity="0.6"/>
+      <circle cx="480" cy="140" r="60" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.35" stroke-dasharray="3 5"/>
+      <circle cx="480" cy="140" r="90" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.2" stroke-dasharray="2 6"/>
+      <path d="M 0 400 L 0 340 Q 200 300 320 320 Q 400 330 480 310 Q 560 330 640 320 Q 760 300 960 340 L 960 400 Z" fill="#0f0f0f"/>
+      <path d="M 0 400 L 0 340 Q 200 300 320 320 Q 400 330 480 310 Q 560 330 640 320 Q 760 300 960 340 L 960 400 Z" fill="none" stroke="#d4af37" stroke-width="0.5" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <!-- Layout: ToC + Corpo -->
+  <div class="article-layout">
+
+    <!-- ToC -->
+    <aside class="article-toc" aria-label="Indice dell'articolo">
+      <div class="toc-label">In questo articolo</div>
+      <ul>
+        <li><a href="#racconto" class="toc-link">Il racconto</a></li>
+        <li><a href="#livelli" class="toc-link">Tre livelli di lettura</a></li>
+        <li><a href="#oggi" class="toc-link">La caverna oggi</a></li>
+        <li><a href="#che-fare" class="toc-link">Che fare, allora?</a></li>
+      </ul>
+    </aside>
+
+    <!-- Corpo -->
+    <div class="prose" id="articleBody">
+
+      <p>Immagina di essere incatenato in una caverna buia, fin dalla nascita. Il collo bloccato, gli occhi costretti a guardare una parete davanti a te. Dietro le tue spalle, un fuoco. Tra te e il fuoco, un muretto, e sopra il muretto delle statuette che raffigurano uomini, animali, oggetti. Le loro ombre si proiettano sulla parete che hai davanti. Non hai mai visto altro. Non hai mai saputo che esistono le statuette, il fuoco, il muretto. Per te, <em>quelle ombre sono la realtà</em>.</p>
+
+      <p>Questa è la scena che Platone mette in bocca a Socrate nel libro VII della <em>Repubblica</em>. Non è una favola. È una delle immagini più potenti che la filosofia occidentale abbia mai prodotto, e ancora oggi funziona come una radiografia del nostro rapporto con la verità.</p>
+
+      <h2 id="racconto"><span class="h2-num">01</span>Il racconto</h2>
+
+      <p>Uno dei prigionieri viene liberato. Le catene cadono. È costretto a girarsi verso il fuoco: la luce lo acceca, gli fa male. Non capisce. Vorrebbe tornare a guardare le ombre — che almeno conosce, che almeno non fanno male.</p>
+
+      <p>Poi viene trascinato fuori, su per una salita ripida, fino all'uscita della caverna. All'inizio non vede nulla: il sole è troppo. A poco a poco, però, gli occhi si abituano. Prima vede le ombre reali, poi i riflessi nell'acqua, poi le cose stesse, poi il cielo, le stelle, la luna. Infine il sole. E capisce.</p>
+
+      <blockquote>
+        «Alla fine, credo, sarebbe il sole, e non le sue immagini riflesse nell'acqua, quello che riuscirebbe a vedere e a contemplare così com'è in se stesso.»
+        <span class="quote-author">— Platone, Repubblica, VII, 516b</span>
+      </blockquote>
+
+      <p>Ma il racconto non finisce qui. Il prigioniero liberato torna nella caverna. E qui succede la cosa più amara: <strong>non riesce più a vedere le ombre</strong>. I suoi occhi, abituati alla luce, non distinguono più nel buio. Gli altri prigionieri lo deridono. Dicono che è uscito e tornato peggiore di prima. E se provasse a liberarli, a portarli fuori, lo ucciderebbero.</p>
+
+      <div class="callout">
+        <div class="callout-label">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+          </svg>
+          Da ricordare
+        </div>
+        <p>Il mito non è un elogio ingenuo della conoscenza. È il racconto di un <em>prezzo</em>: chi esce dalla caverna perde la comunità che conosceva, e spesso non viene creduto. La filosofia è liberazione, ma anche solitudine.</p>
+      </div>
+
+      <h2 id="livelli"><span class="h2-num">02</span>Tre livelli di lettura</h2>
+
+      <p>Il mito funziona perché può essere letto su almeno tre piani, tutti compresenti:</p>
+
+      <ol>
+        <li><strong>Gnoseologico</strong> — è una teoria della conoscenza. Le ombre sono l'immaginazione, le statuette le credenze sensibili, il fuoco la luce del mondo fisico, il sole l'idea del Bene. Conoscere significa salire: dall'opinione alla scienza, dal sensibile all'intellegibile.</li>
+        <li><strong>Ontologico</strong> — è una teoria dell'essere. Ci sono gradi diversi di realtà: le ombre sono meno reali delle statuette, le statuette meno reali delle idee. Il mondo sensibile è copia imperfetta del mondo intelligibile.</li>
+        <li><strong>Politico</strong> — è una teoria della città. Chi conosce il vero ha il dovere di tornare, anche a costo di essere rifiutato. È la giustificazione del filosofo-re: chi sa non può fuggire dalla responsabilità di guidare.</li>
+      </ol>
+
+      <p>Questi tre livelli non sono alternativi: sono <em>lo stesso movimento</em> visto da tre angolazioni. Uscire dalle ombre, per Platone, significa contemporaneamente conoscere di più, essere più reali, e dover tornare a casa per occuparsi degli altri.</p>
+
+      <h2 id="oggi"><span class="h2-num">03</span>La caverna oggi</h2>
+
+      <p>Quando leggiamo il mito duemilaquattrocento anni dopo, la tentazione è di applicarlo agli altri. Ai «prigionieri» dei social, dell'algoritmo, delle bolle informative. È un esercizio facile e un po' compiaciuto. Ma Platone non sta parlando degli altri: sta parlando di noi, ogni volta che preferiamo la comodità di un'ombra alla fatica di un'uscita.</p>
+
+      <p>Le caverne del presente non sono luoghi fisici. Sono <strong>abitudini cognitive</strong>: le opinioni che non mettiamo mai in discussione, le fonti che non verifichiamo, i giudizi che ripetiamo perché li abbiamo sentiti ripetere. Il mito ci ricorda che la differenza tra il prigioniero e il libero non è l'intelligenza. È la <em>disponibilità a lasciarsi accecare</em> — per un po'.</p>
+
+      <div class="divider">· · ·</div>
+
+      <p>C'è poi un secondo livello, più scomodo. Il mito ci dice anche che <strong>chi sa ha una responsabilità</strong>: tornare. Non restare in alto, non godersi la contemplazione del sole. Chi ha visto di più è chiamato a tornare tra quelli che non hanno visto, sapendo che non sarà creduto. È una delle immagini più alte della responsabilità intellettuale che la filosofia ci abbia lasciato.</p>
+
+      <h2 id="che-fare"><span class="h2-num">04</span>Che fare, allora?</h2>
+
+      <p>Se il mito non è una favola, allora ci riguarda come un compito. Non possiamo uscire dalla caverna una volta per tutte: ogni volta che impariamo qualcosa di nuovo, ogni volta che un'ombra si rivela per quello che è, ricominciamo. La filosofia non è un titolo di studio. È un movimento — accettare di essere accecati, ogni tanto, per vedere meglio.</p>
+
+      <p>Il prigioniero che esce non torna mai uguale. Ma anche la caverna, per lui, non è più la stessa. E forse è questo, alla fine, che Platone ci sta chiedendo: non di essere usciti, ma di essere <em>disposti a uscire</em>. Ogni giorno. Come se fosse la prima volta.</p>
+
+    </div>
+  </div>
+
+  <!-- Tag -->
+  <div class="article-footer">
+    <div class="article-tags">
+      <a href="articoli/platone.html">Platone</a>
+      <a href="#">#Epistemologia</a>
+      <a href="#">#Allegoria</a>
+      <a href=filosofia/antica.html data-i18n=ancientTitle>Filosofia antica</a>
+    </div>
+  </div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container footer-inner">
+    <div>© 2025 Echi di Sofia</div>
+    <div class="footer-links">
+      <a href="#">Chi siamo</a>
+      <a href="#">Dizionario</a>
+      <a href="#">Privacy</a>
+      <a href="#">Lingue: IT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================
+   1. READING PROGRESS BAR
+   ========================================= */
+(function () {
+  const bar = document.getElementById('readingProgress');
+  const article = document.querySelector('.article');
+  if (!bar || !article) return;
+
+  let ticking = false;
+
+  function update() {
+    const rect = article.getBoundingClientRect();
+    const articleTop = rect.top + window.scrollY;
+    const articleHeight = rect.height;
+    const viewport = window.innerHeight;
+    const scrolled = window.scrollY - articleTop;
+    const max = articleHeight - viewport;
+    const percent = Math.max(0, Math.min(100, (scrolled / max) * 100));
+    bar.style.width = percent + '%';
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', update);
+  update();
+})();
+
+/* =========================================
+   2. ToC ATTIVO (highlight del titolo corrente)
+   ========================================= */
+(function () {
+  const links = document.querySelectorAll('.toc-link');
+  const headings = document.querySelectorAll('.prose h2[id]');
+  if (!links.length || !headings.length) return;
+
+  const map = {};
+  links.forEach(l => {
+    const id = l.getAttribute('href').slice(1);
+    map[id] = l;
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = entry.target.id;
+      const link = map[id];
+      if (!link) return;
+
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('is-active'));
+        link.classList.add('is-active');
+      }
+    });
+  }, {
+    rootMargin: '-100px 0px -70% 0px',
+    threshold: 0
+  });
+
+  headings.forEach(h => observer.observe(h));
+})();
+</script>
+
+</body>
+</html>
