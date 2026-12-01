@@ -1,1 +1,1002 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echi di Sofia — Filosofia accessibile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Link all'articolo -->
+<a href="articoli/il-mito-della-caverna.html">Il mito della caverna</a>
+<style>
+  /* ---------- RESET & VARIABILI ---------- */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:          #141414;
+    --bg-elevated: #1c1c1c;
+    --bg-soft:     #222222;
+    --border:      #2e2e2e;
+    --text:        #e6e6e6;
+    --text-muted:  #8a8a8a;
+    --accent:      #d4af37;
+    --accent-soft: rgba(212, 175, 55, 0.12);
+    --radius:      6px;
+    --font-mono:   'JetBrains Mono', monospace;
+    --font-body:   'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header {
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(20, 20, 20, 0.9);
+    backdrop-filter: blur(8px);
+    z-index: 10;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: var(--text);
+  }
+  .logo .num { color: var(--accent); }
+
+  nav ul {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  nav a {
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* =========================================
+     HERO — con illustrazione di sfondo
+     ========================================= */
+  .hero {
+    padding: 120px 0 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Alone dorato — dietro a tutto */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(212, 175, 55, 0.09), transparent 70%),
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(212, 175, 55, 0.04), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Illustrazione civetta — watermark centrato */
+  .hero-illustration {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(85%, 640px);
+    color: var(--accent);
+    opacity: 0.14;
+    pointer-events: none;
+    z-index: 0;
+    filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.15));
+  }
+  .hero-illustration svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Contenuto testuale sopra l'illustrazione */
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-quote {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.25;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero p {
+    max-width: 560px;
+    margin: 0 auto 40px;
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #141414;
+    border: none;
+    padding: 13px 26px;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 13px 26px;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ---------- SECTION ---------- */
+  .section {
+    padding: 70px 0;
+    border-top: 1px solid var(--border);
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .section-title {
+    text-align: center;
+    font-weight: 400;
+    font-size: 22px;
+    margin-bottom: 40px;
+    color: var(--text);
+  }
+
+  /* ---------- DILEMMA ---------- */
+  .dilemma-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 40px 30px;
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto;
+    transition: border-color 0.3s;
+  }
+  .dilemma-card:hover { border-left-color: #f0d060; }
+  .dilemma-card .dilemma-icon {
+    font-size: 24px;
+    margin-bottom: 14px;
+    display: block;
+    color: var(--accent);
+  }
+  .dilemma-question {
+    font-size: 19px;
+    font-style: italic;
+    margin-bottom: 24px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .dilemma-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- CARDS ---------- */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 22px;
+    transition: all 0.25s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    background: var(--bg-soft);
+  }
+  .card-icon {
+    font-size: 22px;
+    color: var(--accent);
+  }
+  .card h3 {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* ---------- READINGS ---------- */
+  .readings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .reading-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    transition: border-color 0.25s;
+  }
+  .reading-card:hover { border-color: var(--accent); }
+  .reading-card h4 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .reading-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .reading-card li::before {
+    content: "› ";
+    color: var(--accent);
+    margin-right: 4px;
+  }
+  .reading-card li:hover { color: var(--text); cursor: pointer; }
+
+  /* ---------- NEWSLETTER ---------- */
+  .newsletter {
+    text-align: center;
+    padding: 60px 30px;
+    background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.04));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .newsletter p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 22px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.5px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    max-width: 440px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+    transition: border-color 0.2s;
+  }
+  .newsletter-form:focus-within { border-color: var(--accent); }
+  .newsletter-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 14px 18px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+  }
+  .newsletter-form input::placeholder { color: var(--text-muted); }
+  .newsletter-form button {
+    background: var(--accent);
+    color: #141414;
+    border: none;
+    padding: 0 24px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+  }
+  .newsletter-form button:hover { background: #f0d060; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 640px) {
+    .header-inner { justify-content: center; text-align: center; }
+    nav ul { gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .hero { padding: 80px 0 70px; }
+    .hero-illustration {
+      width: 120%;
+      opacity: 0.1;
+    }
+    .section { padding: 50px 0; }
+    .dilemma-card { padding: 30px 20px; }
+    .footer-inner { justify-content: center; text-align: center; }
+  }
+  /* =========================================
+   MICRO-ANIMAZIONI — Scroll reveal
+   ========================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Ritardo a cascata per le card dentro una griglia */
+.cards-grid .reveal:nth-child(1),
+.readings-grid .reveal:nth-child(1) { transition-delay: 0.05s; }
+.cards-grid .reveal:nth-child(2),
+.readings-grid .reveal:nth-child(2) { transition-delay: 0.15s; }
+.cards-grid .reveal:nth-child(3),
+.readings-grid .reveal:nth-child(3) { transition-delay: 0.25s; }
+
+/* Parallax civetta — solo desktop, rispetta prefers-reduced-motion */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero-illustration {
+    transition: transform 0.1s linear;
+    will-change: transform;
+  }
+}
+
+/* =========================================
+   DILEMMA INTERATTIVO
+   ========================================= */
+.dilemma-choices {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.dilemma-choice {
+  flex: 1;
+  min-width: 130px;
+  max-width: 200px;
+  padding: 16px 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+.dilemma-choice:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+.dilemma-choice .choice-label {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.dilemma-choice .choice-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+.dilemma-choice.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.dilemma-choice:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.dilemma-choice.is-selected:disabled { opacity: 1; }
+
+/* Risultato / citazione dopo la scelta */
+.dilemma-result {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border);
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.4s ease, max-height 0.5s ease, margin 0.4s ease, padding 0.4s ease;
+}
+.dilemma-result.is-visible {
+  opacity: 1;
+  max-height: 200px;
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.dilemma-result .result-quote {
+  display: block;
+  color: var(--accent);
+  font-style: italic;
+  font-family: var(--font-body);
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+.dilemma-result .result-author {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Piccolo "pop" sui numeri del contatore quando cambiano */
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.15); color: var(--accent); }
+  100% { transform: scale(1); }
+}
+.choice-count.pop { animation: pop 0.35s ease; }
+/* =========================================
+   ICONE SVG — utility
+   ========================================= */
+.icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+  display: block;
+}
+.icon-sm { width: 16px; height: 16px; stroke-width: 2; }
+.icon-lg { width: 32px; height: 32px; stroke-width: 1.5; }
+
+/* Bottone con icona (Cerca) */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Icona dentro le card esplorative */
+.card-icon {
+  color: var(--accent);
+  display: inline-flex;
+  margin-bottom: 4px;
+}
+.card-icon .icon { width: 26px; height: 26px; }
+
+/* Icona del dilemma (bilanciamento, centrata) */
+.dilemma-icon {
+  color: var(--accent);
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+/* Section-label con icona (newsletter) */
+.section-label.has-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+</style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><span class="num">[0]</span> Echi di Sofia</div>
+      <nav>
+        <ul>
+          <li><a href="#">Esplora</a></li>
+          <li><a href="#">Leggi</a></li>
+          <li><a href="#">Sperimenta</a></li>
+          <li><a href="#">Strumenti</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+     <button class="btn-ghost">
+  <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+       aria-hidden="true">
+    <circle cx="11" cy="11" r="8"/>
+    <path d="m21 21-4.3-4.3"/>
+  </svg>
+  Cerca
+</button>
+        <button class="btn-ghost">IT</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO con civetta ============ -->
+    <section class="hero">
+      <!-- Illustrazione civetta di Minerva -->
+      <div class="hero-illustration" aria-hidden="true">
+        <svg viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg"
+             fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round">
+
+          <!-- Costellazione decorativa (angoli) -->
+          <g opacity="0.7">
+            <circle cx="30" cy="80" r="2" fill="currentColor" stroke="none"/>
+            <circle cx="370" cy="120" r="2" fill="currentColor" stroke="none"/>
+            <circle cx="50" cy="450" r="1.5" fill="currentColor" stroke="none"/>
+            <circle cx="360" cy="420" r="1.5" fill="currentColor" stroke="none"/>
+            <line x1="30" y1="80" x2="70" y2="60" opacity="0.4" stroke-dasharray="2 4"/>
+            <line x1="370" y1="120" x2="330" y2="100" opacity="0.4" stroke-dasharray="2 4"/>
+            <line x1="50" y1="450" x2="90" y2="440" opacity="0.4" stroke-dasharray="2 4"/>
+          </g>
+
+          <!-- Ciuffi auricolari -->
+          <path d="M 140 85 Q 115 50 100 25 L 150 75"/>
+          <path d="M 260 85 Q 285 50 300 25 L 250 75"/>
+
+          <!-- Testa -->
+          <ellipse cx="200" cy="155" rx="95" ry="90"/>
+
+          <!-- Occhi -->
+          <circle cx="160" cy="140" r="40"/>
+          <circle cx="240" cy="140" r="40"/>
+          <circle cx="160" cy="140" r="14"/>
+          <circle cx="240" cy="140" r="14"/>
+          <circle cx="155" cy="135" r="3" fill="currentColor" stroke="none"/>
+          <circle cx="235" cy="135" r="3" fill="currentColor" stroke="none"/>
+
+          <!-- Becco -->
+          <path d="M 200 180 L 186 208 L 200 218 L 214 208 Z"/>
+
+          <!-- Corpo -->
+          <path d="M 200 245 Q 120 285 105 430 Q 110 480 200 490 Q 290 480 295 430 Q 280 285 200 245"/>
+
+          <!-- Piume del petto (archetti) -->
+          <g opacity="0.6">
+            <path d="M 122 320 Q 142 305 162 320 Q 182 305 202 320 Q 222 305 242 320 Q 262 305 278 320"/>
+            <path d="M 115 365 Q 135 350 155 365 Q 175 350 195 365 Q 215 350 235 365 Q 255 350 285 365"/>
+            <path d="M 112 410 Q 132 395 152 410 Q 172 395 192 410 Q 212 395 232 410 Q 252 395 288 410"/>
+          </g>
+
+          <!-- Zampe -->
+          <g opacity="0.7">
+            <path d="M 175 490 L 175 515 M 165 515 L 185 515 M 170 515 L 168 525 M 180 515 L 182 525"/>
+            <path d="M 225 490 L 225 515 M 215 515 L 235 515 M 220 515 L 218 525 M 230 515 L 232 525"/>
+          </g>
+
+          <!-- Ramo -->
+          <path d="M 120 517 Q 200 530 280 517" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <!-- Contenuto -->
+      <div class="hero-content container">
+        <div class="hero-quote">Conosci te stesso — Socrate</div>
+        <h1>La filosofia raccontata in modo <em>chiaro</em>,<br>interattivo e accessibile a tutti.</h1>
+        <p>Un percorso guidato attraverso i pensieri, i dilemmi e le domande che hanno attraversato l'umanità.</p>
+        <div class="hero-actions">
+          <button class="btn-primary">Inizia il percorso guidato</button>
+          <button class="btn-outline">Esplora l'Atlante</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DILEMMA ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="dilemma-card reveal">
+<div class="dilemma-icon" aria-hidden="true">
+  <svg class="icon icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+    <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+    <path d="M7 21h10"/>
+    <path d="M12 3v18"/>
+    <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+  </svg>
+</div>
+  <div class="section-label">Il dilemma di oggi</div>
+  <p class="dilemma-question">"Sacrificheresti una persona per salvarne cinque?"</p>
+
+  <!-- Stato iniziale: solo il bottone "Cosa faresti tu?" -->
+  <div class="dilemma-actions" id="dilemma-intro">
+    <button class="btn-primary" id="dilemma-start">Cosa faresti tu?</button>
+    <button class="btn-outline">Scopri i 16 paradossi →</button>
+  </div>
+
+  <!-- Stato 2: scelta (nascosta all'inizio) -->
+  <div class="dilemma-choices" id="dilemma-choices" hidden>
+    <button class="dilemma-choice" data-choice="yes">
+      <span class="choice-label">Sì, lo farei</span>
+      <span class="choice-meta"><span class="choice-count" data-count="yes">1.247</span> persone</span>
+    </button>
+    <button class="dilemma-choice" data-choice="no">
+      <span class="choice-label">No, mai</span>
+      <span class="choice-meta"><span class="choice-count" data-count="no">892</span> persone</span>
+    </button>
+  </div>
+
+  <!-- Stato 3: risultato (nascosto all'inizio) -->
+  <div class="dilemma-result" id="dilemma-result">
+    <span class="result-quote" id="result-quote"></span>
+    <span class="result-author" id="result-author"></span>
+  </div>
+</div>
+    </section>
+
+    <!-- ============ ESPLORA ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-label">Come vuoi esplorare?</div>
+        <h2 class="section-title">Scegli il tuo percorso</h2>
+        <div class="cards-grid">
+          <div class="card">
+         <div class="card-icon" aria-hidden="true">
+  <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 22h14"/>
+    <path d="M5 2h14"/>
+    <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/>
+    <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>
+  </svg>
+</div>
+            <h3>Per Epoca</h3>
+            <p>Dall'antichità ai giorni nostri, un viaggio nel tempo attraverso il pensiero.</p>
+          </div>
+          <div class="card">
+          <div class="card-icon" aria-hidden="true">
+  <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>
+  </svg>
+</div>
+            <h3>Per Tema</h3>
+            <p>Etica, logica, metafisica, politica: esplora per grandi interrogativi.</p>
+          </div>
+          <div class="card">
+           <div class="card-icon" aria-hidden="true">
+  <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="3" x2="21" y1="22" y2="22"/>
+    <line x1="6" x2="6" y1="18" y2="11"/>
+    <line x1="10" x2="10" y1="18" y2="11"/>
+    <line x1="14" x2="14" y1="18" y2="11"/>
+    <line x1="18" x2="18" y1="18" y2="11"/>
+    <polygon points="12 2 20 7 4 7"/>
+  </svg>
+</div>
+            <h3>Per Scuola</h3>
+            <p>Stoicismo, esistenzialismo, idealismo: le correnti che hanno segnato la storia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LETTURE ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-label">Letture in evidenza</div>
+        <h2 class="section-title">Da dove iniziare oggi</h2>
+        <div class="readings-grid">
+          <div class="reading-card">
+            <h4>Dialogo impossibile</h4>
+            <ul>
+              <li>Platone vs Nietzsche: cos'è la verità?</li>
+              <li>Kant vs Hume: la conoscenza è possibile?</li>
+              <li>→ Leggi il confronto</li>
+            </ul>
+          </div>
+          <div class="reading-card">
+            <h4>Ultimi articoli</h4>
+            <ul>
+              <li>Cos'è davvero lo stoicismo</li>
+              <li>Il mito della caverna oggi</li>
+              <li>Introduzione a Kant</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="newsletter">
+        <div class="section-label has-icon">
+  <svg class="icon icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+       aria-hidden="true">
+    <rect width="20" height="16" x="2" y="4" rx="2"/>
+    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+  </svg>
+  Filosofia in posta
+</div>
+          <p>Una riflessione filosofica ogni domenica mattina.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='✓ Fatto!';">
+            <input type="email" placeholder="La tua email…" required>
+            <button type="submit">Iscriviti</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2025 Echi di Sofia</div>
+      <div class="footer-links">
+        <a href="#">Chi siamo</a>
+        <a href="#">Dizionario</a>
+        <a href="#">Privacy</a>
+        <a href="#">Lingue: IT</a>
+      </div>
+    </div>
+  </footer>
+<script>
+/* =========================================
+   1. SCROLL REVEAL (IntersectionObserver)
+   ========================================= */
+(function () {
+  // Se l'utente preferisce ridurre le animazioni, mostra tutto subito
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Seleziona tutti gli elementi da animare
+  const targets = document.querySelectorAll(
+    '.hero-content, .section-label, .section-title, .dilemma-card, .card, .reading-card, .newsletter'
+  );
+
+  if (reduceMotion) {
+    targets.forEach(el => el.classList.add('reveal', 'is-visible'));
+    return;
+  }
+
+  targets.forEach(el => el.classList.add('reveal'));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target); // anima solo una volta
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -60px 0px'
+  });
+
+  targets.forEach(el => observer.observe(el));
+})();
+
+/* =========================================
+   2. PARALLAX CIVETTA (solo desktop)
+   ========================================= */
+(function () {
+  const owl = document.querySelector('.hero-illustration');
+  const hero = document.querySelector('.hero');
+  if (!owl || !hero) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.matchMedia('(max-width: 767px)').matches;
+  if (reduceMotion || isMobile) return;
+
+  let ticking = false;
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const rect = hero.getBoundingClientRect();
+        // Progress: 0 quando l'hero è in cima, 1 quando è scrollato di un'altezza hero
+        const progress = Math.min(Math.max(-rect.top / rect.height, 0), 1);
+        const offset = progress * -40; // si muove di max -40px verso l'alto
+        owl.style.transform = `translate(-50%, calc(-50% + ${offset}px))`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+
+/* =========================================
+   3. DILEMMA INTERATTIVO
+   ========================================= */
+(function () {
+  const startBtn  = document.getElementById('dilemma-start');
+  const intro     = document.getElementById('dilemma-intro');
+  const choices   = document.getElementById('dilemma-choices');
+  const result    = document.getElementById('dilemma-result');
+  const resultQ   = document.getElementById('result-quote');
+  const resultA   = document.getElementById('result-author');
+  if (!startBtn || !choices || !result) return;
+
+  // Contatori "di partenza" (finti, poi incrementati dalla scelta)
+  const counts = { yes: 1247, no: 892 };
+
+  // Citazioni per ogni scelta
+  const quotes = {
+    yes: {
+      quote: "«L'utilità è il criterio della moralità: massimizzare il bene per il maggior numero.»",
+      author: "— Jeremy Bentham, utilitarismo"
+    },
+    no: {
+      quote: "«Agisci in modo da trattare l'umanità, in te e negli altri, sempre anche come fine, mai solo come mezzo.»",
+      author: "— Immanuel Kant, imperativo categorico"
+    }
+  };
+
+  // STEP 1 → mostra le scelte
+  startBtn.addEventListener('click', () => {
+    intro.hidden = true;
+    choices.hidden = false;
+    // piccola animazione di ingresso
+    choices.querySelectorAll('.dilemma-choice').forEach((btn, i) => {
+      btn.style.opacity = '0';
+      btn.style.transform = 'translateY(10px)';
+      setTimeout(() => {
+        btn.style.transition = 'opacity 0.4s ease, transform 0.4s ease, border-color 0.2s, color 0.2s';
+        btn.style.opacity = '1';
+        btn.style.transform = 'translateY(0)';
+      }, i * 100);
+    });
+  });
+
+  // STEP 2 → gestisci la scelta
+  choices.addEventListener('click', (e) => {
+    const btn = e.target.closest('.dilemma-choice');
+    if (!btn || btn.disabled) return;
+    const choice = btn.dataset.choice;
+    if (!quotes[choice]) return;
+
+    // Aggiorna il contatore della scelta
+    counts[choice] += 1;
+    const countEl = btn.querySelector('.choice-count');
+    countEl.textContent = counts[choice].toLocaleString('it-IT');
+    countEl.classList.add('pop');
+    setTimeout(() => countEl.classList.remove('pop'), 400);
+
+    // Marca la scelta e disabilita tutto
+    btn.classList.add('is-selected');
+    choices.querySelectorAll('.dilemma-choice').forEach(b => b.disabled = true);
+
+    // Mostra la citazione coerente
+    resultQ.textContent = quotes[choice].quote;
+    resultA.textContent = quotes[choice].author;
+    result.classList.add('is-visible');
+
+    // Scroll morbido per mostrare il risultato se è fuori vista
+    setTimeout(() => {
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 200);
+  });
+})();
+</script>
+</body>
+</html>
 
