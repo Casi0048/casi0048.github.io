@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quello che credi di sapere — Echi di Sofia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ BASE ============ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:          #141414;
+    --bg-elevated: #1c1c1c;
+    --bg-soft:     #222222;
+    --border:      #2e2e2e;
+    --border-soft: #242424;
+    --text:        #e6e6e6;
+    --text-muted:  #8a8a8a;
+    --text-dim:    #6a6a6a;
+    --accent:      #d4af37;
+    --accent-soft: rgba(212, 175, 55, 0.12);
+    --radius:      6px;
+    --font-mono:   'JetBrains Mono', monospace;
+    --font-body:   'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  ::selection { background: var(--accent-soft); color: var(--accent); }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ============ READING PROGRESS ============ */
+  .reading-progress {
+    position: fixed; top: 0; left: 0;
+    height: 2px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), #f0d060);
+    z-index: 100;
+    transition: width 0.05s linear;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+  }
+
+  /* ============ HEADER ============ */
+  header {
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0;
+    background: rgba(20, 20, 20, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 50;
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0; gap: 16px; flex-wrap: wrap;
+  }
+  .logo {
+    font-family: var(--font-mono); font-size: 14px;
+    letter-spacing: 0.5px; color: var(--text);
+  }
+  .logo .num { color: var(--accent); }
+  nav ul {
+    display: flex; gap: 22px; list-style: none;
+    font-family: var(--font-mono); font-size: 13px;
+  }
+  nav a { color: var(--text-muted); transition: color 0.2s; }
+  nav a:hover, nav a.is-active { color: var(--accent); }
+  .header-actions {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 12px;
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--text-muted); padding: 6px 12px;
+    border-radius: var(--radius); transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .icon { width: 24px; height: 24px; stroke-width: 1.75; flex-shrink: 0; display: block; }
+  .icon-sm { width: 16px; height: 16px; stroke-width: 2; }
+
+  /* ============ ARTICLE ============ */
+  .article { padding: 40px 0 80px; }
+
+  .breadcrumb {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 32px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .breadcrumb a { color: var(--text-muted); transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: var(--border); }
+  .breadcrumb .current { color: var(--text); }
+
+  .article-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+  }
+  .article-cat {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+  .article-meta .dot { color: var(--border); }
+
+  .article-title {
+    font-weight: 300;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+    max-width: 800px;
+  }
+  .article-title em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .article-deck {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .article-author {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, #b8942c 100%);
+    color: #141414;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .author-name {
+    font-size: 14px; font-weight: 500;
+    color: var(--text); margin-bottom: 2px;
+  }
+  .author-role {
+    font-family: var(--font-mono);
+    font-size: 11px; color: var(--text-dim);
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+
+  /* ============ COVER ANIMATA (rete di conoscenza) ============ */
+  .article-cover {
+    width: 100%;
+    aspect-ratio: 960 / 400;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 60px;
+    background: var(--bg-elevated);
+    position: relative;
+  }
+  .article-cover svg { width: 100%; height: 100%; display: block; }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50%      { opacity: 1;   transform: scale(1.04); }
+  }
+  @keyframes travel {
+    from { stroke-dashoffset: 0; }
+    to   { stroke-dashoffset: -100; }
+  }
+  @keyframes nodePulse {
+    0%, 100% { opacity: 0.85; r: 6; }
+    50%      { opacity: 1;    r: 8; }
+  }
+  @keyframes nodePulseCenter {
+    0%, 100% { opacity: 0.85; r: 9; }
+    50%      { opacity: 1;    r: 11; }
+  }
+  @keyframes dimmer {
+    0%, 100% { opacity: 0.5; }
+    50%      { opacity: 0.8; }
+  }
+
+  .cover-glow    { animation: breathe 6s ease-in-out infinite; transform-origin: 480px 200px; }
+  .cover-travel  { stroke-dasharray: 3 97; animation: travel 5s linear infinite; }
+  .cover-travel-1 { animation-delay: 0s; }
+  .cover-travel-2 { animation-delay: -1.6s; }
+  .cover-travel-3 { animation-delay: -3.2s; }
+  .cover-travel-4 { animation-delay: -0.8s; }
+  .cover-node-1  { animation: nodePulse 3s ease-in-out infinite; }
+  .cover-node-2  { animation: nodePulse 3s ease-in-out infinite; animation-delay: 0.5s; }
+  .cover-node-3  { animation: nodePulse 3s ease-in-out infinite; animation-delay: 1s; }
+  .cover-node-c  { animation: nodePulseCenter 4s ease-in-out infinite; }
+  .cover-dim     { animation: dimmer 5s ease-in-out infinite; }
+
+  /* ============ LAYOUT ============ */
+  .article-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .article-toc {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+  .toc-label {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 16px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .article-toc ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .article-toc a {
+    display: block; font-size: 13px;
+    color: var(--text-muted);
+    padding: 6px 0 6px 12px;
+    border-left: 2px solid transparent;
+    transition: all 0.2s; line-height: 1.4;
+  }
+  .article-toc a:hover { color: var(--text); }
+  .article-toc a.is-active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: linear-gradient(90deg, var(--accent-soft), transparent 60%);
+  }
+
+  /* ============ PROSE ============ */
+  .prose {
+    max-width: 680px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text);
+  }
+  .prose p { margin-bottom: 1.5em; }
+
+  .prose > p:first-of-type::first-letter {
+    float: left;
+    font-family: var(--font-mono);
+    font-size: 4.4em;
+    line-height: 0.85;
+    margin: 0.08em 0.14em 0 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .prose h2 {
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin: 2.5em 0 1em;
+    padding-top: 0.5em;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    display: flex; align-items: baseline; gap: 14px;
+  }
+  .prose h2 .h2-num {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .prose h3 {
+    font-size: 19px; font-weight: 600;
+    margin: 2em 0 0.8em; color: var(--text);
+  }
+
+  .prose a {
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent-soft);
+    transition: border-color 0.2s;
+  }
+  .prose a:hover { border-bottom-color: var(--accent); }
+
+  .prose blockquote {
+    margin: 2em 0;
+    padding: 4px 0 4px 26px;
+    border-left: 3px solid var(--accent);
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--text);
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .prose blockquote:hover { border-left-color: #f0d060; }
+  .prose blockquote .quote-author {
+    display: block;
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px; font-style: normal;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .prose ul, .prose ol { margin: 0 0 1.5em; padding-left: 1.4em; }
+  .prose li { margin-bottom: 0.6em; padding-left: 0.4em; }
+  .prose ul li::marker { color: var(--accent); }
+  .prose ol li::marker {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .prose strong { font-weight: 600; color: var(--text); }
+  .prose em { font-style: italic; color: var(--accent); }
+
+  /* Callout */
+  .callout {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin: 2em 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .callout-label {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* Divider */
+  .divider {
+    text-align: center;
+    margin: 3em 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 12px;
+    opacity: 0.6;
+  }
+  .divider span { animation: dimmer 3s ease-in-out infinite; }
+  .divider span:nth-child(2) { animation-delay: 0.3s; }
+  .divider span:nth-child(3) { animation-delay: 0.6s; }
+
+  /* Pull quote grande */
+  .pull-quote {
+    margin: 3.5em 0;
+    padding: 32px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 300;
+    line-height: 1.35;
+    letter-spacing: -0.3px;
+    color: var(--text);
+    font-style: italic;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pull-quote.is-visible { opacity: 1; transform: translateY(0); }
+  .pull-quote em { color: var(--accent); font-style: italic; }
+  .pull-quote::before,
+  .pull-quote::after {
+    content: "«";
+    position: absolute;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.35;
+    font-family: Georgia, serif;
+  }
+  .pull-quote::before { top: 8px; left: -8px; }
+  .pull-quote::after  { content: "»"; bottom: -8px; right: -8px; }
+  .pull-quote .pull-author {
+    display: block;
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Tabella JTB (definizione della conoscenza) */
+  .jtb-table {
+    width: 100%;
+    margin: 2em 0;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .jtb-table th {
+    text-align: left;
+    padding: 14px 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .jtb-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--text);
+    vertical-align: top;
+  }
+  .jtb-table tr:last-child td { border-bottom: none; }
+  .jtb-table td:first-child {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-weight: 700;
+    width: 40%;
+  }
+  .jtb-table td:nth-child(2) {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* Note */
+  .prose sup a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 1px 6px;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    text-decoration: none;
+    margin-left: 2px;
+  }
+  .prose sup a:hover { background: var(--accent-soft); }
+
+  /* ============ MICRO-ANIMAZIONI SCROLL ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  .stagger-list li {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .stagger-list.is-visible li { opacity: 1; transform: translateY(0); }
+  .stagger-list.is-visible li:nth-child(1) { transition-delay: 0.05s; }
+  .stagger-list.is-visible li:nth-child(2) { transition-delay: 0.15s; }
+  .stagger-list.is-visible li:nth-child(3) { transition-delay: 0.25s; }
+  .stagger-list.is-visible li:nth-child(4) { transition-delay: 0.35s; }
+  .stagger-list.is-visible li:nth-child(5) { transition-delay: 0.45s; }
+
+  /* ============ FOOTER ARTICOLO ============ */
+  .article-footer {
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .article-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .article-tags a {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: all 0.2s;
+  }
+  .article-tags a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ============ CASI LIMITE (interattivo) ============ */
+  .thought-box {
+    margin-top: 60px;
+    padding: 36px 32px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    position: relative;
+    overflow: hidden;
+  }
+  .thought-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 0% 0%, var(--accent-soft), transparent 70%);
+    pointer-events: none;
+  }
+  .thought-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 8px;
+    position: relative;
+  }
+  .thought-title {
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+    margin-bottom: 14px;
+    color: var(--text);
+    line-height: 1.3;
+    transition: opacity 0.4s ease;
+    position: relative;
+  }
+  .thought-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    transition: opacity 0.4s ease;
+    position: relative;
+  }
+  .thought-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    transition: opacity 0.4s ease;
+    position: relative;
+  }
+  .thought-title.is-changing,
+  .thought-text.is-changing,
+  .thought-tag.is-changing { opacity: 0; }
+
+  .thought-btn {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .thought-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .thought-btn svg {
+    width: 14px; height: 14px;
+    transition: transform 0.4s ease;
+  }
+  .thought-btn:hover svg { transform: rotate(180deg); }
+
+  .thought-counter {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    margin-left: auto;
+    position: relative;
+    align-self: center;
+  }
+  .thought-btn-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  /* Continua a leggere */
+  .next-article {
+    margin-top: 80px;
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+  }
+  .next-label {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .next-card {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+    padding: 28px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all 0.25s;
+  }
+  .next-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .next-card h3 {
+    font-size: 20px; font-weight: 500;
+    color: var(--text); margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+  .next-card p { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+  .next-arrow {
+    color: var(--accent);
+    font-size: 26px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .next-card:hover .next-arrow { transform: translateX(6px); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .footer-inner {
+    display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center;
+    gap: 20px;
+  }
+  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .article-layout { grid-template-columns: 1fr; gap: 40px; }
+    .article-toc { display: none; }
+    .prose { max-width: 100%; }
+  }
+  @media (max-width: 640px) {
+    .header-inner { justify-content: center; text-align: center; }
+    nav ul { gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .article { padding: 24px 0 60px; }
+    .article-cover { margin-bottom: 40px; }
+    .prose { font-size: 16px; line-height: 1.75; }
+    .prose h2 { font-size: 22px; flex-direction: column; gap: 4px; }
+    .prose blockquote { font-size: 17px; padding-left: 20px; }
+    .pull-quote { font-size: 20px; }
+    .next-card { flex-direction: column; align-items: flex-start; }
+    .footer-inner { justify-content: center; text-align: center; }
+    .thought-box { padding: 24px 20px; }
+    .jtb-table td:first-child { width: 45%; font-size: 12px; }
+    .jtb-table td, .jtb-table th { padding: 12px 14px; }
+  }
+
+  /* Riduzione movimento */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal, .stagger-list li, .pull-quote { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Barra di progresso -->
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- Header -->
+<header>
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="num">[0]</span> Echi di Sofia</a>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Esplora</a></li>
+        <li><a href="../index.html" class="is-active">Leggi</a></li>
+        <li><a href="#">Sperimenta</a></li>
+        <li><a href="#">Strumenti</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-ghost">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        Cerca
+      </button>
+      <button class="btn-ghost">IT</button>
+    </div>
+  </div>
+</header>
+
+<article class="article container">
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb" aria-label="Percorso">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="#">Epistemologia</a>
+    <span class="sep">/</span>
+    <span class="current">Quello che credi di sapere</span>
+  </nav>
+
+  <!-- Meta -->
+  <div class="article-meta">
+    <span class="article-cat">Epistemologia</span>
+    <span class="dot">·</span>
+    <span>12 min di lettura</span>
+    <span class="dot">·</span>
+    <time datetime="2025-12-01">1 dicembre 2025</time>
+  </div>
+
+  <!-- Titolo -->
+  <h1 class="article-title">Quello che credi <em>di sapere</em></h1>
+
+  <!-- Deck -->
+  <p class="article-deck">Che differenza c'è tra credere qualcosa e saperlo? Un viaggio nell'epistemologia, dalla definizione di Platone ai problemi che ancora oggi non abbiamo risolto.</p>
+
+  <!-- Autore -->
+  <div class="article-author">
+    <div class="author-avatar">E</div>
+    <div>
+      <div class="author-name">Redazione Echi di Sofia</div>
+      <div class="author-role">Epistemologia</div>
+    </div>
+  </div>
+
+  <!-- Cover animata: rete di conoscenza -->
+  <div class="article-cover">
+    <svg viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="knowGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d4af37" stop-opacity="0.25"/>
+          <stop offset="60%" stop-color="#d4af37" stop-opacity="0.05"/>
+          <stop offset="100%" stop-color="#141414" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="bgKnow" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1c1c1c"/>
+          <stop offset="100%" stop-color="#0f0f0f"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="960" height="400" fill="url(#bgKnow)"/>
+      <circle class="cover-glow" cx="480" cy="200" r="240" fill="url(#knowGlow)"/>
+
+      <!-- Linee di connessione (struttura della conoscenza) -->
+      <g stroke="#d4af37" stroke-width="0.5" opacity="0.22" fill="none">
+        <line x1="240" y1="120" x2="480" y2="200"/>
+        <line x1="720" y1="120" x2="480" y2="200"/>
+        <line x1="240" y1="120" x2="380" y2="180"/>
+        <line x1="380" y1="180" x2="480" y2="200"/>
+        <line x1="480" y1="200" x2="580" y2="180"/>
+        <line x1="580" y1="180" x2="720" y2="120"/>
+        <line x1="380" y1="180" x2="320" y2="280"/>
+        <line x1="480" y1="200" x2="480" y2="320"/>
+        <line x1="580" y1="180" x2="640" y2="280"/>
+        <line x1="240" y1="120" x2="320" y2="280"/>
+        <line x1="720" y1="120" x2="640" y2="280"/>
+      </g>
+
+      <!-- Impulsi di giustificazione che viaggiano -->
+      <g stroke="#d4af37" stroke-width="2" fill="none" stroke-linecap="round">
+        <path class="cover-travel cover-travel-1" d="M 240 120 L 480 200" pathLength="100" opacity="0.9"/>
+        <path class="cover-travel cover-travel-2" d="M 480 200 L 720 120" pathLength="100" opacity="0.9"/>
+        <path class="cover-travel cover-travel-3" d="M 480 200 L 480 320" pathLength="100" opacity="0.7"/>
+        <path class="cover-travel cover-travel-4" d="M 380 180 L 480 200" pathLength="100" opacity="0.5"/>
+      </g>
+
+      <!-- Nodi di conoscenza (oro) -->
+      <circle class="cover-node-1" cx="240" cy="120" r="6" fill="#d4af37"/>
+      <circle class="cover-node-2" cx="720" cy="120" r="6" fill="#d4af37"/>
+      <circle class="cover-node-3" cx="480" cy="320" r="5" fill="#d4af37"/>
+
+      <!-- Nodo centrale (il soggetto conoscente) -->
+      <circle class="cover-node-c" cx="480" cy="200" r="9" fill="#d4af37"/>
+      <circle cx="480" cy="200" r="18" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.4"/>
+      <circle cx="480" cy="200" r="28" fill="none" stroke="#d4af37" stroke-width="0.5" opacity="0.2" stroke-dasharray="2 6"/>
+
+      <!-- Nodi dubbi (grigi) -->
+      <g class="cover-dim" fill="#8a8a8a">
+        <circle cx="380" cy="180" r="4.5" opacity="0.7"/>
+        <circle cx="580" cy="180" r="4.5" opacity="0.7"/>
+        <circle cx="320" cy="280" r="3.5" opacity="0.5"/>
+        <circle cx="640" cy="280" r="3.5" opacity="0.5"/>
+      </g>
+
+      <!-- Orizzonte in basso -->
+      <path d="M 0 380 Q 240 360 480 370 Q 720 380 960 365" fill="none" stroke="#d4af37" stroke-width="0.5" opacity="0.25"/>
+    </svg>
+  </div>
+
+  <!-- Layout con ToC -->
+  <div class="article-layout">
+
+    <aside class="article-toc" aria-label="Indice dell'articolo">
+      <div class="toc-label">In questo articolo</div>
+      <ul>
+        <li><a href="#domanda" class="toc-link">La domanda</a></li>
+        <li><a href="#jtb" class="toc-link">Credenza vera giustificata</a></li>
+        <li><a href="#gettier" class="toc-link">Il problema di Gettier</a></li>
+        <li><a href="#trilemma" class="toc-link">Il trilemma di Agrippa</a></li>
+        <li><a href="#fonti" class="toc-link">Razionalismo ed empirismo</a></li>
+        <li><a href="#oggi" class="toc-link">La conoscenza oggi</a></li>
+      </ul>
+    </aside>
+
+    <div class="prose" id="articleBody">
+
+      <p>C'è una domanda che sembra banale, ma che tormenta i filosofi da almeno duemilacinquecento anni: <strong>che differenza c'è tra credere qualcosa e saperlo?</strong> Tutti noi, in ogni momento della giornata, diamo per scontate miriadi di cose: che il sole sorgerà domani, che l'acqua bolle a cento gradi, che la persona che ci parla non sia un simulacro, che il nostro passato sia realmente accaduto. Ma quante di queste cose le <em>sappiamo</em>, davvero? E quante semplicemente le <em>crediamo</em>?</p>
+
+      <p>L'epistemologia — dal greco <em>epistémē</em>, "conoscenza" — è la branca della filosofia che si occupa proprio di questo: che cos'è la conoscenza, come si giustifica, quali sono i suoi limiti, e perché è così importante distinguerla dalla semplice opinione. Non è un esercizio astratto. È la disciplina che, senza che ce ne accorgiamo, usiamo ogni volta che verifichiamo una notizia, dubitiamo di una fonte, o scegliamo di credere a qualcuno.</p>
+
+      <h2 id="domanda"><span class="h2-num">01</span>La domanda</h2>
+
+      <p>Il primo a porre il problema con chiarezza fu Platone, in due dialoghi straordinari: il <em>Menone</em> e il <em>Teeteto</em>. Nel <em>Menone</em> la domanda è apparentemente semplice: se non sai cosa stai cercando, come farai a riconoscerlo quando lo troverai? E se lo sai già, perché mai dovresti cercarlo? È il celebre <strong>paradosso della ricerca</strong>, che Platone risolve con la dottrina della reminiscenza — la conoscenza come ricordo di verità che l'anima ha contemplato prima di nascere. Una soluzione mitica, ma la domanda resta intatta.</p>
+
+      <p>Nel <em>Teeteto</em>, Platone è più sobrio. Esamina tre definizioni di conoscenza e le confuta tutte: la conoscenza non è percezione sensoriale, non è opinione vera, non è opinione vera accompagnata da una spiegazione. Il dialogo si chiude — caso rarissimo nella produzione platonica — in un'<strong>aporia</strong>: senza una conclusione. Non sappiamo cosa sia la conoscenza. Sappiamo solo cosa non è.</p>
+
+      <p>Da allora la domanda non ha smesso di ossessionare i filosofi. E il fatto che ancora oggi se ne discuta, con vivacità crescente, la dice lunga sulla sua natura: non è un problema tecnico che si risolve una volta per tutte. È una domanda che riguarda il nostro stare al mondo.</p>
+
+      <h2 id="jtb"><span class="h2-num">02</span>Credenza vera giustificata</h2>
+
+      <p>Per secoli, la risposta standard — formulata esplicitamente solo nel Novecento, ma operante fin da Platone — è stata che la conoscenza è <strong>credenza vera giustificata</strong> (in inglese <em>Justified True Belief</em>, JTB). Perché qualcuno sappia che P, devono verificarsi tre condizioni:</p>
+
+      <table class="jtb-table">
+        <thead>
+          <tr>
+            <th>Condizione</th>
+            <th>Cosa significa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Credenza</td>
+            <td>Devi credere che P. Non puoi "sapere" qualcosa che non credi.</td>
+          </tr>
+          <tr>
+            <td>Verità</td>
+            <td>P deve essere vero. Non puoi "sapere" qualcosa di falso, al massimo crederlo erroneamente.</td>
+          </tr>
+          <tr>
+            <td>Giustificazione</td>
+            <td>Devi avere buone ragioni per credere che P. Altrimenti è solo una supposizione fortunata.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Sembra ragionevole. Se credo che fuori piova, se effettivamente piove, e se ho buone ragioni per crederlo (ho sentito le gocce, ho visto il cielo grigio, ho controllato l'app del meteo) — allora <em>so</em> che piove. Se una delle tre condizioni manca, non lo so. Fine della storia.</p>
+
+      <p>Per circa duemilaquattrocento anni, questa definizione ha retto. Poi, nel 1963, un giovane filosofo americano di nome Edmund Gettier pubblicò un articolo di tre pagine che avrebbe cambiato per sempre l'epistemologia.</p>
+
+      <h2 id="gettier"><span class="h2-num">03</span>Il problema di Gettier</h2>
+
+      <p>Gettier costruì due controesempi alla definizione JTB. Il più celebre è questo. Immagina che Smith e Jones si candidino per lo stesso lavoro. Smith ha una fortissima evidenza per credere che Jones otterrà il posto: il direttore gli ha detto che sceglierà Jones, e Smith ha contato dieci monete nel portafoglio di Jones (non chiediamoci perché). Smith sa anche — o crede di sapere, ed è vero — che <strong>Jones ha dieci monete in tasca</strong>.</p>
+
+      <p>Da queste due credenze, Smith ne deduce una terza, più ampia: <em>"Colui che otterrà il lavoro ha dieci monete in tasca"</em>. Questa credenza è perfettamente giustificata: deriva logicamente da due premesse ben supportate.</p>
+
+      <p>Ma ecco il colpo di scena. Alla fine, <strong>Smith ottiene il lavoro</strong>, non Jones. E Smith, guarda caso, ha anche lui dieci monete in tasca. Quindi la credenza "colui che otterrà il lavoro ha dieci monete in tasca" è <em>vera</em> — perché colui che otterrà il lavoro è Smith, che ha dieci monete. Ed è <em>giustificata</em> — perché Smith l'ha dedotta da premesse ragionevoli. Ed è <em>creduta</em> da Smith.</p>
+
+      <p>Eppure, intuitivamente, <strong>Smith non sa</strong> che colui che otterrà il lavoro ha dieci monete in tasca. Ci è arrivato per caso. La sua credenza è vera e giustificata, ma la verità e la giustificazione non sono collegate nel modo giusto: la fortuna gioca un ruolo essenziale.</p>
+
+      <div class="callout">
+        <div class="callout-label">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+          </svg>
+          Da ricordare
+        </div>
+        <p>I casi Gettier sono situazioni in cui qualcuno ha una <strong>credenza vera e giustificata</strong>, ma la verità della credenza dipende da un elemento di fortuna non collegato alla giustificazione. Il caso più celebre è quello di Smith e Jones, ma ne esistono decine di varianti: il "contadino e il fienile", "la pecora in mezzo al campo", "il muro di Bernstein"… Ognuno mostra lo stesso punto: JTB non basta.</p>
+      </div>
+
+      <div class="pull-quote">
+        «Il caso Gettier mostra che non basta avere ragione: bisogna averla <em>per le ragioni giuste</em>.»
+        <span class="pull-author">— La lezione dell'epistemologia contemporanea</span>
+      </div>
+
+      <p>Da allora, la filosofia analitica ha prodotto centinaia di articoli nel tentativo di "riparare" la definizione di conoscenza. Si è aggiunta la condizione di <em>non-accidentalità</em>, poi di <em>tracciabilità causale</em>, poi di <em>sicurezza</em> (safety), poi di <em>sensibilità</em> (sensitivity), poi di <em>virtù epistemica</em>. Ogni soluzione ha generato nuovi controesempi, in una spirale che continua ancora oggi. Non abbiamo una definizione condivisa di conoscenza. Abbiamo una mappa molto dettagliata dei modi in cui la conoscenza può fallire.</p>
+
+      <h2 id="trilemma"><span class="h2-num">04</span>Il trilemma di Agrippa</h2>
+
+      <p>Il problema di Gettier riguarda la <em>giustificazione</em>. Ma cos'è che giustifica una credenza? Qui l'epistemologia incontra un problema ancora più antico, formulato per la prima volta dallo scettico Agrippa (I secolo d.C.) e riscoperto dai filosofi contemporanei. Si chiama <strong>trilemma di Agrippa</strong>, o trilemma di Münchhausen, e funziona così: prova a giustificare una qualsiasi credenza. Ti troverai di fronte a tre opzioni, tutte insoddisfacenti:</p>
+
+      <ol class="stagger-list">
+        <li><strong>Regresso all'infinito</strong>: ogni credenza è giustificata da un'altra, che è giustificata da un'altra, in una catena che non finisce mai. Ma nessuna catena infinita è mai completa, quindi nessuna credenza è mai davvero giustificata.</li>
+        <li><strong>Circolarità</strong>: a un certo punto, la giustificazione torna su se stessa. "Perché credi ad A?" "Perché B." "E perché B?" "Perché A." Ma un argomento circolare non giustifica nulla.</li>
+        <li><strong>Fondazionismo</strong>: la catena si ferma a una credenza <em>fondamentale</em>, che non ha bisogno di giustificazione. Ma che cosa rende una credenza "autoevidente"? E come possiamo essere sicuri che sia affidabile?</li>
+      </ol>
+
+      <p>Ogni epistemologo deve scegliere una di queste tre strade, e ognuna ha un prezzo. I <strong>fondazionisti</strong> (Cartesio, l'empirismo classico, una parte della fenomenologia) accettano che esistano credenze di base autogiustificantesi. I <strong>coerentisti</strong> (Hegel, Quine, Davidson, in parte Neurath) accettano la circolarità, sostenendo che la giustificazione non è una catena ma una <em>rete</em>: una credenza è giustificata se è coerente con il sistema di credenze nel suo insieme. Gli <strong>infinitisti</strong> (rari, ma esistono) accettano il regresso all'infinito come struttura della razionalità.</p>
+
+      <p>Nessuna delle tre soluzioni è pienamente soddisfacente. Ma tutte e tre ci dicono qualcosa di vero su come funziona la conoscenza umana: è situata, è limitata, e non ha mai un fondamento ultimo che la metta al riparo da ogni dubbio.</p>
+
+      <h2 id="fonti"><span class="h2-num">05</span>Razionalismo ed empirismo</h2>
+
+      <p>C'è poi una domanda che attraversa tutta l'epistemologia moderna: <strong>da dove viene la conoscenza?</strong> La risposta si è storicamente divisa in due grandi tradizioni.</p>
+
+      <p>Il <strong>razionalismo</strong> — Cartesio, Spinoza, Leibniz — sostiene che la conoscenza autentica deriva dalla <em>ragione</em>, e che i sensi sono inaffidabili. Le verità matematiche, i principi logici, l'idea di Dio: tutto ciò che è universale e necessario non può venire dall'esperienza, che è sempre particolare e contingente. Deve venire da strutture innate della mente, o da un'intuizione puramente intellettuale.</p>
+
+      <p>L'<strong>empirismo</strong> — Locke, Berkeley, Hume — replica che non c'è nulla nell'intelletto che non sia prima passato dai sensi. La mente è una <em>tabula rasa</em>, e tutta la conoscenza è costruita a partire da impressioni sensoriali, combinate tra loro. Per Hume, persino l'idea di causa è una credenza — potente, inevitabile, ma non razionalmente giustificabile.</p>
+
+      <p>Kant, alla fine del Settecento, cercò di superare la contrapposizione: la conoscenza è sempre <em>sintesi</em> di materia empirica e forma a priori. I sensi ci danno il contenuto; le strutture della mente (spazio, tempo, causalità) gli danno la forma. Non conosciamo mai le cose in sé, ma solo i fenomeni — le cose come ci appaiono. È una mossa che chiude la partita razionalismo/empirismo classica, ma apre nuovi problemi, che l'epistemologia del Novecento esplorerà con esiti radicali.</p>
+
+      <h2 id="oggi"><span class="h2-num">06</span>La conoscenza oggi</h2>
+
+      <p>Si potrebbe pensare che tutto questo sia un lusso intellettuale. Ma l'epistemologia è diventata, nell'ultimo decennio, una delle discipline filosofiche più urgenti. Viviamo in un mondo in cui:</p>
+
+      <ul class="stagger-list">
+        <li>Le <strong>fake news</strong> circolano più veloci delle smentite, e la verità è diventata una questione politica prima che epistemologica.</li>
+        <li>Gli <strong>algoritmi</strong> dei social media creano bolle informative in cui le credenze si auto-rinforzano, e il dissenso viene percepito come aggressione.</li>
+        <li>L'<strong>intelligenza artificiale</strong> genera testi, immagini e voci indistinguibili da quelli umani — e nessuno sa più come verificare l'autenticità di ciò che vede.</li>
+        <li>La <strong>post-verità</strong> ha smesso di essere uno slogan e è diventata una categoria epistemologica: un regime in cui le credenze contano più dei fatti, e le emozioni più delle prove.</li>
+      </ul>
+
+      <p>In questo contesto, la domanda platonica — che differenza c'è tra credere e sapere? — non è più astratta. È una domanda politica, etica, persino esistenziale. Riguarda il modo in cui prendiamo decisioni, il modo in cui educhiamo i nostri figli, il modo in cui conviviamo con persone che credono cose opposte alle nostre.</p>
+
+      <p>L'epistemologia non ci dà una risposta definitiva. Ci dà però una <strong>cassetta degli attrezzi</strong>: la capacità di distinguere livelli di giustificazione, di riconoscere i bias cognitivi, di chiedere "come lo sai?" invece di "cosa sai?", di ammettere l'incertezza senza per questo rinunciare alla verità. In un'epoca in cui l'informazione è abbondante e la conoscenza scarseggia, questa cassetta è tra le cose più preziose che la filosofia possa offrire.</p>
+
+      <div class="divider"><span>·</span> <span>·</span> <span>·</span></div>
+
+      <p>Alla fine, forse, la lezione dell'epistemologia non è una risposta ma un atteggiamento. Un atteggiamento che consiste nel <strong>chiedere sempre come</strong> — come lo sai, su quali basi, con quale grado di certezza, cosa potrebbe smentirti, chi ha interesse a fartelo credere. Non è un atteggiamento che porta alla pace interiore. Porta, piuttosto, a un'inquietudine feconda, che è la condizione di ogni conoscenza autentica.</p>
+
+      <p>Sapere di non sapere, diceva Socrate, è l'inizio della sapienza. Duemilacinquecento anni dopo, la formula regge ancora. Ed è forse l'unica cosa, in epistemologia, di cui possiamo essere davvero certi.</p>
+
+    </div>
+  </div>
+
+  <!-- Tag -->
+  <div class="article-footer">
+    <div class="article-tags">
+      <a href="#">#Epistemologia</a>
+      <a href="#">#Conoscenza</a>
+      <a href="#">#Gettier</a>
+      <a href="#">#Platone</a>
+      <a href="#">#FilosofiaDellaScienza</a>
+    </div>
+  </div>
+
+  <!-- Casi limite (interattivo) -->
+  <section class="thought-box reveal" id="thoughtBox">
+    <div class="thought-label">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9.663 17h4.673M12 3v1M5.657 5.657l.707.707M18.343 5.657l-.707.707M4 12H3M20 12h1M12 20v1"/>
+        <path d="M9 17a5 5 0 1 1 6 0v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2z"/>
+      </svg>
+      Casi limite
+    </div>
+    <h3 class="thought-title" id="thoughtTitle">Il caso di Smith e Jones</h3>
+    <p class="thought-text" id="thoughtText">Smith crede, giustificatamente, che Jones otterrà il lavoro. Ne deduce che colui che otterrà il lavoro ha dieci monete in tasca. Ma è Smith a ottenere il lavoro — e Smith ha dieci monete. La credenza è vera e giustificata, ma è solo fortuna: Smith non sa davvero.</p>
+    <div class="thought-tag" id="thoughtTag">Gettier · 1963</div>
+    <div class="thought-btn-row">
+      <button class="thought-btn" id="thoughtBtn">
+        Un altro caso
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+          <path d="M21 3v5h-5"/>
+        </svg>
+      </button>
+      <span class="thought-counter" id="thoughtCounter">1 / 8</span>
+    </div>
+  </section>
+
+  <!-- Continua a leggere -->
+  <section class="next-article">
+    <div class="next-label">Leggi anche</div>
+    <a href="il-mito-della-caverna.html" class="next-card">
+      <div>
+        <h3>Il mito della caverna: la filosofia come liberazione</h3>
+        <p>Prima di chiederci come conosciamo, Platone ci racconta perché spesso preferiamo non conoscere. Il mito della caverna è la premessa di ogni epistemologia.</p>
+      </div>
+      <span class="next-arrow">→</span>
+    </a>
+  </section>
+
+</article>
+
+<!-- Footer -->
+<footer>
+  <div class="container footer-inner">
+    <div>© 2026 Echi di Sofia</div>
+
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================
+   1. READING PROGRESS
+   ========================================= */
+(function () {
+  const bar = document.getElementById('readingProgress');
+  const article = document.querySelector('.article');
+  if (!bar || !article) return;
+  let ticking = false;
+  function update() {
+    const rect = article.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const max = rect.height - window.innerHeight;
+    const scrolled = window.scrollY - top;
+    const pct = Math.max(0, Math.min(100, (scrolled / max) * 100));
+    bar.style.width = pct + '%';
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+/* =========================================
+   2. ToC ATTIVO
+   ========================================= */
+(function () {
+  const links = document.querySelectorAll('.toc-link');
+  const headings = document.querySelectorAll('.prose h2[id]');
+  if (!links.length || !headings.length) return;
+  const map = {};
+  links.forEach(l => { map[l.getAttribute('href').slice(1)] = l; });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = map[entry.target.id];
+      if (!link) return;
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('is-active'));
+        link.classList.add('is-active');
+      }
+    });
+  }, { rootMargin: '-100px 0px -70% 0px', threshold: 0 });
+  headings.forEach(h => obs.observe(h));
+})();
+
+/* =========================================
+   3. SCROLL REVEAL
+   ========================================= */
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = document.querySelectorAll('.pull-quote, .callout, .reveal, .stagger-list, .prose ol, .prose ul, .jtb-table');
+  if (reduce) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  targets.forEach(el => {
+    if (!el.classList.contains('pull-quote') && !el.classList.contains('reveal')) {
+      el.classList.add('reveal');
+    }
+    if (el.tagName === 'OL' || el.tagName === 'UL') {
+      el.classList.add('stagger-list');
+    }
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  targets.forEach(el => obs.observe(el));
+})();
+
+/* =========================================
+   4. CASI LIMITE (rotazione pensieri)
+   ========================================= */
+(function () {
+  const cases = [
+    {
+      title: "Il caso di Smith e Jones",
+      text: "Smith crede, giustificatamente, che Jones otterrà il lavoro. Ne deduce che colui che otterrà il lavoro ha dieci monete in tasca. Ma è Smith a ottenere il lavoro — e Smith ha dieci monete. La credenza è vera e giustificata, ma è solo fortuna: Smith non sa davvero.",
+      tag: "Gettier · 1963"
+    },
+    {
+      title: "Il contadino e il fienile",
+      text: "Un contadino guarda un oggetto in lontananza, in un campo pieno di finte facciate di fienili. Crede che ci sia un fienile, e in effetti c'è. Ma se avesse guardato uno dei falsi, avrebbe creduto lo stesso. La sua credenza è vera e giustificata, ma non è conoscenza: avrebbe potuto facilmente sbagliarsi.",
+      tag: "Fake barns · Goldman · 1976"
+    },
+    {
+      title: "Il cervello in una vasca",
+      text: "Un cervello, tenuto in vita in una vasca e collegato a un computer che gli invia impulsi elettrici, vive un'esperienza indistinguibile dalla realtà. Non puoi sapere, dall'interno, di non essere quel cervello. Tutte le tue credenze sul mondo potrebbero essere false, ma indistinguibili da quelle vere.",
+      tag: "Putnam · 1981"
+    },
+    {
+      title: "Il demone maligno",
+      text: "Immagina un essere onnipotente e malvagio che dedica tutta la sua energia a ingannarti. Ti fa credere di avere un corpo, un passato, un mondo intorno — ma nulla di tutto ciò esiste. Puoi dubitare di tutto, tranne del fatto che stai dubitando. E questo, per Cartesio, è il fondamento su cui ricostruire ogni conoscenza.",
+      tag: "Cartesio · 1641"
+    },
+    {
+      title: "La stanza di Mary",
+      text: "Mary è una scienziata che conosce ogni informazione fisica sul colore rosso, ma ha vissuto tutta la vita in una stanza in bianco e nero. Il giorno in cui esce e vede il rosso per la prima volta, impara qualcosa di nuovo? Se sì, la conoscenza non è solo informazione: c'è un sapere che passa dall'esperienza diretta.",
+      tag: "Knowledge argument · Jackson · 1982"
+    },
+    {
+      title: "La profezia di Russell",
+      text: "Supponi di credere, senza alcuna prova, che il prossimo presidente sarà un certo X. Se per puro caso X viene eletto, la tua credenza era vera. Ma non era conoscenza: era una scommessa fortunata. La differenza tra credenza vera e conoscenza, diceva Russell, sta nel modo in cui ci si arriva.",
+      tag: "Russell · 1912"
+    },
+    {
+      title: "Il sogno di Zhuangzi",
+      text: "Zhuangzi sogna di essere una farfalla, felice e libera. Al risveglio, non sa più se è Zhuangzi che ha sognato di essere una farfalla, o una farfalla che sta sognando di essere Zhuangzi. Nulla, dentro l'esperienza, permette di distinguere il sogno dalla veglia.",
+      tag: "Zhuangzi · IV sec. a.C."
+    },
+    {
+      title: "Il problema del criterio",
+      text: "Per sapere quali credenze sono vere, hai bisogno di un criterio di verità. Ma per sapere che il criterio è affidabile, hai bisogno di conoscere alcune verità. E per conoscere quelle verità, hai bisogno del criterio. Sembra un circolo vizioso. E forse lo è.",
+      tag: "Sesto Empirico · II sec. d.C."
+    }
+  ];
+
+  const titleEl = document.getElementById('thoughtTitle');
+  const textEl  = document.getElementById('thoughtText');
+  const tagEl   = document.getElementById('thoughtTag');
+  const counterEl = document.getElementById('thoughtCounter');
+  const btn     = document.getElementById('thoughtBtn');
+  if (!titleEl || !btn) return;
+
+  let index = 0;
+
+  btn.addEventListener('click', () => {
+    index = (index + 1) % cases.length;
+    const c = cases[index];
+
+    titleEl.classList.add('is-changing');
+    textEl.classList.add('is-changing');
+    tagEl.classList.add('is-changing');
+
+    setTimeout(() => {
+      titleEl.textContent = c.title;
+      textEl.textContent  = c.text;
+      tagEl.textContent   = c.tag;
+      counterEl.textContent = (index + 1) + " / " + cases.length;
+      titleEl.classList.remove('is-changing');
+      textEl.classList.remove('is-changing');
+      tagEl.classList.remove('is-changing');
+    }, 280);
+  });
+})();
+</script>
+
+</body>
+</html>
