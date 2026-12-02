@@ -1,770 +1,1245 @@
 <!DOCTYPE html>
 <html lang="it">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Che cosa devo fare? — Echi di Sofia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  /* ============ BASE ============ */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --bg:          #141414;
-    --bg-elevated: #1c1c1c;
-    --bg-soft:     #222222;
-    --border:      #2e2e2e;
-    --border-soft: #242424;
-    --text:        #e6e6e6;
-    --text-muted:  #8a8a8a;
-    --text-dim:    #6a6a6a;
-    --accent:      #d4af37;
-    --accent-soft: rgba(212, 175, 55, 0.12);
-    --radius:      6px;
-    --font-mono:   'JetBrains Mono', monospace;
-    --font-body:   'Inter', system-ui, sans-serif;
-  }
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Che cosa devo fare? — Echi di Sofia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta name=google-site-verification content=PpwsR1To4InKAaDc4aFaUvzx9mNnUA34u98cfvCUrZk>
+    <link rel=icon type=image/svg+xml href=/favicon_io/favicon.svg>
+    <link rel=icon type=image/x-icon href=/favicon_io/favicon.ico>
+    <link rel=icon type=image/png sizes=48x48 href=/favicon_io/favicon-48x48.png>
+    <link rel=icon type=image/png sizes=32x32 href=/favicon_io/favicon-32x32.png>
+    <link rel=icon type=image/png sizes=16x16 href=/favicon_io/favicon-16x16.png>
+    <link rel=apple-touch-icon sizes=180x180 href=/favicon_io/apple-touch-icon.png>
+    <link rel=manifest href=/favicon_io/site.webmanifest>
+    <style>
+      /* ============ BASE ============ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+      :root {
+        --bg: #141414;
+        --bg-elevated: #1c1c1c;
+        --bg-soft: #222222;
+        --border: #2e2e2e;
+        --border-soft: #242424;
+        --text: #e6e6e6;
+        --text-muted: #8a8a8a;
+        --text-dim: #6a6a6a;
+        --accent: #d4af37;
+        --accent-soft: rgba(212, 175, 55, 0.12);
+        --radius: 6px;
+        --font-mono: 'JetBrains Mono', monospace;
+        --font-body: 'Inter', system-ui, sans-serif;
+      }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
 
-  a { color: inherit; text-decoration: none; }
-  button { font-family: inherit; cursor: pointer; }
-  ::selection { background: var(--accent-soft); color: var(--accent); }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
 
-  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
 
-  /* ============ READING PROGRESS ============ */
-  .reading-progress {
-    position: fixed; top: 0; left: 0;
-    height: 2px; width: 0%;
-    background: linear-gradient(90deg, var(--accent), #f0d060);
-    z-index: 100;
-    transition: width 0.05s linear;
-    box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
-  }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
 
-  /* ============ HEADER ============ */
-  header {
-    border-bottom: 1px solid var(--border);
-    position: sticky; top: 0;
-    background: rgba(20, 20, 20, 0.92);
-    backdrop-filter: blur(8px);
-    z-index: 50;
-  }
-  .header-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 0; gap: 16px; flex-wrap: wrap;
-  }
-  .logo {
-    font-family: var(--font-mono); font-size: 14px;
-    letter-spacing: 0.5px; color: var(--text);
-  }
-  .logo .num { color: var(--accent); }
-  nav ul {
-    display: flex; gap: 22px; list-style: none;
-    font-family: var(--font-mono); font-size: 13px;
-  }
-  nav a { color: var(--text-muted); transition: color 0.2s; }
-  nav a:hover, nav a.is-active { color: var(--accent); }
-  .header-actions {
-    display: flex; align-items: center; gap: 10px;
-    font-family: var(--font-mono); font-size: 12px;
-  }
-  .btn-ghost {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: transparent; border: 1px solid var(--border);
-    color: var(--text-muted); padding: 6px 12px;
-    border-radius: var(--radius); transition: all 0.2s;
-  }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-  .icon { width: 24px; height: 24px; stroke-width: 1.75; flex-shrink: 0; display: block; }
-  .icon-sm { width: 16px; height: 16px; stroke-width: 2; }
+      ::selection {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
 
-  /* ============ ARTICLE ============ */
-  .article { padding: 40px 0 80px; }
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
 
-  .breadcrumb {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-dim);
-    margin-bottom: 32px;
-    display: flex; flex-wrap: wrap; gap: 8px;
-  }
-  .breadcrumb a { color: var(--text-muted); transition: color 0.2s; }
-  .breadcrumb a:hover { color: var(--accent); }
-  .breadcrumb .sep { color: var(--border); }
-  .breadcrumb .current { color: var(--text); }
+      /* ============ READING PROGRESS ============ */
+      .reading-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), #f0d060);
+        z-index: 100;
+        transition: width 0.05s linear;
+        box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+      }
 
-  .article-meta {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    letter-spacing: 0.5px;
-    margin-bottom: 20px;
-  }
-  .article-cat {
-    color: var(--accent);
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-  }
-  .article-meta .dot { color: var(--border); }
+      /* ============ HEADER ============ */
+      header {
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        background: rgba(20, 20, 20, 0.92);
+        backdrop-filter: blur(8px);
+        z-index: 50;
+      }
 
-  .article-title {
-    font-weight: 300;
-    font-size: clamp(30px, 5vw, 48px);
-    line-height: 1.15;
-    letter-spacing: -1px;
-    margin-bottom: 24px;
-    max-width: 800px;
-  }
-  .article-title em {
-    font-style: italic;
-    color: var(--accent);
-    font-weight: 400;
-  }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 0;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
 
-  .article-deck {
-    font-size: 19px;
-    line-height: 1.55;
-    color: var(--text-muted);
-    max-width: 680px;
-    margin-bottom: 32px;
-    font-weight: 300;
-  }
+      .logo {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        color: var(--text);
+      }
 
-  .article-author {
-    display: flex; align-items: center; gap: 12px;
-    margin-bottom: 40px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--border);
-  }
-  .author-avatar {
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent) 0%, #b8942c 100%);
-    color: #141414;
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 18px;
-  }
-  .author-name {
-    font-size: 14px; font-weight: 500;
-    color: var(--text); margin-bottom: 2px;
-  }
-  .author-role {
-    font-family: var(--font-mono);
-    font-size: 11px; color: var(--text-dim);
-    letter-spacing: 0.5px; text-transform: uppercase;
-  }
+      .logo .num {
+        color: var(--accent);
+      }
 
-  /* ============ COVER ANIMATA: bussola morale ============ */
-  .article-cover {
-    width: 100%;
-    aspect-ratio: 960 / 400;
-    border-radius: var(--radius);
-    overflow: hidden;
-    border: 1px solid var(--border);
-    margin-bottom: 60px;
-    background: var(--bg-elevated);
-    position: relative;
-  }
-  .article-cover svg { width: 100%; height: 100%; display: block; }
+      nav ul {
+        display: flex;
+        gap: 22px;
+        list-style: none;
+        font-family: var(--font-mono);
+        font-size: 13px;
+      }
 
-  @keyframes glowBreathe {
-    0%, 100% { opacity: 0.6; transform: scale(1); }
-    50%      { opacity: 1;    transform: scale(1.04); }
-  }
-  @keyframes ringRotate {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
-  @keyframes ringRotateRev {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(-360deg); }
-  }
-  @keyframes needleSway {
-    0%, 100% { transform: rotate(-9deg); }
-    50%      { transform: rotate(9deg); }
-  }
-  @keyframes needleSwayGhost {
-    0%, 100% { transform: rotate(16deg); }
-    50%      { transform: rotate(-16deg); }
-  }
-  @keyframes dotTwinkle {
-    0%, 100% { opacity: 0.25; }
-    50%      { opacity: 0.9; }
-  }
+      nav a {
+        color: var(--text-muted);
+        transition: color 0.2s;
+      }
 
-  .cv-glow   { animation: glowBreathe 7s ease-in-out infinite; transform-origin: 480px 200px; }
-  .cv-ring-1 { animation: ringRotate 90s linear infinite; transform-origin: 480px 200px; }
-  .cv-ring-2 { animation: ringRotateRev 130s linear infinite; transform-origin: 480px 200px; }
-  .cv-ring-3 { animation: ringRotate 180s linear infinite; transform-origin: 480px 200px; }
-  .cv-needle { animation: needleSway 7s ease-in-out infinite; transform-origin: 480px 200px; }
-  .cv-needle-ghost { animation: needleSwayGhost 9.5s ease-in-out infinite; transform-origin: 480px 200px; }
-  .cv-dot-1 { animation: dotTwinkle 3s ease-in-out infinite; }
-  .cv-dot-2 { animation: dotTwinkle 3.4s ease-in-out infinite 0.5s; }
-  .cv-dot-3 { animation: dotTwinkle 3.8s ease-in-out infinite 1s; }
-  .cv-dot-4 { animation: dotTwinkle 4.2s ease-in-out infinite 1.5s; }
+      nav a:hover,
+      nav a.is-active {
+        color: var(--accent);
+      }
 
-  /* ============ LAYOUT ============ */
-  .article-layout {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 60px;
-    align-items: start;
-  }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+      }
 
-  .article-toc {
-    position: sticky;
-    top: 100px;
-    align-self: start;
-  }
-  .toc-label {
-    font-family: var(--font-mono);
-    font-size: 11px; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--accent);
-    margin-bottom: 16px; padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .article-toc ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-  .article-toc a {
-    display: block; font-size: 13px;
-    color: var(--text-muted);
-    padding: 6px 0 6px 12px;
-    border-left: 2px solid transparent;
-    transition: all 0.2s; line-height: 1.4;
-  }
-  .article-toc a:hover { color: var(--text); }
-  .article-toc a.is-active {
-    color: var(--accent);
-    border-left-color: var(--accent);
-    background: linear-gradient(90deg, var(--accent-soft), transparent 60%);
-  }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 6px 12px;
+        border-radius: var(--radius);
+        transition: all 0.2s;
+      }
 
-  /* ============ PROSE ============ */
-  .prose {
-    max-width: 680px;
-    font-size: 17px;
-    line-height: 1.8;
-    color: var(--text);
-  }
-  .prose p { margin-bottom: 1.5em; }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
 
-  .prose > p:first-of-type::first-letter {
-    float: left;
-    font-family: var(--font-mono);
-    font-size: 4.4em;
-    line-height: 0.85;
-    margin: 0.08em 0.14em 0 0;
-    color: var(--accent);
-    font-weight: 700;
-  }
+      .icon {
+        width: 24px;
+        height: 24px;
+        stroke-width: 1.75;
+        flex-shrink: 0;
+        display: block;
+      }
 
-  .prose h2 {
-    font-size: 26px;
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.5px;
-    margin: 2.5em 0 1em;
-    padding-top: 0.5em;
-    border-top: 1px solid var(--border);
-    color: var(--text);
-    display: flex; align-items: baseline; gap: 14px;
-  }
-  .prose h2 .h2-num {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--accent);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    flex-shrink: 0;
-  }
-  .prose h3 {
-    font-size: 19px; font-weight: 600;
-    margin: 2em 0 0.8em; color: var(--text);
-  }
+      .icon-sm {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2;
+      }
 
-  .prose a {
-    color: var(--accent);
-    border-bottom: 1px solid var(--accent-soft);
-    transition: border-color 0.2s;
-  }
-  .prose a:hover { border-bottom-color: var(--accent); }
+      /* ============ ARTICLE ============ */
+      .article {
+        padding: 40px 0 80px;
+      }
 
-  .prose blockquote {
-    margin: 2em 0;
-    padding: 4px 0 4px 26px;
-    border-left: 3px solid var(--accent);
-    font-size: 19px;
-    font-style: italic;
-    line-height: 1.65;
-    color: var(--text);
-    position: relative;
-    transition: border-color 0.3s;
-  }
-  .prose blockquote:hover { border-left-color: #f0d060; }
-  .prose blockquote .quote-author {
-    display: block;
-    margin-top: 14px;
-    font-family: var(--font-mono);
-    font-size: 12px; font-style: normal;
-    letter-spacing: 1.5px; text-transform: uppercase;
-    color: var(--text-muted);
-  }
+      .breadcrumb {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-dim);
+        margin-bottom: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
 
-  .prose ul, .prose ol { margin: 0 0 1.5em; padding-left: 1.4em; }
-  .prose li { margin-bottom: 0.6em; padding-left: 0.4em; }
-  .prose ul li::marker { color: var(--accent); }
-  .prose ol li::marker {
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-weight: 700;
-  }
+      .breadcrumb a {
+        color: var(--text-muted);
+        transition: color 0.2s;
+      }
 
-  .prose strong { font-weight: 600; color: var(--text); }
-  .prose em { font-style: italic; color: var(--accent); }
+      .breadcrumb a:hover {
+        color: var(--accent);
+      }
 
-  /* Callout */
-  .callout {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 22px 26px;
-    margin: 2em 0;
-    font-size: 15px;
-    line-height: 1.65;
-    color: var(--text);
-  }
-  .callout-label {
-    font-family: var(--font-mono);
-    font-size: 11px; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--accent);
-    margin-bottom: 10px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .callout p:last-child { margin-bottom: 0; }
+      .breadcrumb .sep {
+        color: var(--border);
+      }
 
-  /* Divider */
-  .divider {
-    text-align: center;
-    margin: 3em 0;
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 14px;
-    letter-spacing: 12px;
-    opacity: 0.6;
-  }
+      .breadcrumb .current {
+        color: var(--text);
+      }
 
-  /* Pull quote */
-  .pull-quote {
-    margin: 3.5em 0;
-    padding: 32px 0;
-    text-align: center;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    font-size: clamp(22px, 3vw, 30px);
-    font-weight: 300;
-    line-height: 1.35;
-    letter-spacing: -0.3px;
-    color: var(--text);
-    font-style: italic;
-    position: relative;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .pull-quote.is-visible { opacity: 1; transform: translateY(0); }
-  .pull-quote em { color: var(--accent); font-style: italic; }
-  .pull-quote::before,
-  .pull-quote::after {
-    content: "«";
-    position: absolute;
-    font-size: 56px;
-    line-height: 1;
-    color: var(--accent);
-    opacity: 0.35;
-    font-family: Georgia, serif;
-  }
-  .pull-quote::before { top: 8px; left: -8px; }
-  .pull-quote::after  { content: "»"; bottom: -8px; right: -8px; }
-  .pull-quote .pull-author {
-    display: block;
-    margin-top: 18px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-style: normal;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
+      .article-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+        letter-spacing: 0.5px;
+        margin-bottom: 20px;
+      }
 
-  /* Tabella delle tradizioni */
-  .tradizioni {
-    width: 100%;
-    margin: 2em 0;
-    border-collapse: collapse;
-    font-size: 15px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-  .tradizioni th {
-    text-align: left;
-    padding: 14px 20px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-  }
-  .tradizioni td {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border-soft);
-    color: var(--text);
-    vertical-align: top;
-    font-size: 14px;
-  }
-  .tradizioni tr:last-child td { border-bottom: none; }
-  .tradizioni td:first-child {
-    font-family: var(--font-mono);
-    color: var(--accent);
-    font-weight: 700;
-    width: 22%;
-    font-size: 12px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
-  .tradizioni td:nth-child(2) { color: var(--text); }
-  .tradizioni td:nth-child(3) {
-    color: var(--text-muted);
-    font-size: 13px;
-    font-style: italic;
-    width: 34%;
-  }
+      .article-cat {
+        color: var(--accent);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+      }
 
-  /* Note */
-  .prose sup a {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    padding: 1px 6px;
-    border: 1px solid var(--accent);
-    border-radius: 3px;
-    text-decoration: none;
-    margin-left: 2px;
-  }
-  .prose sup a:hover { background: var(--accent-soft); }
+      .article-meta .dot {
+        color: var(--border);
+      }
 
-  /* ============ MICRO-ANIMAZIONI SCROLL ============ */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
-  }
-  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+      .article-title {
+        font-weight: 300;
+        font-size: clamp(30px, 5vw, 48px);
+        line-height: 1.15;
+        letter-spacing: -1px;
+        margin-bottom: 24px;
+        max-width: 800px;
+      }
 
-  .stagger-list li {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .stagger-list.is-visible li { opacity: 1; transform: translateY(0); }
-  .stagger-list.is-visible li:nth-child(1) { transition-delay: 0.05s; }
-  .stagger-list.is-visible li:nth-child(2) { transition-delay: 0.15s; }
-  .stagger-list.is-visible li:nth-child(3) { transition-delay: 0.25s; }
-  .stagger-list.is-visible li:nth-child(4) { transition-delay: 0.35s; }
-  .stagger-list.is-visible li:nth-child(5) { transition-delay: 0.45s; }
+      .article-title em {
+        font-style: italic;
+        color: var(--accent);
+        font-weight: 400;
+      }
 
-  /* ============ FOOTER ARTICOLO ============ */
-  .article-footer {
-    margin-top: 60px;
-    padding-top: 32px;
-    border-top: 1px solid var(--border);
-  }
-  .article-tags {
-    display: flex; flex-wrap: wrap; gap: 8px;
-  }
-  .article-tags a {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    padding: 6px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    transition: all 0.2s;
-  }
-  .article-tags a:hover { color: var(--accent); border-color: var(--accent); }
+      .article-deck {
+        font-size: 19px;
+        line-height: 1.55;
+        color: var(--text-muted);
+        max-width: 680px;
+        margin-bottom: 32px;
+        font-weight: 300;
+      }
 
-  /* ============ LABORATORIO ETICO ============ */
-  .lab {
-    margin-top: 60px;
-    padding: 40px 36px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--radius);
-    position: relative;
-    overflow: hidden;
-  }
-  .lab::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 0% 0%, var(--accent-soft), transparent 60%),
-      radial-gradient(ellipse at 100% 100%, rgba(212, 175, 55, 0.05), transparent 60%);
-    pointer-events: none;
-  }
-  .lab-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    position: relative;
-  }
-  .lab-title {
-    font-family: var(--font-body);
-    font-size: clamp(22px, 3vw, 28px);
-    font-weight: 500;
-    letter-spacing: -0.4px;
-    line-height: 1.25;
-    color: var(--text);
-    margin-bottom: 6px;
-    position: relative;
-    transition: opacity 0.4s ease, transform 0.4s ease;
-  }
-  .lab-source {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--text-dim);
-    margin-bottom: 22px;
-    position: relative;
-    transition: opacity 0.4s ease;
-  }
-  .lab-question {
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--text);
-    margin-bottom: 26px;
-    max-width: 620px;
-    position: relative;
-    padding: 16px 20px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: opacity 0.4s ease;
-  }
-  .lab-answers {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    position: relative;
-    transition: opacity 0.4s ease;
-  }
-  .lab-answer {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    transition: border-color 0.3s, transform 0.2s;
-  }
-  .lab-answer:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-  .lab-answer-tag {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .lab-answer-tag::before {
-    content: "";
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-  .lab-answer--duty .lab-answer-tag::before { background: #9a9a9a; }
-  .lab-answer--duty .lab-answer-tag { color: #b0b0b0; }
-  .lab-answer--self .lab-answer-tag::before { background: #6a6a6a; }
-  .lab-answer--self .lab-answer-tag { color: #8a8a8a; }
-  .lab-answer-text {
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--text-muted);
-  }
-  .lab-title.is-changing,
-  .lab-source.is-changing,
-  .lab-question.is-changing,
-  .lab-answers.is-changing {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  .lab-btn-row {
-    display: flex;
-    align-items: center;
-    margin-top: 26px;
-    position: relative;
-  }
-  .lab-btn {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 11px 22px;
-    border-radius: var(--radius);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.5px;
-    transition: all 0.2s;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .lab-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-1px);
-  }
-  .lab-btn svg {
-    width: 14px; height: 14px;
-    transition: transform 0.4s ease;
-  }
-  .lab-btn:hover svg { transform: rotate(180deg); }
-  .lab-counter {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--text-dim);
-    margin-left: 16px;
-  }
+      .article-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 40px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid var(--border);
+      }
 
-  /* Continua a leggere */
-  .next-article {
-    margin-top: 80px;
-    padding: 40px 0;
-    border-top: 1px solid var(--border);
-  }
-  .next-label {
-    font-family: var(--font-mono);
-    font-size: 11px; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--text-muted);
-    margin-bottom: 16px;
-  }
-  .next-card {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 24px;
-    padding: 28px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: all 0.25s;
-  }
-  .next-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-  .next-card h3 {
-    font-size: 20px; font-weight: 500;
-    color: var(--text); margin-bottom: 6px;
-    letter-spacing: -0.3px;
-  }
-  .next-card p { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
-  .next-arrow {
-    color: var(--accent);
-    font-size: 26px;
-    flex-shrink: 0;
-    transition: transform 0.2s;
-  }
-  .next-card:hover .next-arrow { transform: translateX(6px); }
+      .author-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent) 0%, #b8942c 100%);
+        color: #141414;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 18px;
+      }
 
-  /* ============ FOOTER ============ */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 30px 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .footer-inner {
-    display: flex; flex-wrap: wrap;
-    justify-content: space-between; align-items: center;
-    gap: 20px;
-  }
-  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-  .footer-links a:hover { color: var(--accent); }
+      .author-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 2px;
+      }
 
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 900px) {
-    .article-layout { grid-template-columns: 1fr; gap: 40px; }
-    .article-toc { display: none; }
-    .prose { max-width: 100%; }
-  }
-  @media (max-width: 760px) {
-    .lab-answers { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .header-inner { justify-content: center; text-align: center; }
-    nav ul { gap: 14px; flex-wrap: wrap; justify-content: center; }
-    .article { padding: 24px 0 60px; }
-    .article-cover { margin-bottom: 40px; }
-    .prose { font-size: 16px; line-height: 1.75; }
-    .prose h2 { font-size: 22px; flex-direction: column; gap: 4px; }
-    .prose blockquote { font-size: 17px; padding-left: 20px; }
-    .pull-quote { font-size: 20px; }
-    .next-card { flex-direction: column; align-items: flex-start; }
-    .footer-inner { justify-content: center; text-align: center; }
-    .lab { padding: 28px 22px; }
-    .lab-btn-row { flex-wrap: wrap; gap: 12px; }
-    .lab-counter { margin-left: 0; }
-    .tradizioni td:first-child { width: 30%; font-size: 11px; }
-    .tradizioni td, .tradizioni th { padding: 12px 14px; }
-  }
+      .author-role {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-dim);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
 
-  /* Riduzione movimento */
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-    .reveal, .stagger-list li, .pull-quote { opacity: 1; transform: none; }
-  }
-    /* ═══════════════════════════════════════════════════════════
+      /* ============ COVER ANIMATA: bussola morale ============ */
+      .article-cover {
+        width: 100%;
+        aspect-ratio: 960 / 400;
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        margin-bottom: 60px;
+        background: var(--bg-elevated);
+        position: relative;
+      }
+
+      .article-cover svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      @keyframes glowBreathe {
+
+        0%,
+        100% {
+          opacity: 0.6;
+          transform: scale(1);
+        }
+
+        50% {
+          opacity: 1;
+          transform: scale(1.04);
+        }
+      }
+
+      @keyframes ringRotate {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes ringRotateRev {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(-360deg);
+        }
+      }
+
+      @keyframes needleSway {
+
+        0%,
+        100% {
+          transform: rotate(-9deg);
+        }
+
+        50% {
+          transform: rotate(9deg);
+        }
+      }
+
+      @keyframes needleSwayGhost {
+
+        0%,
+        100% {
+          transform: rotate(16deg);
+        }
+
+        50% {
+          transform: rotate(-16deg);
+        }
+      }
+
+      @keyframes dotTwinkle {
+
+        0%,
+        100% {
+          opacity: 0.25;
+        }
+
+        50% {
+          opacity: 0.9;
+        }
+      }
+
+      .cv-glow {
+        animation: glowBreathe 7s ease-in-out infinite;
+        transform-origin: 480px 200px;
+      }
+
+      .cv-ring-1 {
+        animation: ringRotate 90s linear infinite;
+        transform-origin: 480px 200px;
+      }
+
+      .cv-ring-2 {
+        animation: ringRotateRev 130s linear infinite;
+        transform-origin: 480px 200px;
+      }
+
+      .cv-ring-3 {
+        animation: ringRotate 180s linear infinite;
+        transform-origin: 480px 200px;
+      }
+
+      .cv-needle {
+        animation: needleSway 7s ease-in-out infinite;
+        transform-origin: 480px 200px;
+      }
+
+      .cv-needle-ghost {
+        animation: needleSwayGhost 9.5s ease-in-out infinite;
+        transform-origin: 480px 200px;
+      }
+
+      .cv-dot-1 {
+        animation: dotTwinkle 3s ease-in-out infinite;
+      }
+
+      .cv-dot-2 {
+        animation: dotTwinkle 3.4s ease-in-out infinite 0.5s;
+      }
+
+      .cv-dot-3 {
+        animation: dotTwinkle 3.8s ease-in-out infinite 1s;
+      }
+
+      .cv-dot-4 {
+        animation: dotTwinkle 4.2s ease-in-out infinite 1.5s;
+      }
+
+      /* ============ LAYOUT ============ */
+      .article-layout {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 60px;
+        align-items: start;
+      }
+
+      .article-toc {
+        position: sticky;
+        top: 100px;
+        align-self: start;
+      }
+
+      .toc-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .article-toc ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .article-toc a {
+        display: block;
+        font-size: 13px;
+        color: var(--text-muted);
+        padding: 6px 0 6px 12px;
+        border-left: 2px solid transparent;
+        transition: all 0.2s;
+        line-height: 1.4;
+      }
+
+      .article-toc a:hover {
+        color: var(--text);
+      }
+
+      .article-toc a.is-active {
+        color: var(--accent);
+        border-left-color: var(--accent);
+        background: linear-gradient(90deg, var(--accent-soft), transparent 60%);
+      }
+
+      /* ============ PROSE ============ */
+      .prose {
+        max-width: 680px;
+        font-size: 17px;
+        line-height: 1.8;
+        color: var(--text);
+      }
+
+      .prose p {
+        margin-bottom: 1.5em;
+      }
+
+      .prose>p:first-of-type::first-letter {
+        float: left;
+        font-family: var(--font-mono);
+        font-size: 4.4em;
+        line-height: 0.85;
+        margin: 0.08em 0.14em 0 0;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .prose h2 {
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1.25;
+        letter-spacing: -0.5px;
+        margin: 2.5em 0 1em;
+        padding-top: 0.5em;
+        border-top: 1px solid var(--border);
+        color: var(--text);
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+      }
+
+      .prose h2 .h2-num {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        flex-shrink: 0;
+      }
+
+      .prose h3 {
+        font-size: 19px;
+        font-weight: 600;
+        margin: 2em 0 0.8em;
+        color: var(--text);
+      }
+
+      .prose a {
+        color: var(--accent);
+        border-bottom: 1px solid var(--accent-soft);
+        transition: border-color 0.2s;
+      }
+
+      .prose a:hover {
+        border-bottom-color: var(--accent);
+      }
+
+      .prose blockquote {
+        margin: 2em 0;
+        padding: 4px 0 4px 26px;
+        border-left: 3px solid var(--accent);
+        font-size: 19px;
+        font-style: italic;
+        line-height: 1.65;
+        color: var(--text);
+        position: relative;
+        transition: border-color 0.3s;
+      }
+
+      .prose blockquote:hover {
+        border-left-color: #f0d060;
+      }
+
+      .prose blockquote .quote-author {
+        display: block;
+        margin-top: 14px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-style: normal;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .prose ul,
+      .prose ol {
+        margin: 0 0 1.5em;
+        padding-left: 1.4em;
+      }
+
+      .prose li {
+        margin-bottom: 0.6em;
+        padding-left: 0.4em;
+      }
+
+      .prose ul li::marker {
+        color: var(--accent);
+      }
+
+      .prose ol li::marker {
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-weight: 700;
+      }
+
+      .prose strong {
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .prose em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      /* Callout */
+      .callout {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: var(--radius);
+        padding: 22px 26px;
+        margin: 2em 0;
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--text);
+      }
+
+      .callout-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .callout p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Divider */
+      .divider {
+        text-align: center;
+        margin: 3em 0;
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 12px;
+        opacity: 0.6;
+      }
+
+      /* Pull quote */
+      .pull-quote {
+        margin: 3.5em 0;
+        padding: 32px 0;
+        text-align: center;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        font-size: clamp(22px, 3vw, 30px);
+        font-weight: 300;
+        line-height: 1.35;
+        letter-spacing: -0.3px;
+        color: var(--text);
+        font-style: italic;
+        position: relative;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .pull-quote.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .pull-quote em {
+        color: var(--accent);
+        font-style: italic;
+      }
+
+      .pull-quote::before,
+      .pull-quote::after {
+        content: "«";
+        position: absolute;
+        font-size: 56px;
+        line-height: 1;
+        color: var(--accent);
+        opacity: 0.35;
+        font-family: Georgia, serif;
+      }
+
+      .pull-quote::before {
+        top: 8px;
+        left: -8px;
+      }
+
+      .pull-quote::after {
+        content: "»";
+        bottom: -8px;
+        right: -8px;
+      }
+
+      .pull-quote .pull-author {
+        display: block;
+        margin-top: 18px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-style: normal;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      /* Tabella delle tradizioni */
+      .tradizioni {
+        width: 100%;
+        margin: 2em 0;
+        border-collapse: collapse;
+        font-size: 15px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .tradizioni th {
+        text-align: left;
+        padding: 14px 20px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .tradizioni td {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border-soft);
+        color: var(--text);
+        vertical-align: top;
+        font-size: 14px;
+      }
+
+      .tradizioni tr:last-child td {
+        border-bottom: none;
+      }
+
+      .tradizioni td:first-child {
+        font-family: var(--font-mono);
+        color: var(--accent);
+        font-weight: 700;
+        width: 22%;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .tradizioni td:nth-child(2) {
+        color: var(--text);
+      }
+
+      .tradizioni td:nth-child(3) {
+        color: var(--text-muted);
+        font-size: 13px;
+        font-style: italic;
+        width: 34%;
+      }
+
+      /* Note */
+      .prose sup a {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 1px 6px;
+        border: 1px solid var(--accent);
+        border-radius: 3px;
+        text-decoration: none;
+        margin-left: 2px;
+      }
+
+      .prose sup a:hover {
+        background: var(--accent-soft);
+      }
+
+      /* ============ MICRO-ANIMAZIONI SCROLL ============ */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .stagger-list li {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .stagger-list.is-visible li {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .stagger-list.is-visible li:nth-child(1) {
+        transition-delay: 0.05s;
+      }
+
+      .stagger-list.is-visible li:nth-child(2) {
+        transition-delay: 0.15s;
+      }
+
+      .stagger-list.is-visible li:nth-child(3) {
+        transition-delay: 0.25s;
+      }
+
+      .stagger-list.is-visible li:nth-child(4) {
+        transition-delay: 0.35s;
+      }
+
+      .stagger-list.is-visible li:nth-child(5) {
+        transition-delay: 0.45s;
+      }
+
+      /* ============ FOOTER ARTICOLO ============ */
+      .article-footer {
+        margin-top: 60px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+      }
+
+      .article-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .article-tags a {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        transition: all 0.2s;
+      }
+
+      .article-tags a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* ============ LABORATORIO ETICO ============ */
+      .lab {
+        margin-top: 60px;
+        padding: 40px 36px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: var(--radius);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .lab::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse at 0% 0%, var(--accent-soft), transparent 60%),
+          radial-gradient(ellipse at 100% 100%, rgba(212, 175, 55, 0.05), transparent 60%);
+        pointer-events: none;
+      }
+
+      .lab-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+      }
+
+      .lab-title {
+        font-family: var(--font-body);
+        font-size: clamp(22px, 3vw, 28px);
+        font-weight: 500;
+        letter-spacing: -0.4px;
+        line-height: 1.25;
+        color: var(--text);
+        margin-bottom: 6px;
+        position: relative;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .lab-source {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: var(--text-dim);
+        margin-bottom: 22px;
+        position: relative;
+        transition: opacity 0.4s ease;
+      }
+
+      .lab-question {
+        font-size: 15px;
+        line-height: 1.7;
+        color: var(--text);
+        margin-bottom: 26px;
+        max-width: 620px;
+        position: relative;
+        padding: 16px 20px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        transition: opacity 0.4s ease;
+      }
+
+      .lab-answers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        position: relative;
+        transition: opacity 0.4s ease;
+      }
+
+      .lab-answer {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        transition: border-color 0.3s, transform 0.2s;
+      }
+
+      .lab-answer:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .lab-answer-tag {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .lab-answer-tag::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+
+      .lab-answer--duty .lab-answer-tag::before {
+        background: #9a9a9a;
+      }
+
+      .lab-answer--duty .lab-answer-tag {
+        color: #b0b0b0;
+      }
+
+      .lab-answer--self .lab-answer-tag::before {
+        background: #6a6a6a;
+      }
+
+      .lab-answer--self .lab-answer-tag {
+        color: #8a8a8a;
+      }
+
+      .lab-answer-text {
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--text-muted);
+      }
+
+      .lab-title.is-changing,
+      .lab-source.is-changing,
+      .lab-question.is-changing,
+      .lab-answers.is-changing {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      .lab-btn-row {
+        display: flex;
+        align-items: center;
+        margin-top: 26px;
+        position: relative;
+      }
+
+      .lab-btn {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 11px 22px;
+        border-radius: var(--radius);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .lab-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .lab-btn svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.4s ease;
+      }
+
+      .lab-btn:hover svg {
+        transform: rotate(180deg);
+      }
+
+      .lab-counter {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: var(--text-dim);
+        margin-left: 16px;
+      }
+
+      /* Continua a leggere */
+      .next-article {
+        margin-top: 80px;
+        padding: 40px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .next-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+
+      .next-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 28px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        transition: all 0.25s;
+      }
+
+      .next-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .next-card h3 {
+        font-size: 20px;
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 6px;
+        letter-spacing: -0.3px;
+      }
+
+      .next-card p {
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      .next-arrow {
+        color: var(--accent);
+        font-size: 26px;
+        flex-shrink: 0;
+        transition: transform 0.2s;
+      }
+
+      .next-card:hover .next-arrow {
+        transform: translateX(6px);
+      }
+
+      /* ============ FOOTER ============ */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 30px 0;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      /* ============ RESPONSIVE ============ */
+      @media (max-width: 900px) {
+        .article-layout {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .article-toc {
+          display: none;
+        }
+
+        .prose {
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .lab-answers {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .header-inner {
+          justify-content: center;
+          text-align: center;
+        }
+
+        nav ul {
+          gap: 14px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .article {
+          padding: 24px 0 60px;
+        }
+
+        .article-cover {
+          margin-bottom: 40px;
+        }
+
+        .prose {
+          font-size: 16px;
+          line-height: 1.75;
+        }
+
+        .prose h2 {
+          font-size: 22px;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .prose blockquote {
+          font-size: 17px;
+          padding-left: 20px;
+        }
+
+        .pull-quote {
+          font-size: 20px;
+        }
+
+        .next-card {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .footer-inner {
+          justify-content: center;
+          text-align: center;
+        }
+
+        .lab {
+          padding: 28px 22px;
+        }
+
+        .lab-btn-row {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .lab-counter {
+          margin-left: 0;
+        }
+
+        .tradizioni td:first-child {
+          width: 30%;
+          font-size: 11px;
+        }
+
+        .tradizioni td,
+        .tradizioni th {
+          padding: 12px 14px;
+        }
+      }
+
+      /* Riduzione movimento */
+      @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .reveal,
+        .stagger-list li,
+        .pull-quote {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ═══════════════════════════════════════════════════════════
    GTRANSLATE — Stile personalizzato per il selettore lingua
    ═══════════════════════════════════════════════════════════ */
       /* Allinea il contenitore */
@@ -829,13 +1304,14 @@
         font-size: 0.65rem;
         padding: 0.2rem 1.8rem 0.2rem 0.6rem;
       }
-</style>
-</head>
-<body>
+    </style>
+  </head>
 
-<div class="reading-progress" id="readingProgress"></div>
+  <body>
 
-<!-- Header -->
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- Header -->
     <header>
       <div class="container header-inner">
         <a href="../index.html" class="logo"><span class="num"></span> Echi di Sofia</a>
@@ -853,550 +1329,555 @@
         <div class="gtranslate_wrapper"></div>
         </nav>
       </div>
-</header>
+    </header>
 
-<article class="article container">
+    <article class="article container">
 
-  <nav class="breadcrumb" aria-label="Percorso">
-    <a href="../index.html">Home</a>
-    <span class="sep">/</span>
-    <a href="#">Etica</a>
-    <span class="sep">/</span>
-    <span class="current">Che cosa devo fare?</span>
-  </nav>
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="#">Etica</a>
+        <span class="sep">/</span>
+        <span class="current">Che cosa devo fare?</span>
+      </nav>
 
-  <div class="article-meta">
-    <span class="article-cat">Etica</span>
-    <span class="dot">·</span>
-    <span>14 min di lettura</span>
-    <span class="dot">·</span>
-    <time datetime="2025-12-02">2 dicembre 2025</time>
-  </div>
-
-  <h1 class="article-title">Che cosa <em>devo</em> fare?</h1>
-
-  <p class="article-deck">L'etica è la domanda più antica e più scomoda della filosofia: non «che cosa è», ma «che cosa è giusto». Un viaggio tra virtù, doveri, conseguenze e cura — per capire perché nessuna risposta basta da sola.</p>
-
-  <div class="article-author">
-    <div class="author-avatar">E</div>
-    <div>
-      <div class="author-name">Echi di Sofia</div>
-      <div class="author-role">Filosofia morale</div>
-    </div>
-  </div>
-
-  <!-- Cover animata: bussola morale -->
-  <div class="article-cover">
-    <svg viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <radialGradient id="ethGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#d4af37" stop-opacity="0.2"/>
-          <stop offset="55%" stop-color="#d4af37" stop-opacity="0.05"/>
-          <stop offset="100%" stop-color="#141414" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="ethBg" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#1c1c1c"/>
-          <stop offset="100%" stop-color="#0f0f0f"/>
-        </linearGradient>
-      </defs>
-
-      <rect width="960" height="400" fill="url(#ethBg)"/>
-      <circle class="cv-glow" cx="480" cy="200" r="250" fill="url(#ethGlow)"/>
-
-      <!-- Anelli tratteggiati rotanti -->
-      <g fill="none" stroke="#d4af37">
-        <circle class="cv-ring-1" cx="480" cy="200" r="155" stroke-width="0.6" stroke-dasharray="3 9" opacity="0.45"/>
-        <circle class="cv-ring-2" cx="480" cy="200" r="125" stroke-width="0.5" stroke-dasharray="2 11" opacity="0.3"/>
-        <circle class="cv-ring-3" cx="480" cy="200" r="95" stroke-width="0.4" stroke-dasharray="1 13" opacity="0.22"/>
-      </g>
-
-      <!-- Tacche della bussola -->
-      <g stroke="#d4af37" stroke-width="0.6" opacity="0.4">
-        <line x1="480" y1="52" x2="480" y2="64"/>
-        <line x1="480" y1="52" x2="480" y2="64" transform="rotate(30 480 200)"/>
-        <line x1="480" y1="52" x2="480" y2="64" transform="rotate(60 480 200)"/>
-        <line x1="480" y1="52" x2="480" y2="64" transform="rotate(90 480 200)"/>
-        <line x1="480" y1="52" x2="480" y2="64" transform="rotate(120 480 200)"/>
-        <line x1="480" y1="52" x2="480" y2="64" transform="rotate(150 480 200)"/>
-        <line x1="480" y1="52" x2="480" y2="64" transform="rotate(180 480 200)"/>
-        <line x1="480" y1="52" x2="480" y2="64" transform="rotate(210 480 200)"/>
-        <line x1="480" y1="52" x2="480" y2="64" transform="rotate(240 480 200)"/>
-        <line x1="480" y1="52" x2="480" y2="64" transform="rotate(270 480 200)"/>
-        <line x1="480" y1="52" x2="480" y2="64" transform="rotate(300 480 200)"/>
-        <line x1="480" y1="52" x2="480" y2="64" transform="rotate(330 480 200)"/>
-      </g>
-
-      <!-- Rosa dei venti a 8 punte -->
-      <polygon points="480,90 505,175 590,200 505,225 480,310 455,225 370,200 455,175"
-               fill="none" stroke="#d4af37" stroke-width="1" opacity="0.55"/>
-      <polygon points="480,120 495,185 560,200 495,215 480,280 465,215 400,200 465,185"
-               fill="none" stroke="#d4af37" stroke-width="0.6" opacity="0.3"/>
-
-      <!-- Punti cardinali -->
-      <g font-family="JetBrains Mono, monospace" font-size="10" fill="#d4af37" opacity="0.6" letter-spacing="1">
-        <text x="476" y="44">N</text>
-        <text x="476" y="368">S</text>
-        <text x="636" y="204">E</text>
-        <text x="314" y="204">O</text>
-      </g>
-
-      <!-- Punti luminosi ai quattro angoli -->
-      <g fill="#d4af37">
-        <circle class="cv-dot-1" cx="569" cy="111" r="2.5" opacity="0.5"/>
-        <circle class="cv-dot-2" cx="569" cy="289" r="2.5" opacity="0.5"/>
-        <circle class="cv-dot-3" cx="391" cy="289" r="2.5" opacity="0.5"/>
-        <circle class="cv-dot-4" cx="391" cy="111" r="2.5" opacity="0.5"/>
-      </g>
-
-      <!-- Ago fantasma (il dubbio) -->
-      <g class="cv-needle-ghost">
-        <polygon points="480,120 475,200 485,200" fill="#6a6a6a" opacity="0.35"/>
-        <polygon points="480,280 475,200 485,200" fill="#6a6a6a" opacity="0.25"/>
-      </g>
-
-      <!-- Ago principale (la scelta) -->
-      <g class="cv-needle">
-        <polygon points="480,105 474,200 486,200" fill="#d4af37" opacity="0.95"/>
-        <polygon points="480,295 474,200 486,200" fill="#8a8a8a" opacity="0.7"/>
-      </g>
-
-      <!-- Perno centrale -->
-      <circle cx="480" cy="200" r="8" fill="#141414" stroke="#d4af37" stroke-width="1.2"/>
-      <circle cx="480" cy="200" r="2.5" fill="#d4af37"/>
-
-      <!-- Orizzonte -->
-      <path d="M 0 393 Q 240 388 480 391 Q 720 394 960 390" fill="none" stroke="#d4af37" stroke-width="0.4" opacity="0.18"/>
-    </svg>
-  </div>
-
-  <!-- Layout con ToC -->
-  <div class="article-layout">
-
-    <aside class="article-toc" aria-label="Indice dell'articolo">
-      <div class="toc-label">In questo articolo</div>
-      <ul>
-        <li><a href="#domanda" class="toc-link">La domanda</a></li>
-        <li><a href="#carattere" class="toc-link">Il carattere</a></li>
-        <li><a href="#dovere" class="toc-link">Il dovere</a></li>
-        <li><a href="#conseguenze" class="toc-link">Le conseguenze</a></li>
-        <li><a href="#giustizia" class="toc-link">La giustizia</a></li>
-        <li><a href="#cura" class="toc-link">La cura</a></li>
-        <li><a href="#metaetica" class="toc-link">Al di là delle teorie</a></li>
-        <li><a href="#oggi" class="toc-link">L'etica oggi</a></li>
-      </ul>
-    </aside>
-
-    <div class="prose" id="articleBody">
-
-      <p>Immagina un medico di turno, alle tre di notte, in un pronto soccorso affollato. Ha un solo posto in rianimazione. Due pazienti lo potrzebbero: un uomo di settant'anni, molto grave, e una ragazza di vent'anni, grave ma con più probabilità di farcela. Non c'è tempo per consulti, non c'è nessuno da chiamare. Deve decidere. Non è una questione di competenza tecnica — la medicina gli dice che entrambi hanno bisogno di quel posto. È una questione di <em>valori</em>: chi salvare? e perché?</p>
-
-      <p>Questa scena, che si ripete ogni giorno in qualche ospedale del mondo, è il luogo in cui l'etica smette di essere una parola da salotto e diventa una domanda concreta. E non è un caso isolato. L'etica è ovunque: nel codice deontologico del medico, nelle scelte di un'azienda che delocalizza, nel modo in cui educhiamo i figli, in una legge sull'immigrazione, nella programmazione di un'auto a guida autonoma. La parola circola continuamente — «etica del lavoro», «etica professionale», «intelligenza artificiale etica», «codice etico» — e proprio per questo rischia di svuotarsi. Se tutto è etica, nulla lo è più.</p>
-
-      <p>Vale la pena, allora, tornare alla domanda originaria. Non «che cosa è l'etica?» in astratto, ma: <strong>che cosa devo fare?</strong> È la domanda che Socrate poneva agli ateniesi e che nessuno può evitare, nemmeno chi non ha mai aperto un libro di filosofia. Per risponderle, la filosofia ha costruito nei secoli alcune grandi mappe. Nessuna è definitiva. Tutte, però, dicono qualcosa di vero su di noi.</p>
-
-      <h2 id="domanda"><span class="h2-num">01</span>La domanda</h2>
-
-      <p>Prima di tutto, una distinzione. La parola <em>etica</em> viene dal greco <em>ēthos</em>, che significa "carattere", "modo di essere", "dimora abituale". La parola <em>morale</em> viene dal latino <em>mos</em>, che significa la stessa cosa: costume, abitudine, modo di comportarsi. Sono due parole diverse per la stessa idea: non ciò che facciamo una volta, ma il modo in cui siamo soliti fare. L'etica non riguarda gli atti isolati: riguarda la forma della vita.</p>
-
-      <p>Su questa base, la filosofia ha distinto tre livelli di discorso, che è utile tenere separati:</p>
-
-      <ul class="stagger-list">
-        <li><strong>L'etica normativa</strong> — cerca il criterio di ciò che è giusto: che cosa devo fare? quali azioni sono buone? È il cuore della disciplina.</li>
-        <li><strong>La metaetica</strong> — non chiede che cosa sia giusto, ma che cosa <em>significa</em> dire "giusto". I giudizi morali descrivono fatti o esprimono emozioni? Esistono verità morali oggettive?</li>
-        <li><strong>L'etica applicata</strong> — porta i criteri nei casi concreti: bioetica, etica ambientale, etica delle tecnologie, etica degli affari.</li>
-      </ul>
-
-      <p>La domanda del medico di turno appartiene al terzo livello, ma non può essere risolta senza il primo. E il primo, a sua volta, poggia su una scelta metaetica: se non esistesse alcuna verità morale, il medico non avrebbe nulla su cui basare la sua decisione. Il fatto che sentiamo il peso di quella scelta — che non ci sembri arbitraria come scegliere un colore — dice qualcosa su come funzioniamo.</p>
-
-      <h2 id="carattere"><span class="h2-num">02</span>Il carattere</h2>
-
-      <p>La prima grande mappa è la più antica, ed è quella di Aristotele. La sua domanda non è «che cosa devo fare?» ma «<strong>che tipo di persona devo essere?</strong>». L'etica delle virtù parte da un'osservazione semplice: non prendiamo decisioni nel vuoto. Le prendiamo con il carattere che ci siamo costruiti, con le abitudini che abbiamo consolidato, con la sensibilità che abbiamo educato. Se il carattere è la radice, le azioni sono i frutti.</p>
-
-      <p>Per Aristotele, la virtù (<em>aretē</em>) è una <strong>disposizione stabile</strong> a scegliere bene, e si acquisisce con l'esercizio, come si impara a suonare uno strumento. Non nasciamo giusti: diventiamo giusti compiendo ripetutamente azioni giuste, fino a che non ci vengono naturali. La virtù è <em>abito</em>, nel senso etimologico: un modo di essere che ci appartiene.</p>
-
-      <p>Il criterio per orientarsi è celebre e spesso frainteso: il <strong>giusto mezzo</strong>. Coraggio è il mezzo tra viltà e temerarietà; generosità tra avarizia e prodigalità; gentilezza tra rudezza e piaggeria. Ma «mezzo» non significa mediocrità o compromesso: significa <em>il punto giusto</em>, che cambia a seconda delle circostanze e delle persone. Per questo serve la <em>phronesis</em>, la saggezza pratica: la capacità di vedere, caso per caso, che cosa richiede la situazione. Non è una regola: è un occhio educato.</p>
-
-      <blockquote>
-        «La virtù è una disposizione abituale a scegliere, determinata dalla ragione e secondo la regola del saggio: il giusto mezzo rispetto a noi.»
-        <span class="quote-author">— Aristotele, Etica Nicomachea, II</span>
-      </blockquote>
-
-      <p>L'etica delle virtù è stata a lungo marginalizzata nella filosofia moderna, che preferiva le regole. Nel Novecento è tornata al centro — con Elisabeth Anscombe, Alasdair MacIntyre, Philippa Foot — perché risponde a una domanda che le teorie delle regole trascurano: <em>come si diventa</em> capaci di agire bene? Non basta conoscere il criterio: bisogna avere l'occhio, l'abitudine, il carattere. E il carattere non si scarica da un manuale.</p>
-
-      <h2 id="dovere"><span class="h2-num">03</span>Il dovere</h2>
-
-      <p>La seconda mappa è quella di Kant, e rovescia la prospettiva. Non conta che tipo di persona sei, né quali conseguenze avrà la tua azione: conta se l'azione è <strong>giusta in sé</strong>. La morale non è una questione di risultati né di sentimenti: è una questione di <em>dovere</em>. E il dovere si riconosce da un criterio formale, che Kant chiama <strong>imperativo categorico</strong>.</p>
-
-      <p>La prima formulazione è quella dell'universalizzabilità: «Agisci solo secondo quella massima che puoi volere diventi legge universale». Prova a mentire per interesse: la massima «mentirò quando mi conviene» non può essere universalizzata, perché se tutti mentissero la menzogna non funzionerebbe più (nessuno crederebbe a nessuno, e mentire non servirebbe). La contraddizione non è morale, è logica: la massima si autodistrugge.</p>
-
-      <p>La seconda formulazione è quella dell'umanità come fine:</p>
-
-      <blockquote>
-        «Agisci in modo da trattare l'umanità, tanto nella tua persona quanto nella persona di ogni altro, sempre anche come fine, mai semplicemente come mezzo.»
-        <span class="quote-author">— Immanuel Kant, Fondazione della metafisica dei costumi, 1785</span>
-      </blockquote>
-
-      <p>È una frase che ha cambiato la storia, e che sta alla base di tutta la riflessione sui diritti umani. Dire che una persona è un <em>fine</em> significa che ha un valore che non si misura con l'utilità: la sua dignità non si scambia con nulla. Non posso usarla come strumento per i miei scopi, nemmeno se ne ricavo un bene maggiore per molti altri. Il singolo non è sacrificabile al numero.</p>
-
-      <p>L'etica deontologica ha una forza straordinaria: protegge l'individuo, stabilisce limiti che non si possono oltrepassare, rende la morale indipendente dalle conseguenze (che non controlliamo). Ma ha anche un prezzo: può diventare rigida, astratta, indifferente al dolore reale. Il caso più discusso è la posizione di Kant sulla menzogna: nella sua risposta a Benjamin Constant (1797), sostenne che non si deve mentire <em>mai</em>, nemmeno a un assassino che chiede dove si nasconde il tuo amico. È una conclusione che molti trovano inaccettabile — e che mostra il limite di un'etica del puro dovere.</p>
-
-      <h2 id="conseguenze"><span class="h2-num">04</span>Le conseguenze</h2>
-
-      <p>La terza mappa è quella dell'utilitarismo, formulata da Jeremy Bentham e raffinata da John Stuart Mill. Qui il criterio non è il carattere né il dovere, ma il <strong>risultato</strong>: un'azione è giusta se produce il maggior bene possibile per il maggior numero di persone. Il bene, per Bentham, è il piacere; per Mill, è la felicità nel senso ampio di fioritura umana. La morale diventa una specie di calcolo.</p>
-
-      <p>L'utilitarismo ha un fascino potente: è razionale, misurabile, orientato al benessere concreto delle persone. È la logica che sta dietro alle politiche sanitarie, alle assicurazioni, alle decisioni economiche, e in parte anche alla scelta del medico di turno (salvare chi ha più probabilità di farcela massimizza i risultati). Ma ha anche problemi seri, che la filosofia del Novecento ha messo a fuoco con durezza.</p>
-
-      <p>Il primo è la <strong>giustizia distributiva</strong>: se basta massimizzare la somma del benessere, allora una società in cui pochi stanno benissimo e molti stanno male può risultare "migliore" di una società più equa ma con meno benessere totale. Il secondo è l'<strong>integrità personale</strong>: Bernard Williams ha mostrato che l'utilitarismo, chiedendoci di essere sempre neutrali e calcolatori, ci chiede di rinunciare ai nostri progetti e alle nostre relazioni più care — cioè a ciò che rende la nostra vita <em>la nostra</em> vita. Il terzo è il rischio di <strong>sacrificare l'innocente</strong>: se il calcolo lo richiede, l'utilitarismo può giustificare l'uccisione di uno per salvarne cinque. La dignità kantiana oppone un alt.</p>
-
-      <div class="pull-quote">
-        «Nessuna delle tre grandi tradizioni ha ragione da sola. Ognuna vede una parte della vita morale che le altre rischiano di perdere.»
-        <span class="pull-author">— Il punto di partenza dell'etica contemporanea</span>
+      <div class="article-meta">
+        <span class="article-cat">Etica</span>
+        <span class="dot">·</span>
+        <span>14 min di lettura</span>
+        <span class="dot">·</span>
+        <time datetime="2025-12-02">2 dicembre 2025</time>
       </div>
 
-      <table class="tradizioni">
-        <thead>
-          <tr>
-            <th>Tradizione</th>
-            <th>Che cosa guarda</th>
-            <th>Il rischio</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Virtù<br><span style="color:#6a6a6a;font-weight:400;font-size:11px">Aristotele</span></td>
-            <td>Il carattere e le abitudini di chi agisce: che persona sto diventando?</td>
-            <td>Poco normativa: non dice che cosa fare nei casi difficili, e può diventare conservatrice.</td>
-          </tr>
-          <tr>
-            <td>Dovere<br><span style="color:#6a6a6a;font-weight:400;font-size:11px">Kant</span></td>
-            <td>La forma dell'azione: è universalizzabile? rispetta la persona come fine?</td>
-            <td>Rigidità: può imporre doveri assurdi e ignorare le conseguenze reali.</td>
-          </tr>
-          <tr>
-            <td>Conseguenze<br><span style="color:#6a6a6a;font-weight:400;font-size:11px">Bentham · Mill</span></td>
-            <td>Il risultato: quanta felicità, quanta sofferenza, per quante persone?</td>
-            <td>Può giustificare sacrifici ingiusti e chiedere all'individuo di annullarsi nel calcolo.</td>
-          </tr>
-        </tbody>
-      </table>
+      <h1 class="article-title">Che cosa <em>devo</em> fare?</h1>
 
-      <h2 id="giustizia"><span class="h2-num">05</span>La giustizia</h2>
+      <p class="article-deck">L'etica è la domanda più antica e più scomoda della filosofia: non «che cosa è», ma «che cosa è giusto». Un viaggio tra virtù, doveri, conseguenze e cura — per capire perché nessuna risposta basta da sola.</p>
 
-      <p>Nel 1971, John Rawls pubblica <em>Una teoria della giustizia</em> e sposta il dibattito. La domanda non è più soltanto «che cosa devo fare?» ma «<strong>quali regole sono giuste?</strong>», cioè: che cosa rende equa una società? Per rispondere, Rawls usa un esperimento mentale diventato celebre: il <strong>velo d'ignoranza</strong>.</p>
-
-      <p>Immagina di dover scegliere i principi fondamentali della tua società senza sapere <em>chi sarai</em> in quella società: ricco o povero, uomo o donna, sano o malato, nato in una famiglia colta o analfabeta. Dietro il velo, nessuno può privilegiare la propria posizione, perché non sa quale sia. Quali principi sceglieresti?</p>
-
-      <p>Rawls sostiene che sceglieresti due cose. Primo, <strong>uguali libertà di base</strong> per tutti: nessuno accetterebbe di nascere senza libertà. Secondo, l'<strong>uguaglianza delle opportunità</strong> con un principio di differenza: le disuguaglianze sono ammesse solo se vanno a beneficio dei meno avvantaggiati. Perché? Perché se non sai chi sarai, devi mettere in conto di essere il più sfortunato: e allora vuoi una società in cui anche il più sfortunato stia il meglio possibile.</p>
-
-      <p>È un modo elegante di fondare l'eguaglianza senza postulare una natura umana buona: basta la razionalità prudente di chi non sa dove gli toccherà nascere. Ma è anche un modo di intendere la morale come <strong>contratto</strong>: giusto è ciò che persone libere e razionali accetterebbero di stabilire insieme. La morale non viene dall'alto (Dio, la natura, la ragione cosmica): viene da un accordo tra pari.</p>
-
-      <p>Le critiche non sono mancate. I comunitaristi — MacIntyre, Taylor, Sandel — hanno obiettato che il velo d'ignoranza produce un soggetto astratto, senza legami, senza storia, senza appartenenze. Ma noi non siamo mai "nessuno": siamo figli, cittadini, membri di comunità concrete, con doveri particolari che nessun contratto universale può catturare. La domanda «che cosa devo fare?» non si pone mai nel vuoto: si pone sempre <em>qui</em>, con <em>queste</em> persone.</p>
-
-      <h2 id="cura"><span class="h2-num">06</span>La cura</h2>
-
-      <p>Ed è proprio da questa obiezione che nasce la mappa più recente: l'<strong>etica della cura</strong>. Nel 1982, Carol Gilligan pubblica <em>Con voce di donna</em> e mostra, sulla base di ricerche empiriche, che il ragionamento morale delle donne tende a seguire una logica diversa da quella dominante: non tanto i diritti e le regole, quanto le <strong>relazioni</strong> e le <strong>responsabilità</strong>. Non «che cosa è giusto in astratto?», ma «di chi mi devo prendere cura, e come?».</p>
-
-      <p>Gilligan non dice che le donne sono moralmente migliori. Dice che la filosofia morale aveva scambiato <em>una</em> voce per <em>la</em> voce umana. L'etica della cura — sviluppata poi da Nel Noddings, Sara Ruddick, Joan Tronto — mette al centro la vulnerabilità e la dipendenza: nessuno di noi è autosufficiente. Siamo tutti, per lunghi periodi della vita, dipendenti da qualcuno che si prenda cura di noi. Un'etica che ignora questo fatto descrive un soggetto che non esiste.</p>
-
-      <p>Su un altro versante, Emmanuel Lévinas radicalizza la stessa intuizione. Per lui l'etica non nasce da un calcolo né da un dovere astratto: nasce dall'<strong>incontro con il volto dell'altro</strong>. Il volto mi guarda, mi chiede, mi obbliga prima ancora che io decida. «L'etica è la filosofia prima», scrive: non un capitolo della filosofia, ma la sua radice. Prima di chiederci che cosa sappiamo, siamo già responsabili di qualcuno.</p>
-
-      <h2 id="metaetica"><span class="h2-num">07</span>Al di là delle teorie</h2>
-
-      <p>Tutte queste mappe, però, poggiano su una domanda più profonda: <strong>esistono verità morali?</strong> È il territorio della metaetica, e vale la pena attraversarlo almeno di passaggio.</p>
-
-      <p>Nel 1739, David Hume formulò quella che è nota come <strong>legge di Hume</strong>: da premesse descrittive («questo è così») non si possono trarre conclusioni prescrittive («dunque si deve fare così»). Il dovere non si deduce dall'essere. È un'abitudine della mente, per Hume, non una proprietà del mondo: la morale nasce dal sentimento, non dalla ragione.</p>
-
-      <p>Nel 1903, George Edward Moore aggiunse un altro tassello con la <strong>fallacia naturalistica</strong>: definire il "bene" con una proprietà naturale (il piacere, l'evoluzione, ciò che è utile) è un errore, perché "bene" è un concetto semplice e indefinibile, come il giallo: non si spiega a chi non lo vede. Da qui il dibattito contemporaneo: realismo morale (esistono fatti morali), antirealismo (non esistono), espressivismo (i giudizi morali esprimono atteggiamenti), costruttivismo (sono il prodotto di procedure razionali).</p>
-
-      <div class="callout">
-        <div class="callout-label">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
-          </svg>
-          Etica e morale: la stessa cosa?
+      <div class="article-author">
+        <div class="author-avatar">E</div>
+        <div>
+          <div class="author-name">Echi di Sofia</div>
+          <div class="author-role">Filosofia morale</div>
         </div>
-        <p>Nell'uso comune sono sinonimi. In filosofia, spesso si distingue: la <em>morale</em> è l'insieme dei codici e dei costumi storicamente dati (la morale cattolica, la morale borghese); l'<em>etica</em> è la riflessione critica su di essi. La morale si riceve; l'etica si conquista. È la differenza tra obbedire a una regola e chiedersi se quella regola sia giusta.</p>
       </div>
 
-      <p>Il relativismo morale — l'idea che ciò che è giusto dipenda dalla cultura o dall'individuo — ha una sua forza descrittiva: è vero che i costumi variano. Ma ha anche un costo altissimo: se nessun giudizio morale è migliore di un altro, non possiamo più condannare nulla. Nemmeno la schiavitù, nemmeno il genocidio. La maggior parte dei filosofi contemporanei cerca quindi una via intermedia: un <strong>universalismo minimalista</strong>, che riconosca alcuni valori condivisi (la dignità, la non crudeltà, la reciprocità) senza pretendere di dedurne un sistema completo.</p>
+      <!-- Cover animata: bussola morale -->
+      <div class="article-cover">
+        <svg viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="ethGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#d4af37" stop-opacity="0.2" />
+              <stop offset="55%" stop-color="#d4af37" stop-opacity="0.05" />
+              <stop offset="100%" stop-color="#141414" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="ethBg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1c1c1c" />
+              <stop offset="100%" stop-color="#0f0f0f" />
+            </linearGradient>
+          </defs>
 
-      <h2 id="oggi"><span class="h2-num">08</span>L'etica oggi</h2>
+          <rect width="960" height="400" fill="url(#ethBg)" />
+          <circle class="cv-glow" cx="480" cy="200" r="250" fill="url(#ethGlow)" />
 
-      <p>Negli ultimi decenni, l'etica ha smesso di essere una disciplina da manuale ed è diventata una questione pubblica, urgente, quotidiana. Tre fronti, in particolare.</p>
+          <!-- Anelli tratteggiati rotanti -->
+          <g fill="none" stroke="#d4af37">
+            <circle class="cv-ring-1" cx="480" cy="200" r="155" stroke-width="0.6" stroke-dasharray="3 9" opacity="0.45" />
+            <circle class="cv-ring-2" cx="480" cy="200" r="125" stroke-width="0.5" stroke-dasharray="2 11" opacity="0.3" />
+            <circle class="cv-ring-3" cx="480" cy="200" r="95" stroke-width="0.4" stroke-dasharray="1 13" opacity="0.22" />
+          </g>
 
-      <p><strong>L'etica delle tecnologie.</strong> Un'auto a guida autonoma deve scegliere, in una frazione di secondo, chi salvare. Un algoritmo decide chi ha diritto a un mutuo, a un lavoro, a una cura. Un sistema di intelligenza artificiale genera immagini, testi, voci indistinguibili da quelle umane. Chi risponde di queste scelte? Con quali criteri? L'etica non è più un lusso speculativo: è una competenza ingegneristica, e chi progetta sistemi senza porsi domande morali sta comunque prendendo decisioni morali — solo senza dichiararle.</p>
+          <!-- Tacche della bussola -->
+          <g stroke="#d4af37" stroke-width="0.6" opacity="0.4">
+            <line x1="480" y1="52" x2="480" y2="64" />
+            <line x1="480" y1="52" x2="480" y2="64" transform="rotate(30 480 200)" />
+            <line x1="480" y1="52" x2="480" y2="64" transform="rotate(60 480 200)" />
+            <line x1="480" y1="52" x2="480" y2="64" transform="rotate(90 480 200)" />
+            <line x1="480" y1="52" x2="480" y2="64" transform="rotate(120 480 200)" />
+            <line x1="480" y1="52" x2="480" y2="64" transform="rotate(150 480 200)" />
+            <line x1="480" y1="52" x2="480" y2="64" transform="rotate(180 480 200)" />
+            <line x1="480" y1="52" x2="480" y2="64" transform="rotate(210 480 200)" />
+            <line x1="480" y1="52" x2="480" y2="64" transform="rotate(240 480 200)" />
+            <line x1="480" y1="52" x2="480" y2="64" transform="rotate(270 480 200)" />
+            <line x1="480" y1="52" x2="480" y2="64" transform="rotate(300 480 200)" />
+            <line x1="480" y1="52" x2="480" y2="64" transform="rotate(330 480 200)" />
+          </g>
 
-      <p><strong>L'etica ambientale.</strong> La domanda di Hans Jonas, nel <em>Principio responsabilità</em> (1979), è diventata centrale: abbiamo doveri verso le generazioni future? verso gli ecosistemi? verso gli esseri viventi non umani? La morale tradizionale era antropocentrica: riguardava i rapporti tra persone presenti. Oggi deve includere chi non c'è ancora e chi non può parlare.</p>
+          <!-- Rosa dei venti a 8 punte -->
+          <polygon points="480,90 505,175 590,200 505,225 480,310 455,225 370,200 455,175" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.55" />
+          <polygon points="480,120 495,185 560,200 495,215 480,280 465,215 400,200 465,185" fill="none" stroke="#d4af37" stroke-width="0.6" opacity="0.3" />
 
-      <p><strong>La bioetica.</strong> Inizio e fine della vita, consenso informato, sperimentazione, disuguaglianze sanitarie globali: sono i luoghi in cui le grandi tradizioni si misurano con i casi concreti, e in cui le risposte teoriche mostrano i loro limiti. Ed è qui che il medico di turno della nostra scena iniziale torna in gioco: la sua scelta non è arbitraria, ma non è nemmeno deducibile da una formula. È un giudizio — <em>phronesis</em>, direbbe Aristotele — che tiene insieme regole, conseguenze, carattere e relazione.</p>
+          <!-- Punti cardinali -->
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#d4af37" opacity="0.6" letter-spacing="1">
+            <text x="476" y="44">N</text>
+            <text x="476" y="368">S</text>
+            <text x="636" y="204">E</text>
+            <text x="314" y="204">O</text>
+          </g>
 
-      <div class="divider">· · ·</div>
+          <!-- Punti luminosi ai quattro angoli -->
+          <g fill="#d4af37">
+            <circle class="cv-dot-1" cx="569" cy="111" r="2.5" opacity="0.5" />
+            <circle class="cv-dot-2" cx="569" cy="289" r="2.5" opacity="0.5" />
+            <circle class="cv-dot-3" cx="391" cy="289" r="2.5" opacity="0.5" />
+            <circle class="cv-dot-4" cx="391" cy="111" r="2.5" opacity="0.5" />
+          </g>
 
-      <p>Alla fine, che cosa resta? Non una risposta unica. Resta un metodo: <strong>imparare a vedere</strong>. Vedere il carattere che stiamo formando con le nostre abitudini; vedere il dovere che ci impone dei limiti; vedere le conseguenze che ricadono sugli altri; vedere le relazioni concrete che ci legano; vedere le istituzioni che rendono giuste o ingiuste le nostre scelte. Nessuna di queste prospettive, da sola, esaurisce la vita morale. Insieme, la rendono pensabile.</p>
+          <!-- Ago fantasma (il dubbio) -->
+          <g class="cv-needle-ghost">
+            <polygon points="480,120 475,200 485,200" fill="#6a6a6a" opacity="0.35" />
+            <polygon points="480,280 475,200 485,200" fill="#6a6a6a" opacity="0.25" />
+          </g>
 
-      <p>E resta la domanda, che non si spegne. «Che cosa devo fare?» non è una domanda a cui si risponde una volta per tutte. È una domanda che si riapre ogni mattina, con ogni scelta, anche la più piccola. La filosofia non ci dà la risposta: ci dà gli strumenti per non rispondere a caso. Ed è già molto, perché — come sapeva Socrate — <strong>una vita senza esame non vale la pena di essere vissuta</em>.</p>
+          <!-- Ago principale (la scelta) -->
+          <g class="cv-needle">
+            <polygon points="480,105 474,200 486,200" fill="#d4af37" opacity="0.95" />
+            <polygon points="480,295 474,200 486,200" fill="#8a8a8a" opacity="0.7" />
+          </g>
 
-    </div>
-  </div>
+          <!-- Perno centrale -->
+          <circle cx="480" cy="200" r="8" fill="#141414" stroke="#d4af37" stroke-width="1.2" />
+          <circle cx="480" cy="200" r="2.5" fill="#d4af37" />
 
-  <!-- Tag -->
-  <div class="article-footer">
-    <div class="article-tags">
-      <a href="#">#Etica</a>
-      <a href="#">#FilosofiaMorale</a>
-      <a href="#">#Kant</a>
-      <a href="#">#Aristotele</a>
-      <a href="#">#Utilitarismo</a>
-      <a href="#">#Bioetica</a>
-    </div>
-  </div>
-
-  <!-- Laboratorio etico -->
-  <section class="lab reveal" id="lab">
-    <div class="lab-label">
-      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2v20M2 12h20"/>
-        <circle cx="12" cy="12" r="9"/>
-      </svg>
-      Il laboratorio etico
-    </div>
-    <h3 class="lab-title" id="labTitle">Il carrello ferroviario</h3>
-    <div class="lab-source" id="labSource">Philippa Foot · 1967</div>
-    <div class="lab-question" id="labQuestion">Un carrello fuori controllo corre lungo un binario e sta per travolgere cinque operai. Puoi azionare una leva che lo devia su un secondo binario, dove c'è un solo operaio. Che cosa fai?</div>
-    <div class="lab-answers" id="labAnswers">
-      <div class="lab-answer">
-        <div class="lab-answer-tag">Conseguenze</div>
-        <div class="lab-answer-text" id="labAns1">Devi la leva: cinque morti sono peggio di uno. Il calcolo è chiaro, e non chiama in causa intenzioni né diritti.</div>
-      </div>
-      <div class="lab-answer lab-answer--duty">
-        <div class="lab-answer-tag">Dovere</div>
-        <div class="lab-answer-text" id="labAns2">Deviare è uccidere intenzionalmente un innocente? C'è differenza tra fare e lasciar accadere: la deontologia la difende.</div>
-      </div>
-      <div class="lab-answer lab-answer--self">
-        <div class="lab-answer-tag">Carattere</div>
-        <div class="lab-answer-text" id="labAns3">Che persona divento, in ciascuno dei due casi? La scelta non è solo un calcolo: è la conferma o la smentita di un modo di essere.</div>
-      </div>
-    </div>
-    <div class="lab-btn-row">
-      <button class="lab-btn" id="labBtn">
-        Un altro dilemma
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
-          <path d="M21 3v5h-5"/>
+          <!-- Orizzonte -->
+          <path d="M 0 393 Q 240 388 480 391 Q 720 394 960 390" fill="none" stroke="#d4af37" stroke-width="0.4" opacity="0.18" />
         </svg>
-      </button>
-      <span class="lab-counter" id="labCounter">1 / 8</span>
-    </div>
-  </section>
-
-  <!-- Continua a leggere -->
-  <section class="next-article">
-    <div class="next-label">Leggi anche</div>
-    <a href="mito-caverna.html" class="next-card">
-      <div>
-        <h3>Il mito della caverna: la filosofia come liberazione</h3>
-        <p>Prima di chiederci che cosa è giusto, Platone ci racconta perché spesso preferiamo non sapere. Il mito della caverna è la premessa di ogni etica: senza uscire dalle ombre, non c'è scelta.</p>
       </div>
-      <span class="next-arrow">→</span>
-    </a>
-  </section>
 
-</article>
+      <!-- Layout con ToC -->
+      <div class="article-layout">
 
-<!-- Footer -->
-<footer>
-  <div class="container footer-inner">
-    <div>© 2025 Echi di Sofia</div>
+        <aside class="article-toc" aria-label="Indice dell'articolo">
+          <div class="toc-label">In questo articolo</div>
+          <ul>
+            <li><a href="#domanda" class="toc-link">La domanda</a></li>
+            <li><a href="#carattere" class="toc-link">Il carattere</a></li>
+            <li><a href="#dovere" class="toc-link">Il dovere</a></li>
+            <li><a href="#conseguenze" class="toc-link">Le conseguenze</a></li>
+            <li><a href="#giustizia" class="toc-link">La giustizia</a></li>
+            <li><a href="#cura" class="toc-link">La cura</a></li>
+            <li><a href="#metaetica" class="toc-link">Al di là delle teorie</a></li>
+            <li><a href="#oggi" class="toc-link">L'etica oggi</a></li>
+          </ul>
+        </aside>
 
-  </div>
-</footer>
+        <div class="prose" id="articleBody">
 
-<script>
-/* =========================================
+          <p>Immagina un medico di turno, alle tre di notte, in un pronto soccorso affollato. Ha un solo posto in rianimazione. Due pazienti lo potrzebbero: un uomo di settant'anni, molto grave, e una ragazza di vent'anni, grave ma con più probabilità di farcela. Non c'è tempo per consulti, non c'è nessuno da chiamare. Deve decidere. Non è una questione di competenza tecnica — la medicina gli dice che entrambi hanno bisogno di quel posto. È una questione di <em>valori</em>: chi salvare? e perché?</p>
+
+          <p>Questa scena, che si ripete ogni giorno in qualche ospedale del mondo, è il luogo in cui l'etica smette di essere una parola da salotto e diventa una domanda concreta. E non è un caso isolato. L'etica è ovunque: nel codice deontologico del medico, nelle scelte di un'azienda che delocalizza, nel modo in cui educhiamo i figli, in una legge sull'immigrazione, nella programmazione di un'auto a guida autonoma. La parola circola continuamente — «etica del lavoro», «etica professionale», «intelligenza artificiale etica», «codice etico» — e proprio per questo rischia di svuotarsi. Se tutto è etica, nulla lo è più.</p>
+
+          <p>Vale la pena, allora, tornare alla domanda originaria. Non «che cosa è l'etica?» in astratto, ma: <strong>che cosa devo fare?</strong> È la domanda che Socrate poneva agli ateniesi e che nessuno può evitare, nemmeno chi non ha mai aperto un libro di filosofia. Per risponderle, la filosofia ha costruito nei secoli alcune grandi mappe. Nessuna è definitiva. Tutte, però, dicono qualcosa di vero su di noi.</p>
+
+          <h2 id="domanda"><span class="h2-num">01</span>La domanda</h2>
+
+          <p>Prima di tutto, una distinzione. La parola <em>etica</em> viene dal greco <em>ēthos</em>, che significa "carattere", "modo di essere", "dimora abituale". La parola <em>morale</em> viene dal latino <em>mos</em>, che significa la stessa cosa: costume, abitudine, modo di comportarsi. Sono due parole diverse per la stessa idea: non ciò che facciamo una volta, ma il modo in cui siamo soliti fare. L'etica non riguarda gli atti isolati: riguarda la forma della vita.</p>
+
+          <p>Su questa base, la filosofia ha distinto tre livelli di discorso, che è utile tenere separati:</p>
+
+          <ul class="stagger-list">
+            <li><strong>L'etica normativa</strong> — cerca il criterio di ciò che è giusto: che cosa devo fare? quali azioni sono buone? È il cuore della disciplina.</li>
+            <li><strong>La metaetica</strong> — non chiede che cosa sia giusto, ma che cosa <em>significa</em> dire "giusto". I giudizi morali descrivono fatti o esprimono emozioni? Esistono verità morali oggettive?</li>
+            <li><strong>L'etica applicata</strong> — porta i criteri nei casi concreti: bioetica, etica ambientale, etica delle tecnologie, etica degli affari.</li>
+          </ul>
+
+          <p>La domanda del medico di turno appartiene al terzo livello, ma non può essere risolta senza il primo. E il primo, a sua volta, poggia su una scelta metaetica: se non esistesse alcuna verità morale, il medico non avrebbe nulla su cui basare la sua decisione. Il fatto che sentiamo il peso di quella scelta — che non ci sembri arbitraria come scegliere un colore — dice qualcosa su come funzioniamo.</p>
+
+          <h2 id="carattere"><span class="h2-num">02</span>Il carattere</h2>
+
+          <p>La prima grande mappa è la più antica, ed è quella di Aristotele. La sua domanda non è «che cosa devo fare?» ma «<strong>che tipo di persona devo essere?</strong>». L'etica delle virtù parte da un'osservazione semplice: non prendiamo decisioni nel vuoto. Le prendiamo con il carattere che ci siamo costruiti, con le abitudini che abbiamo consolidato, con la sensibilità che abbiamo educato. Se il carattere è la radice, le azioni sono i frutti.</p>
+
+          <p>Per Aristotele, la virtù (<em>aretē</em>) è una <strong>disposizione stabile</strong> a scegliere bene, e si acquisisce con l'esercizio, come si impara a suonare uno strumento. Non nasciamo giusti: diventiamo giusti compiendo ripetutamente azioni giuste, fino a che non ci vengono naturali. La virtù è <em>abito</em>, nel senso etimologico: un modo di essere che ci appartiene.</p>
+
+          <p>Il criterio per orientarsi è celebre e spesso frainteso: il <strong>giusto mezzo</strong>. Coraggio è il mezzo tra viltà e temerarietà; generosità tra avarizia e prodigalità; gentilezza tra rudezza e piaggeria. Ma «mezzo» non significa mediocrità o compromesso: significa <em>il punto giusto</em>, che cambia a seconda delle circostanze e delle persone. Per questo serve la <em>phronesis</em>, la saggezza pratica: la capacità di vedere, caso per caso, che cosa richiede la situazione. Non è una regola: è un occhio educato.</p>
+
+          <blockquote>
+            «La virtù è una disposizione abituale a scegliere, determinata dalla ragione e secondo la regola del saggio: il giusto mezzo rispetto a noi.»
+            <span class="quote-author">— Aristotele, Etica Nicomachea, II</span>
+          </blockquote>
+
+          <p>L'etica delle virtù è stata a lungo marginalizzata nella filosofia moderna, che preferiva le regole. Nel Novecento è tornata al centro — con Elisabeth Anscombe, Alasdair MacIntyre, Philippa Foot — perché risponde a una domanda che le teorie delle regole trascurano: <em>come si diventa</em> capaci di agire bene? Non basta conoscere il criterio: bisogna avere l'occhio, l'abitudine, il carattere. E il carattere non si scarica da un manuale.</p>
+
+          <h2 id="dovere"><span class="h2-num">03</span>Il dovere</h2>
+
+          <p>La seconda mappa è quella di Kant, e rovescia la prospettiva. Non conta che tipo di persona sei, né quali conseguenze avrà la tua azione: conta se l'azione è <strong>giusta in sé</strong>. La morale non è una questione di risultati né di sentimenti: è una questione di <em>dovere</em>. E il dovere si riconosce da un criterio formale, che Kant chiama <strong>imperativo categorico</strong>.</p>
+
+          <p>La prima formulazione è quella dell'universalizzabilità: «Agisci solo secondo quella massima che puoi volere diventi legge universale». Prova a mentire per interesse: la massima «mentirò quando mi conviene» non può essere universalizzata, perché se tutti mentissero la menzogna non funzionerebbe più (nessuno crederebbe a nessuno, e mentire non servirebbe). La contraddizione non è morale, è logica: la massima si autodistrugge.</p>
+
+          <p>La seconda formulazione è quella dell'umanità come fine:</p>
+
+          <blockquote>
+            «Agisci in modo da trattare l'umanità, tanto nella tua persona quanto nella persona di ogni altro, sempre anche come fine, mai semplicemente come mezzo.»
+            <span class="quote-author">— Immanuel Kant, Fondazione della metafisica dei costumi, 1785</span>
+          </blockquote>
+
+          <p>È una frase che ha cambiato la storia, e che sta alla base di tutta la riflessione sui diritti umani. Dire che una persona è un <em>fine</em> significa che ha un valore che non si misura con l'utilità: la sua dignità non si scambia con nulla. Non posso usarla come strumento per i miei scopi, nemmeno se ne ricavo un bene maggiore per molti altri. Il singolo non è sacrificabile al numero.</p>
+
+          <p>L'etica deontologica ha una forza straordinaria: protegge l'individuo, stabilisce limiti che non si possono oltrepassare, rende la morale indipendente dalle conseguenze (che non controlliamo). Ma ha anche un prezzo: può diventare rigida, astratta, indifferente al dolore reale. Il caso più discusso è la posizione di Kant sulla menzogna: nella sua risposta a Benjamin Constant (1797), sostenne che non si deve mentire <em>mai</em>, nemmeno a un assassino che chiede dove si nasconde il tuo amico. È una conclusione che molti trovano inaccettabile — e che mostra il limite di un'etica del puro dovere.</p>
+
+          <h2 id="conseguenze"><span class="h2-num">04</span>Le conseguenze</h2>
+
+          <p>La terza mappa è quella dell'utilitarismo, formulata da Jeremy Bentham e raffinata da John Stuart Mill. Qui il criterio non è il carattere né il dovere, ma il <strong>risultato</strong>: un'azione è giusta se produce il maggior bene possibile per il maggior numero di persone. Il bene, per Bentham, è il piacere; per Mill, è la felicità nel senso ampio di fioritura umana. La morale diventa una specie di calcolo.</p>
+
+          <p>L'utilitarismo ha un fascino potente: è razionale, misurabile, orientato al benessere concreto delle persone. È la logica che sta dietro alle politiche sanitarie, alle assicurazioni, alle decisioni economiche, e in parte anche alla scelta del medico di turno (salvare chi ha più probabilità di farcela massimizza i risultati). Ma ha anche problemi seri, che la filosofia del Novecento ha messo a fuoco con durezza.</p>
+
+          <p>Il primo è la <strong>giustizia distributiva</strong>: se basta massimizzare la somma del benessere, allora una società in cui pochi stanno benissimo e molti stanno male può risultare "migliore" di una società più equa ma con meno benessere totale. Il secondo è l'<strong>integrità personale</strong>: Bernard Williams ha mostrato che l'utilitarismo, chiedendoci di essere sempre neutrali e calcolatori, ci chiede di rinunciare ai nostri progetti e alle nostre relazioni più care — cioè a ciò che rende la nostra vita <em>la nostra</em> vita. Il terzo è il rischio di <strong>sacrificare l'innocente</strong>: se il calcolo lo richiede, l'utilitarismo può giustificare l'uccisione di uno per salvarne cinque. La dignità kantiana oppone un alt.</p>
+
+          <div class="pull-quote">
+            «Nessuna delle tre grandi tradizioni ha ragione da sola. Ognuna vede una parte della vita morale che le altre rischiano di perdere.»
+            <span class="pull-author">— Il punto di partenza dell'etica contemporanea</span>
+          </div>
+
+          <table class="tradizioni">
+            <thead>
+              <tr>
+                <th>Tradizione</th>
+                <th>Che cosa guarda</th>
+                <th>Il rischio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Virtù<br><span style="color:#6a6a6a;font-weight:400;font-size:11px">Aristotele</span></td>
+                <td>Il carattere e le abitudini di chi agisce: che persona sto diventando?</td>
+                <td>Poco normativa: non dice che cosa fare nei casi difficili, e può diventare conservatrice.</td>
+              </tr>
+              <tr>
+                <td>Dovere<br><span style="color:#6a6a6a;font-weight:400;font-size:11px">Kant</span></td>
+                <td>La forma dell'azione: è universalizzabile? rispetta la persona come fine?</td>
+                <td>Rigidità: può imporre doveri assurdi e ignorare le conseguenze reali.</td>
+              </tr>
+              <tr>
+                <td>Conseguenze<br><span style="color:#6a6a6a;font-weight:400;font-size:11px">Bentham · Mill</span></td>
+                <td>Il risultato: quanta felicità, quanta sofferenza, per quante persone?</td>
+                <td>Può giustificare sacrifici ingiusti e chiedere all'individuo di annullarsi nel calcolo.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 id="giustizia"><span class="h2-num">05</span>La giustizia</h2>
+
+          <p>Nel 1971, John Rawls pubblica <em>Una teoria della giustizia</em> e sposta il dibattito. La domanda non è più soltanto «che cosa devo fare?» ma «<strong>quali regole sono giuste?</strong>», cioè: che cosa rende equa una società? Per rispondere, Rawls usa un esperimento mentale diventato celebre: il <strong>velo d'ignoranza</strong>.</p>
+
+          <p>Immagina di dover scegliere i principi fondamentali della tua società senza sapere <em>chi sarai</em> in quella società: ricco o povero, uomo o donna, sano o malato, nato in una famiglia colta o analfabeta. Dietro il velo, nessuno può privilegiare la propria posizione, perché non sa quale sia. Quali principi sceglieresti?</p>
+
+          <p>Rawls sostiene che sceglieresti due cose. Primo, <strong>uguali libertà di base</strong> per tutti: nessuno accetterebbe di nascere senza libertà. Secondo, l'<strong>uguaglianza delle opportunità</strong> con un principio di differenza: le disuguaglianze sono ammesse solo se vanno a beneficio dei meno avvantaggiati. Perché? Perché se non sai chi sarai, devi mettere in conto di essere il più sfortunato: e allora vuoi una società in cui anche il più sfortunato stia il meglio possibile.</p>
+
+          <p>È un modo elegante di fondare l'eguaglianza senza postulare una natura umana buona: basta la razionalità prudente di chi non sa dove gli toccherà nascere. Ma è anche un modo di intendere la morale come <strong>contratto</strong>: giusto è ciò che persone libere e razionali accetterebbero di stabilire insieme. La morale non viene dall'alto (Dio, la natura, la ragione cosmica): viene da un accordo tra pari.</p>
+
+          <p>Le critiche non sono mancate. I comunitaristi — MacIntyre, Taylor, Sandel — hanno obiettato che il velo d'ignoranza produce un soggetto astratto, senza legami, senza storia, senza appartenenze. Ma noi non siamo mai "nessuno": siamo figli, cittadini, membri di comunità concrete, con doveri particolari che nessun contratto universale può catturare. La domanda «che cosa devo fare?» non si pone mai nel vuoto: si pone sempre <em>qui</em>, con <em>queste</em> persone.</p>
+
+          <h2 id="cura"><span class="h2-num">06</span>La cura</h2>
+
+          <p>Ed è proprio da questa obiezione che nasce la mappa più recente: l'<strong>etica della cura</strong>. Nel 1982, Carol Gilligan pubblica <em>Con voce di donna</em> e mostra, sulla base di ricerche empiriche, che il ragionamento morale delle donne tende a seguire una logica diversa da quella dominante: non tanto i diritti e le regole, quanto le <strong>relazioni</strong> e le <strong>responsabilità</strong>. Non «che cosa è giusto in astratto?», ma «di chi mi devo prendere cura, e come?».</p>
+
+          <p>Gilligan non dice che le donne sono moralmente migliori. Dice che la filosofia morale aveva scambiato <em>una</em> voce per <em>la</em> voce umana. L'etica della cura — sviluppata poi da Nel Noddings, Sara Ruddick, Joan Tronto — mette al centro la vulnerabilità e la dipendenza: nessuno di noi è autosufficiente. Siamo tutti, per lunghi periodi della vita, dipendenti da qualcuno che si prenda cura di noi. Un'etica che ignora questo fatto descrive un soggetto che non esiste.</p>
+
+          <p>Su un altro versante, Emmanuel Lévinas radicalizza la stessa intuizione. Per lui l'etica non nasce da un calcolo né da un dovere astratto: nasce dall'<strong>incontro con il volto dell'altro</strong>. Il volto mi guarda, mi chiede, mi obbliga prima ancora che io decida. «L'etica è la filosofia prima», scrive: non un capitolo della filosofia, ma la sua radice. Prima di chiederci che cosa sappiamo, siamo già responsabili di qualcuno.</p>
+
+          <h2 id="metaetica"><span class="h2-num">07</span>Al di là delle teorie</h2>
+
+          <p>Tutte queste mappe, però, poggiano su una domanda più profonda: <strong>esistono verità morali?</strong> È il territorio della metaetica, e vale la pena attraversarlo almeno di passaggio.</p>
+
+          <p>Nel 1739, David Hume formulò quella che è nota come <strong>legge di Hume</strong>: da premesse descrittive («questo è così») non si possono trarre conclusioni prescrittive («dunque si deve fare così»). Il dovere non si deduce dall'essere. È un'abitudine della mente, per Hume, non una proprietà del mondo: la morale nasce dal sentimento, non dalla ragione.</p>
+
+          <p>Nel 1903, George Edward Moore aggiunse un altro tassello con la <strong>fallacia naturalistica</strong>: definire il "bene" con una proprietà naturale (il piacere, l'evoluzione, ciò che è utile) è un errore, perché "bene" è un concetto semplice e indefinibile, come il giallo: non si spiega a chi non lo vede. Da qui il dibattito contemporaneo: realismo morale (esistono fatti morali), antirealismo (non esistono), espressivismo (i giudizi morali esprimono atteggiamenti), costruttivismo (sono il prodotto di procedure razionali).</p>
+
+          <div class="callout">
+            <div class="callout-label">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+              Etica e morale: la stessa cosa?
+            </div>
+            <p>Nell'uso comune sono sinonimi. In filosofia, spesso si distingue: la <em>morale</em> è l'insieme dei codici e dei costumi storicamente dati (la morale cattolica, la morale borghese); l'<em>etica</em> è la riflessione critica su di essi. La morale si riceve; l'etica si conquista. È la differenza tra obbedire a una regola e chiedersi se quella regola sia giusta.</p>
+          </div>
+
+          <p>Il relativismo morale — l'idea che ciò che è giusto dipenda dalla cultura o dall'individuo — ha una sua forza descrittiva: è vero che i costumi variano. Ma ha anche un costo altissimo: se nessun giudizio morale è migliore di un altro, non possiamo più condannare nulla. Nemmeno la schiavitù, nemmeno il genocidio. La maggior parte dei filosofi contemporanei cerca quindi una via intermedia: un <strong>universalismo minimalista</strong>, che riconosca alcuni valori condivisi (la dignità, la non crudeltà, la reciprocità) senza pretendere di dedurne un sistema completo.</p>
+
+          <h2 id="oggi"><span class="h2-num">08</span>L'etica oggi</h2>
+
+          <p>Negli ultimi decenni, l'etica ha smesso di essere una disciplina da manuale ed è diventata una questione pubblica, urgente, quotidiana. Tre fronti, in particolare.</p>
+
+          <p><strong>L'etica delle tecnologie.</strong> Un'auto a guida autonoma deve scegliere, in una frazione di secondo, chi salvare. Un algoritmo decide chi ha diritto a un mutuo, a un lavoro, a una cura. Un sistema di intelligenza artificiale genera immagini, testi, voci indistinguibili da quelle umane. Chi risponde di queste scelte? Con quali criteri? L'etica non è più un lusso speculativo: è una competenza ingegneristica, e chi progetta sistemi senza porsi domande morali sta comunque prendendo decisioni morali — solo senza dichiararle.</p>
+
+          <p><strong>L'etica ambientale.</strong> La domanda di Hans Jonas, nel <em>Principio responsabilità</em> (1979), è diventata centrale: abbiamo doveri verso le generazioni future? verso gli ecosistemi? verso gli esseri viventi non umani? La morale tradizionale era antropocentrica: riguardava i rapporti tra persone presenti. Oggi deve includere chi non c'è ancora e chi non può parlare.</p>
+
+          <p><strong>La bioetica.</strong> Inizio e fine della vita, consenso informato, sperimentazione, disuguaglianze sanitarie globali: sono i luoghi in cui le grandi tradizioni si misurano con i casi concreti, e in cui le risposte teoriche mostrano i loro limiti. Ed è qui che il medico di turno della nostra scena iniziale torna in gioco: la sua scelta non è arbitraria, ma non è nemmeno deducibile da una formula. È un giudizio — <em>phronesis</em>, direbbe Aristotele — che tiene insieme regole, conseguenze, carattere e relazione.</p>
+
+          <div class="divider">· · ·</div>
+
+          <p>Alla fine, che cosa resta? Non una risposta unica. Resta un metodo: <strong>imparare a vedere</strong>. Vedere il carattere che stiamo formando con le nostre abitudini; vedere il dovere che ci impone dei limiti; vedere le conseguenze che ricadono sugli altri; vedere le relazioni concrete che ci legano; vedere le istituzioni che rendono giuste o ingiuste le nostre scelte. Nessuna di queste prospettive, da sola, esaurisce la vita morale. Insieme, la rendono pensabile.</p>
+
+          <p>E resta la domanda, che non si spegne. «Che cosa devo fare?» non è una domanda a cui si risponde una volta per tutte. È una domanda che si riapre ogni mattina, con ogni scelta, anche la più piccola. La filosofia non ci dà la risposta: ci dà gli strumenti per non rispondere a caso. Ed è già molto, perché — come sapeva Socrate — <strong>una vita senza esame non vale la pena di essere vissuta</em>.</p>
+
+        </div>
+      </div>
+
+      <!-- Tag -->
+      <div class="article-footer">
+        <div class="article-tags">
+          <a href="#">#Etica</a>
+          <a href="#">#FilosofiaMorale</a>
+          <a href="#">#Kant</a>
+          <a href="#">#Aristotele</a>
+          <a href="#">#Utilitarismo</a>
+          <a href="#">#Bioetica</a>
+        </div>
+      </div>
+
+      <!-- Laboratorio etico -->
+      <section class="lab reveal" id="lab">
+        <div class="lab-label">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v20M2 12h20" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+          Il laboratorio etico
+        </div>
+        <h3 class="lab-title" id="labTitle">Il carrello ferroviario</h3>
+        <div class="lab-source" id="labSource">Philippa Foot · 1967</div>
+        <div class="lab-question" id="labQuestion">Un carrello fuori controllo corre lungo un binario e sta per travolgere cinque operai. Puoi azionare una leva che lo devia su un secondo binario, dove c'è un solo operaio. Che cosa fai?</div>
+        <div class="lab-answers" id="labAnswers">
+          <div class="lab-answer">
+            <div class="lab-answer-tag">Conseguenze</div>
+            <div class="lab-answer-text" id="labAns1">Devi la leva: cinque morti sono peggio di uno. Il calcolo è chiaro, e non chiama in causa intenzioni né diritti.</div>
+          </div>
+          <div class="lab-answer lab-answer--duty">
+            <div class="lab-answer-tag">Dovere</div>
+            <div class="lab-answer-text" id="labAns2">Deviare è uccidere intenzionalmente un innocente? C'è differenza tra fare e lasciar accadere: la deontologia la difende.</div>
+          </div>
+          <div class="lab-answer lab-answer--self">
+            <div class="lab-answer-tag">Carattere</div>
+            <div class="lab-answer-text" id="labAns3">Che persona divento, in ciascuno dei due casi? La scelta non è solo un calcolo: è la conferma o la smentita di un modo di essere.</div>
+          </div>
+        </div>
+        <div class="lab-btn-row">
+          <button class="lab-btn" id="labBtn">
+            Un altro dilemma
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+              <path d="M21 3v5h-5" />
+            </svg>
+          </button>
+          <span class="lab-counter" id="labCounter">1 / 8</span>
+        </div>
+      </section>
+
+      <!-- Continua a leggere -->
+      <section class="next-article">
+        <div class="next-label">Leggi anche</div>
+        <a href="mito-caverna.html" class="next-card">
+          <div>
+            <h3>Il mito della caverna: la filosofia come liberazione</h3>
+            <p>Prima di chiederci che cosa è giusto, Platone ci racconta perché spesso preferiamo non sapere. Il mito della caverna è la premessa di ogni etica: senza uscire dalle ombre, non c'è scelta.</p>
+          </div>
+          <span class="next-arrow">→</span>
+        </a>
+      </section>
+
+    </article>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-inner">
+        <div>© 2025 Echi di Sofia</div>
+
+      </div>
+    </footer>
+
+    <script>
+      /* =========================================
    1. READING PROGRESS
    ========================================= */
-(function () {
-  const bar = document.getElementById('readingProgress');
-  const article = document.querySelector('.article');
-  if (!bar || !article) return;
-  let ticking = false;
-  function update() {
-    const rect = article.getBoundingClientRect();
-    const top = rect.top + window.scrollY;
-    const max = rect.height - window.innerHeight;
-    const scrolled = window.scrollY - top;
-    const pct = Math.max(0, Math.min(100, (scrolled / max) * 100));
-    bar.style.width = pct + '%';
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) { requestAnimationFrame(update); ticking = true; }
-  }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-})();
+      (function() {
+        const bar = document.getElementById('readingProgress');
+        const article = document.querySelector('.article');
+        if (!bar || !article) return;
+        let ticking = false;
 
-/* =========================================
-   2. ToC ATTIVO
-   ========================================= */
-(function () {
-  const links = document.querySelectorAll('.toc-link');
-  const headings = document.querySelectorAll('.prose h2[id]');
-  if (!links.length || !headings.length) return;
-  const map = {};
-  links.forEach(l => { map[l.getAttribute('href').slice(1)] = l; });
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const link = map[entry.target.id];
-      if (!link) return;
-      if (entry.isIntersecting) {
-        links.forEach(l => l.classList.remove('is-active'));
-        link.classList.add('is-active');
-      }
-    });
-  }, { rootMargin: '-100px 0px -70% 0px', threshold: 0 });
-  headings.forEach(h => obs.observe(h));
-})();
-
-/* =========================================
-   3. SCROLL REVEAL
-   ========================================= */
-(function () {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets = document.querySelectorAll('.pull-quote, .callout, .reveal, .stagger-list, .prose ol, .prose ul, .tradizioni');
-  if (reduce) {
-    targets.forEach(el => el.classList.add('is-visible'));
-    return;
-  }
-  targets.forEach(el => {
-    if (!el.classList.contains('pull-quote') && !el.classList.contains('reveal')) {
-      el.classList.add('reveal');
-    }
-    if (el.tagName === 'OL' || el.tagName === 'UL') {
-      el.classList.add('stagger-list');
-    }
-  });
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-  targets.forEach(el => obs.observe(el));
-})();
-
-/* =========================================
-   4. LABORATORIO ETICO
-   ========================================= */
-(function () {
-  const dilemmas = [
-    {
-      title: "Il carrello ferroviario",
-      source: "Philippa Foot · 1967",
-      question: "Un carrello fuori controllo corre lungo un binario e sta per travolgere cinque operai. Puoi azionare una leva che lo devia su un secondo binario, dove c'è un solo operaio. Che cosa fai?",
-      a1: "Devi la leva: cinque morti sono peggio di uno. Il calcolo è chiaro, e non chiama in causa intenzioni né diritti.",
-      a2: "Deviare è uccidere intenzionalmente un innocente? C'è differenza tra fare e lasciar accadere: la deontologia la difende.",
-      a3: "Che persona divento, in ciascuno dei due casi? La scelta non è solo un calcolo: è la conferma o la smentita di un modo di essere."
-    },
-    {
-      title: "Il ponte pedonale",
-      source: "Judith Jarvis Thomson · 1985",
-      question: "Sei su un ponte sopra il binario. Il carrello sta per uccidere cinque operai. Puoi fermarlo spingendo giù dal ponte un uomo molto grosso: morirà lui, ma salverai gli altri cinque. Nessuno ti vedrà. Lo fai?",
-      a1: "Se il calcolo valeva nel caso del carrello, dovrebbe valere anche qui: uno contro cinque.",
-      a2: "Qui usi un essere umano come puro strumento: lo spingi per ottenere un risultato. È esattamente ciò che Kant vieta.",
-      a3: "La ripugnanza che proviamo non è irrazionale: è una percezione morale. Ci dice che c'è una differenza che il calcolo non vede."
-    },
-    {
-      title: "L'assassino alla porta",
-      source: "Kant · Constant · 1797",
-      question: "Un uomo armato ti chiede dove si nasconde il tuo amico. Se dici la verità, l'amico muore. Se menti, lo salvi ma violi il dovere di non mentire. Che cosa fai?",
-      a1: "Menti. Le conseguenze di una vita salvata superano di gran lunga la violazione di una regola astratta.",
-      a2: "Kant risponde: non si mente mai, nemmeno a un assassino. La veridicità è un dovere incondizionato.",
-      a3: "La verità è una pratica di fiducia: mentire la danneggia, ma la si tradisce anche rifiutandosi di proteggere chi si è impegnati a difendere."
-    },
-    {
-      title: "La zattera del Mignonette",
-      source: "Regina v. Dudley and Stephens · 1884",
-      question: "Quattro naufraghi su una scialuppa, senza acqua né cibo da settimane. Due adulti uccidono il mozzo diciassettenne, già in coma, e ne mangiano il corpo. Sopravvivono e vengono salvati. Erano in stato di necessità?",
-      a1: "Tre vite salvate invece di quattro morti: il calcolo sembra giustificarli.",
-      a2: "La necessità non crea diritto. Se la vita è un limite invalicabile, nessun calcolo può autorizzare l'omicidio dell'innocente.",
-      a3: "Che comunità diventiamo se accettiamo che il più debole sia sacrificabile? La sentenza rivela di che cosa siamo disposti a essere complici."
-    },
-    {
-      title: "Il velo d'ignoranza",
-      source: "John Rawls · 1971",
-      question: "Devi scegliere i principi fondamentali della tua società, ma senza sapere chi sarai: ricco o povero, sano o malato, nato in una famiglia colta o analfabeta. Quali principi scegli?",
-      a1: "Principi che massimizzino il benessere medio: è la scelta più razionale se non sai dove ti troverai.",
-      a2: "Uguali libertà per tutti e disuguaglianze ammesse solo se avvantaggiano i meno favoriti: nessuno rischierebbe di essere il più sfortunato senza garanzie.",
-      a3: "La scelta rivela che tipo di persona sei: se accetti di poter essere sacrificato, hai già accettato un mondo in cui qualcuno lo sarà."
-    },
-    {
-      title: "L'auto che deve scegliere",
-      source: "Etica delle tecnologie · oggi",
-      question: "Un'auto a guida autonoma, con un guasto ai freni, deve scegliere tra investire un pedone che attraversa o sbandare contro un muro, uccidendo il passeggero. Chi programma quella scelta, e con quale legittimità?",
-      a1: "Bisogna minimizzare le vittime: è l'unico criterio calcolabile, e va programmato in anticipo.",
-      a2: "Il passeggero non ha acconsentito a essere sacrificato. Senza consenso e senza trasparenza, la scelta è illeggittima.",
-      a3: "La domanda vera è politica: chi decide al posto nostro, e perché non possiamo discuterne? L'etica non è un'opzione di fabbrica."
-    },
-    {
-      title: "La promessa al padre",
-      source: "W. D. Ross · 1930",
-      question: "Hai promesso a un amico morente di non rivelare un segreto. Anni dopo, scopri che quel segreto potrebbe salvare la vita di una persona innocente. Mantieni la promessa o la infrangi?",
-      a1: "Riveli: una vita vale più di una promessa, e le conseguenze contano più degli impegni.",
-      a2: "La fedeltà è un dovere. Ma per Ross è un dovere «prima facie»: vincola finché non entra in conflitto con un dovere più stringente.",
-      a3: "Chiediti che tipo di persona vuoi essere: chi mantiene la parola data anche a costo, o chi la tradisce quando conviene?"
-    },
-    {
-      title: "La cura che non si calcola",
-      source: "Carol Gilligan · 1982",
-      question: "Una madre anziana ha bisogno di assistenza quotidiana. Il figlio ha un'offerta di lavoro importante all'estero, che cambierebbe la sua vita. Che cosa deve fare?",
-      a1: "Valuta il benessere complessivo: quale scelta produce più bene per più persone, nel lungo periodo?",
-      a2: "Esiste un obbligo preciso verso chi ci ha cresciuti? E se sì, quanto è vincolante rispetto alla propria vita?",
-      a3: "La domanda non è astratta: c'è una relazione concreta, una vulnerabilità reale, una responsabilità che nasce dal legame prima ancora che dal dovere."
-    }
-  ];
-
-  const titleEl  = document.getElementById('labTitle');
-  const sourceEl = document.getElementById('labSource');
-  const questEl  = document.getElementById('labQuestion');
-  const ansEl    = document.getElementById('labAnswers');
-  const a1       = document.getElementById('labAns1');
-  const a2       = document.getElementById('labAns2');
-  const a3       = document.getElementById('labAns3');
-  const counter  = document.getElementById('labCounter');
-  const btn      = document.getElementById('labBtn');
-  if (!titleEl || !btn) return;
-
-  let index = 0;
-
-  btn.addEventListener('click', () => {
-    index = (index + 1) % dilemmas.length;
-    const d = dilemmas[index];
-
-    titleEl.classList.add('is-changing');
-    sourceEl.classList.add('is-changing');
-    questEl.classList.add('is-changing');
-    ansEl.classList.add('is-changing');
-
-    setTimeout(() => {
-      titleEl.textContent  = d.title;
-      sourceEl.textContent = d.source;
-      questEl.textContent  = d.question;
-      a1.textContent = d.a1;
-      a2.textContent = d.a2;
-      a3.textContent = d.a3;
-      counter.textContent = (index + 1) + " / " + dilemmas.length;
-      titleEl.classList.remove('is-changing');
-      sourceEl.classList.remove('is-changing');
-      questEl.classList.remove('is-changing');
-      ansEl.classList.remove('is-changing');
-    }, 300);
-  });
-})();
-</script>
- <script>
+        function update() {
+          const rect = article.getBoundingClientRect();
+          const top = rect.top + window.scrollY;
+          const max = rect.height - window.innerHeight;
+          const scrolled = window.scrollY - top;
+          const pct = Math.max(0, Math.min(100, (scrolled / max) * 100));
+          bar.style.width = pct + '%';
+          ticking = false;
+        }
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(update);
+            ticking = true;
+          }
+        }, {
+          passive: true
+        });
+        window.addEventListener('resize', update);
+        update();
+      })();
+      /* =========================================
+         2. ToC ATTIVO
+         ========================================= */
+      (function() {
+        const links = document.querySelectorAll('.toc-link');
+        const headings = document.querySelectorAll('.prose h2[id]');
+        if (!links.length || !headings.length) return;
+        const map = {};
+        links.forEach(l => {
+          map[l.getAttribute('href').slice(1)] = l;
+        });
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const link = map[entry.target.id];
+            if (!link) return;
+            if (entry.isIntersecting) {
+              links.forEach(l => l.classList.remove('is-active'));
+              link.classList.add('is-active');
+            }
+          });
+        }, {
+          rootMargin: '-100px 0px -70% 0px',
+          threshold: 0
+        });
+        headings.forEach(h => obs.observe(h));
+      })();
+      /* =========================================
+         3. SCROLL REVEAL
+         ========================================= */
+      (function() {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const targets = document.querySelectorAll('.pull-quote, .callout, .reveal, .stagger-list, .prose ol, .prose ul, .tradizioni');
+        if (reduce) {
+          targets.forEach(el => el.classList.add('is-visible'));
+          return;
+        }
+        targets.forEach(el => {
+          if (!el.classList.contains('pull-quote') && !el.classList.contains('reveal')) {
+            el.classList.add('reveal');
+          }
+          if (el.tagName === 'OL' || el.tagName === 'UL') {
+            el.classList.add('stagger-list');
+          }
+        });
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.15,
+          rootMargin: '0px 0px -60px 0px'
+        });
+        targets.forEach(el => obs.observe(el));
+      })();
+      /* =========================================
+         4. LABORATORIO ETICO
+         ========================================= */
+      (function() {
+        const dilemmas = [{
+            title: "Il carrello ferroviario",
+            source: "Philippa Foot · 1967",
+            question: "Un carrello fuori controllo corre lungo un binario e sta per travolgere cinque operai. Puoi azionare una leva che lo devia su un secondo binario, dove c'è un solo operaio. Che cosa fai?",
+            a1: "Devi la leva: cinque morti sono peggio di uno. Il calcolo è chiaro, e non chiama in causa intenzioni né diritti.",
+            a2: "Deviare è uccidere intenzionalmente un innocente? C'è differenza tra fare e lasciar accadere: la deontologia la difende.",
+            a3: "Che persona divento, in ciascuno dei due casi? La scelta non è solo un calcolo: è la conferma o la smentita di un modo di essere."
+          },
+          {
+            title: "Il ponte pedonale",
+            source: "Judith Jarvis Thomson · 1985",
+            question: "Sei su un ponte sopra il binario. Il carrello sta per uccidere cinque operai. Puoi fermarlo spingendo giù dal ponte un uomo molto grosso: morirà lui, ma salverai gli altri cinque. Nessuno ti vedrà. Lo fai?",
+            a1: "Se il calcolo valeva nel caso del carrello, dovrebbe valere anche qui: uno contro cinque.",
+            a2: "Qui usi un essere umano come puro strumento: lo spingi per ottenere un risultato. È esattamente ciò che Kant vieta.",
+            a3: "La ripugnanza che proviamo non è irrazionale: è una percezione morale. Ci dice che c'è una differenza che il calcolo non vede."
+          },
+          {
+            title: "L'assassino alla porta",
+            source: "Kant · Constant · 1797",
+            question: "Un uomo armato ti chiede dove si nasconde il tuo amico. Se dici la verità, l'amico muore. Se menti, lo salvi ma violi il dovere di non mentire. Che cosa fai?",
+            a1: "Menti. Le conseguenze di una vita salvata superano di gran lunga la violazione di una regola astratta.",
+            a2: "Kant risponde: non si mente mai, nemmeno a un assassino. La veridicità è un dovere incondizionato.",
+            a3: "La verità è una pratica di fiducia: mentire la danneggia, ma la si tradisce anche rifiutandosi di proteggere chi si è impegnati a difendere."
+          },
+          {
+            title: "La zattera del Mignonette",
+            source: "Regina v. Dudley and Stephens · 1884",
+            question: "Quattro naufraghi su una scialuppa, senza acqua né cibo da settimane. Due adulti uccidono il mozzo diciassettenne, già in coma, e ne mangiano il corpo. Sopravvivono e vengono salvati. Erano in stato di necessità?",
+            a1: "Tre vite salvate invece di quattro morti: il calcolo sembra giustificarli.",
+            a2: "La necessità non crea diritto. Se la vita è un limite invalicabile, nessun calcolo può autorizzare l'omicidio dell'innocente.",
+            a3: "Che comunità diventiamo se accettiamo che il più debole sia sacrificabile? La sentenza rivela di che cosa siamo disposti a essere complici."
+          },
+          {
+            title: "Il velo d'ignoranza",
+            source: "John Rawls · 1971",
+            question: "Devi scegliere i principi fondamentali della tua società, ma senza sapere chi sarai: ricco o povero, sano o malato, nato in una famiglia colta o analfabeta. Quali principi scegli?",
+            a1: "Principi che massimizzino il benessere medio: è la scelta più razionale se non sai dove ti troverai.",
+            a2: "Uguali libertà per tutti e disuguaglianze ammesse solo se avvantaggiano i meno favoriti: nessuno rischierebbe di essere il più sfortunato senza garanzie.",
+            a3: "La scelta rivela che tipo di persona sei: se accetti di poter essere sacrificato, hai già accettato un mondo in cui qualcuno lo sarà."
+          },
+          {
+            title: "L'auto che deve scegliere",
+            source: "Etica delle tecnologie · oggi",
+            question: "Un'auto a guida autonoma, con un guasto ai freni, deve scegliere tra investire un pedone che attraversa o sbandare contro un muro, uccidendo il passeggero. Chi programma quella scelta, e con quale legittimità?",
+            a1: "Bisogna minimizzare le vittime: è l'unico criterio calcolabile, e va programmato in anticipo.",
+            a2: "Il passeggero non ha acconsentito a essere sacrificato. Senza consenso e senza trasparenza, la scelta è illeggittima.",
+            a3: "La domanda vera è politica: chi decide al posto nostro, e perché non possiamo discuterne? L'etica non è un'opzione di fabbrica."
+          },
+          {
+            title: "La promessa al padre",
+            source: "W. D. Ross · 1930",
+            question: "Hai promesso a un amico morente di non rivelare un segreto. Anni dopo, scopri che quel segreto potrebbe salvare la vita di una persona innocente. Mantieni la promessa o la infrangi?",
+            a1: "Riveli: una vita vale più di una promessa, e le conseguenze contano più degli impegni.",
+            a2: "La fedeltà è un dovere. Ma per Ross è un dovere «prima facie»: vincola finché non entra in conflitto con un dovere più stringente.",
+            a3: "Chiediti che tipo di persona vuoi essere: chi mantiene la parola data anche a costo, o chi la tradisce quando conviene?"
+          },
+          {
+            title: "La cura che non si calcola",
+            source: "Carol Gilligan · 1982",
+            question: "Una madre anziana ha bisogno di assistenza quotidiana. Il figlio ha un'offerta di lavoro importante all'estero, che cambierebbe la sua vita. Che cosa deve fare?",
+            a1: "Valuta il benessere complessivo: quale scelta produce più bene per più persone, nel lungo periodo?",
+            a2: "Esiste un obbligo preciso verso chi ci ha cresciuti? E se sì, quanto è vincolante rispetto alla propria vita?",
+            a3: "La domanda non è astratta: c'è una relazione concreta, una vulnerabilità reale, una responsabilità che nasce dal legame prima ancora che dal dovere."
+          }
+        ];
+        const titleEl = document.getElementById('labTitle');
+        const sourceEl = document.getElementById('labSource');
+        const questEl = document.getElementById('labQuestion');
+        const ansEl = document.getElementById('labAnswers');
+        const a1 = document.getElementById('labAns1');
+        const a2 = document.getElementById('labAns2');
+        const a3 = document.getElementById('labAns3');
+        const counter = document.getElementById('labCounter');
+        const btn = document.getElementById('labBtn');
+        if (!titleEl || !btn) return;
+        let index = 0;
+        btn.addEventListener('click', () => {
+          index = (index + 1) % dilemmas.length;
+          const d = dilemmas[index];
+          titleEl.classList.add('is-changing');
+          sourceEl.classList.add('is-changing');
+          questEl.classList.add('is-changing');
+          ansEl.classList.add('is-changing');
+          setTimeout(() => {
+            titleEl.textContent = d.title;
+            sourceEl.textContent = d.source;
+            questEl.textContent = d.question;
+            a1.textContent = d.a1;
+            a2.textContent = d.a2;
+            a3.textContent = d.a3;
+            counter.textContent = (index + 1) + " / " + dilemmas.length;
+            titleEl.classList.remove('is-changing');
+            sourceEl.classList.remove('is-changing');
+            questEl.classList.remove('is-changing');
+            ansEl.classList.remove('is-changing');
+          }, 300);
+        });
+      })();
+    </script>
+    <script>
       window.gtranslateSettings = {
         "default_language": "it",
         /* <--- CAMBIATO IN ITALIANO */
@@ -1412,5 +1893,6 @@
       }
     </script>
     <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
-</body>
+  </body>
+
 </html>
