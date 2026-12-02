@@ -3,466 +3,1076 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tutti gli articoli — Echi di Sofia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-      <meta name=google-site-verification content=PpwsR1To4InKAaDc4aFaUvzx9mNnUA34u98cfvCUrZk>
-       <link rel=icon type=image/svg+xml href=/favicon_io/favicon.svg>
-       <link rel=icon type=image/x-icon href=/favicon_io/favicon.ico>
-       <link rel=icon type=image/png sizes=48x48 href=/favicon_io/favicon-48x48.png>
-       <link rel=icon type=image/png sizes=32x32 href=/favicon_io/favicon-32x32.png>
-       <link rel=icon type=image/png sizes=16x16 href=/favicon_io/favicon-16x16.png>
-       <link rel=apple-touch-icon sizes=180x180 href=/favicon_io/apple-touch-icon.png>
-       <link rel=manifest href=/favicon_io/site.webmanifest>
+
+<title>Articoli — Echi di Sofia</title>
+
+<meta name="description"
+      content="Archivio degli articoli di filosofia di Echi di Sofia: filosofi, scuole, correnti e temi del pensiero occidentale e orientale.">
+<!-- ==================== FAVICONS & MANIFEST (PWA READY) ==================== -->
+  <link rel="icon" type="image/svg+xml" href="/favicon_io/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png">
+  <link rel="manifest" href="/favicon_io/site.webmanifest">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="msapplication-TileColor" content="#0b0f19">
 <style>
-  /* ============ BASE ============ */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ========================================================
+   ECHI DI SOFIA — ARCHIVIO ARTICOLI
+   ========================================================= */
 
-  :root {
-    --bg:          #141414;
-    --bg-elevated: #1c1c1c;
-    --bg-soft:     #222222;
-    --border:      #2e2e2e;
-    --border-soft: #242424;
-    --text:        #e6e6e6;
-    --text-muted:  #8a8a8a;
-    --text-dim:    #6a6a6a;
-    --accent:      #d4af37;
-    --accent-soft: rgba(212, 175, 55, 0.12);
-    --radius:      6px;
-    --font-mono:   'JetBrains Mono', monospace;
-    --font-body:   'Inter', system-ui, sans-serif;
-  }
+:root {
+    --bg: #f5f1e8;
+    --bg-soft: #ebe4d6;
+    --surface: rgba(255,255,255,.72);
+    --surface-strong: #fffdf8;
+    --text: #25221e;
+    --text-soft: #696158;
+    --gold: #a47a2c;
+    --gold-light: #c9a85b;
+    --border: rgba(120,95,50,.20);
+    --shadow: 0 10px 35px rgba(45,35,20,.10);
+    --accent: #8b6728;
+    --input: rgba(255,255,255,.82);
+    --gold-line: rgba(164, 122, 44, 0.22);
+}
 
-  html { scroll-behavior: smooth; }
+html[data-theme="dark"] {
+    --bg: #101318;
+    --bg-soft: #171b22;
+    --surface: rgba(27,32,40,.86);
+    --surface-strong: #1c222b;
+    --text: #eee9df;
+    --text-soft: #aaa49a;
+    --gold: #d5b56a;
+    --gold-light: #ecd28e;
+    --border: rgba(213,181,106,.22);
+    --shadow: 0 14px 40px rgba(0,0,0,.35);
+    --accent: #d5b56a;
+    --input: rgba(27,32,40,.95);
+    --gold-line: rgba(213, 181, 106, 0.22);
+}
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 20% 10%, rgba(196,157,76,.08), transparent 30%),
+        radial-gradient(circle at 80% 30%, rgba(120,150,180,.05), transparent 32%),
+        var(--bg);
+    transition:
+        background .35s ease,
+        color .35s ease;
+}
 
-  a { color: inherit; text-decoration: none; }
-  button { font-family: inherit; cursor: pointer; }
-  ::selection { background: var(--accent-soft); color: var(--accent); }
+/* =========================================================
+   HEADER
+   ========================================================= */
 
-  main { flex: 1; }
-
-  /* L'archivio respira un po' più largo dei singoli articoli,
-     per ospitare comodamente tre card per riga. */
-  .container {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  /* ============ HEADER ============ */
-  header {
-    border-bottom: 1px solid var(--border);
-    position: sticky; top: 0;
-    background: rgba(20, 20, 20, 0.94);
-    backdrop-filter: blur(8px);
-    z-index: 50;
-  }
-  .header-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 0; gap: 16px; flex-wrap: wrap;
-  }
-  .logo {
-    font-family: var(--font-mono); font-size: 14px;
-    letter-spacing: 0.5px; color: var(--text);
-  }
-  .logo .num { color: var(--accent); }
-  nav ul {
-    display: flex; gap: 22px; list-style: none;
-    font-family: var(--font-mono); font-size: 13px;
-  }
-  nav a { color: var(--text-muted); transition: color 0.2s; }
-  nav a:hover, nav a.is-active { color: var(--accent); }
-
-  /* Voci di menu non ancora attive ("Sperimenta", "Strumenti"):
-     niente href="#", quindi niente cancelletto nell'URL. */
-  nav .nav-soon {
-    color: var(--text-dim);
-    cursor: default;
+.site-header {
     position: relative;
-  }
-  nav .nav-soon::after {
-    content: "soon";
-    font-size: 8px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-radius: 3px;
-    padding: 1px 4px;
-    margin-left: 5px;
-    vertical-align: middle;
-    opacity: 0.85;
-  }
-
-  .header-actions {
-    display: flex; align-items: center; gap: 10px;
-    font-family: var(--font-mono); font-size: 12px;
-  }
-  .btn-ghost {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: transparent; border: 1px solid var(--border);
-    color: var(--text-muted); padding: 6px 12px;
-    border-radius: var(--radius); transition: all 0.2s;
-  }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* ============ INDEX HERO ============ */
-  .index-hero {
-    padding: 64px 0 40px;
+    padding: 34px 24px 28px;
     border-bottom: 1px solid var(--border);
-  }
-  .hero-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 14px;
-  }
-  .index-hero h1 {
-    font-weight: 300;
-    font-size: clamp(30px, 4.5vw, 46px);
-    line-height: 1.15;
-    letter-spacing: -1px;
-    margin-bottom: 16px;
-  }
-  .index-hero h1 em {
-    font-style: italic;
-    color: var(--accent);
-    font-weight: 400;
-  }
-  .hero-sub {
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--text-muted);
-    max-width: 620px;
-    margin-bottom: 18px;
-    font-weight: 300;
-  }
-  .hero-stats {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 1px;
-    color: var(--text-dim);
-  }
-  .hero-stats .stat-num { color: var(--accent); }
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
 
-  /* ============ FILTRI ============ */
-  .filters-bar {
-    padding: 28px 0;
-    border-bottom: 1px solid var(--border);
+.header-inner {
+    width: min(1180px, calc(100% - 20px));
+    margin: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .filter-chip {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.3px;
-    padding: 8px 14px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--text-muted);
-    transition: all 0.2s;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    white-space: nowrap;
-  }
-  .filter-chip:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .filter-chip.is-active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #141414;
-    font-weight: 700;
-  }
-  .chip-count {
-    font-size: 10px;
-    opacity: 0.7;
-    min-width: 14px;
-    text-align: center;
-  }
-  .filter-status {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.5px;
-    color: var(--text-dim);
-    white-space: nowrap;
-  }
+    gap: 25px;
+}
 
-  /* ============ GRIGLIA ARTICOLI ============ */
-  .posts-section { padding: 44px 0 80px; }
-
-  .posts-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-
-  @keyframes cardIn {
-    from { opacity: 0; transform: translateY(14px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .post-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px 22px 20px;
-    transition: border-color 0.25s, transform 0.25s, background 0.25s;
-    position: relative;
-    overflow: hidden;
-    animation: cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(var(--i, 0) * 45ms);
-  }
-  .post-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 100% 0%, var(--accent-soft), transparent 65%);
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
-  }
-  .post-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-3px);
-    background: var(--bg-soft);
-  }
-  .post-card:hover::before { opacity: 1; }
-
-  .post-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    position: relative;
-  }
-  .post-cat { color: var(--accent); font-weight: 700; }
-  .post-dot { color: var(--border); }
-  .post-min { color: var(--text-dim); }
-
-  .post-title {
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 1.35;
-    letter-spacing: -0.3px;
+.brand {
+    text-decoration: none;
     color: var(--text);
-    margin-bottom: 12px;
-    position: relative;
-    transition: color 0.2s;
-  }
-  .post-title em {
-    font-style: italic;
-    color: var(--accent);
-    font-weight: 400;
-  }
-  .post-card:hover .post-title { color: #fff; }
+}
 
-  .post-excerpt {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--text-muted);
-    margin-bottom: 20px;
+.brand-title {
+    margin: 0;
+    font-size: clamp(1.65rem, 3vw, 2.45rem);
+    letter-spacing: .06em;
+    font-weight: 500;
+}
+
+.brand-subtitle {
+    margin: 6px 0 0;
+    color: var(--text-soft);
+    font-size: .93rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.header-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-strong);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+    font-size: .9rem;
+    transition: .2s ease;
+}
+
+.header-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   INTRO
+   ========================================================= */
+
+.page {
+    width: min(1180px, calc(100% - 30px));
+    margin: auto;
+}
+
+.intro {
+    text-align: center;
+    padding: 55px 10px 30px;
+}
+
+.intro h1 {
+    margin: 0 0 13px;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: .035em;
+}
+
+.intro h1 span {
+    color: var(--gold);
+}
+
+.intro p {
+    max-width: 720px;
+    margin: auto;
+    color: var(--text-soft);
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+/* =========================================================
+   CONTROLLI
+   ========================================================= */
+
+.controls {
+    margin: 25px 0 20px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.search-box {
     position: relative;
     flex: 1;
-  }
+}
 
-  .post-footer {
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: .65;
+    pointer-events: none;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 14px 45px 14px 45px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    background: var(--input);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+}
+
+#searchInput:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(180,140,60,.12);
+}
+
+.clear-search {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--text-soft);
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: none;
+}
+
+.filter-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 14px;
-    border-top: 1px solid var(--border-soft);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.5px;
-    color: var(--text-dim);
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filters {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.filter-btn,
+.sort-select,
+.view-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-strong);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font: inherit;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active,
+.view-btn:hover,
+.view-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.right-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sort-select {
+    outline: none;
+}
+
+.view-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+/* =========================================================
+   INFO RISULTATI
+   ========================================================= */
+
+.results-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 25px 3px 16px;
+    color: var(--text-soft);
+    font-size: .92rem;
+}
+
+.results-info strong {
+    color: var(--gold);
+}
+
+/* =========================================================
+   LISTA ARTICOLI
+   ========================================================= */
+
+#lista-articoli {
+    scroll-margin-top: 30px;
+}
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.articles-grid.list-view {
+    grid-template-columns: 1fr;
+}
+
+.article-card {
     position: relative;
-  }
-  .post-arrow {
-    color: var(--accent);
-    font-size: 16px;
-    line-height: 1;
-    transition: transform 0.25s;
-  }
-  .post-card:hover .post-arrow { transform: translateX(5px); }
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition:
+        transform .22s ease,
+        border-color .22s ease,
+        background .22s ease;
+    overflow: hidden;
+}
 
-  /* Stato vuoto (per ora non serve, ma è pronto se filtri una categoria a 0) */
-  .empty {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--text-dim);
-    font-family: var(--font-mono);
-    font-size: 13px;
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-  }
+.article-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--gold),
+        transparent
+    );
+    opacity: .45;
+}
 
-  /* ============ FOOTER ============ */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 30px 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .footer-inner {
-    display: flex; flex-wrap: wrap;
-    justify-content: space-between; align-items: center;
+.article-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(180,140,60,.42);
+}
+
+.article-card a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.article-category {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.article-title {
+    margin: 0;
+    font-size: 1.28rem;
+    line-height: 1.25;
+    font-weight: 500;
+}
+
+.article-file {
+    margin-top: 10px;
+    color: var(--text-soft);
+    font-family: Arial, sans-serif;
+    font-size: .73rem;
+    opacity: .72;
+}
+
+.articles-grid.list-view .article-card {
+    display: grid;
+    grid-template-columns: 170px 1fr;
     gap: 20px;
-  }
-  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-  .footer-links a { color: var(--text-muted); transition: color 0.2s; }
-  .footer-links a:hover { color: var(--accent); }
+    align-items: center;
+}
 
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 900px) {
-    .posts-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 640px) {
-    .header-inner { justify-content: center; text-align: center; }
-    nav ul { gap: 16px; flex-wrap: wrap; justify-content: center; }
-    .index-hero { padding: 44px 0 32px; }
-    .filters-bar { padding: 22px 0; }
-    .filters { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
-    .filters::-webkit-scrollbar { height: 3px; }
-    .filters::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-    .filter-status { width: 100%; }
-    .posts-grid { grid-template-columns: 1fr; gap: 16px; }
-    .posts-section { padding: 32px 0 60px; }
-    .footer-inner { justify-content: center; text-align: center; }
-  }
+.articles-grid.list-view .article-category {
+    margin: 0;
+}
 
-  /* Rispetta chi preferisce meno movimento */
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-delay: 0ms !important;
-      transition-duration: 0.01ms !important;
+.articles-grid.list-view .article-file {
+    margin-top: 7px;
+}
+
+/* =========================================================
+   EVIDENZIAZIONE RICERCA
+   ========================================================= */
+
+mark {
+    background: #00cc44;   /* verde medio-scuro */
+      color: #ff1a1a;        /* rosso molto acceso */
+    border-radius: 3px;
+    padding: 0 2px;
+}
+
+/* =========================================================
+   NESSUN RISULTATO
+   ========================================================= */
+
+.no-results {
+    display: none;
+    padding: 60px 20px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.no-results.visible {
+    display: block;
+}
+
+.no-results-icon {
+    font-size: 2.3rem;
+    opacity: .7;
+    margin-bottom: 10px;
+}
+
+.no-results h2 {
+    font-weight: 400;
+    margin: 0 0 8px;
+}
+
+.no-results p {
+    color: var(--text-soft);
+    margin: 0;
+}
+
+/* =========================================================
+   PAGINAZIONE
+   ========================================================= */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 34px 0 60px;
+}
+
+.page-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+    transition: .2s ease;
+}
+
+.page-btn:hover,
+.page-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.page-btn:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.page-dots {
+    color: var(--text-soft);
+    padding: 0 4px;
+}
+
+/* =========================================================
+   PLAYER MUSICALE
+   ========================================================= */
+
+.music-player {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9999;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.player-toggle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-line);
+    background: rgba(10, 12, 20, 0.94);
+    color: var(--gold);
+    font-size: 1.25rem;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.4s ease;
+    display: grid;
+    place-items: center;
+}
+
+html[data-theme="dark"] .player-toggle {
+    background: rgba(10, 12, 20, 0.94);
+    border-color: rgba(213, 181, 106, 0.22);
+    color: #d5b56a;
+}
+
+html[data-theme="dark"] .player-toggle:hover {
+    border-color: rgba(213, 181, 106, 0.65);
+    background: rgba(18, 18, 42, 0.96);
+}
+
+.player-toggle:hover {
+    transform: scale(1.05);
+    border-color: rgba(164, 122, 44, 0.65);
+    background: rgba(18, 18, 42, 0.96);
+}
+
+.player-panel {
+    position: absolute;
+    right: 0;
+    bottom: 62px;
+    width: 280px;
+    padding: 16px 17px;
+    border: 1px solid var(--gold-line);
+    border-radius: 14px;
+    background: rgba(12, 14, 23, 0.97);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) scale(0.97);
+    transform-origin: bottom right;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background 0.4s ease, border-color 0.4s ease;
+}
+
+html[data-theme="dark"] .player-panel {
+    background: rgba(12, 14, 23, 0.97);
+    border-color: rgba(213, 181, 106, 0.18);
+}
+
+.music-player.open .player-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.music-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 14px;
+}
+
+.music-label {
+    display: block;
+    font-size: 0.58rem;
+    letter-spacing: 1.4px;
+    color: rgba(164, 122, 44, 0.65);
+    margin-bottom: 3px;
+}
+
+html[data-theme="dark"] .music-label {
+    color: rgba(213, 181, 106, 0.65);
+}
+
+.music-title {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 0.75rem;
+    color: #eee;
+}
+
+html[data-theme="dark"] .music-title {
+    color: #eee9df;
+}
+
+.music-close {
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 1.25rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s;
+}
+
+html[data-theme="dark"] .music-close {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.music-close:hover {
+    color: #fff;
+}
+
+html[data-theme="dark"] .music-close:hover {
+    color: #eee9df;
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.music-play,
+.music-volume {
+    flex: 0 0 auto;
+    border: 0;
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+html[data-theme="dark"] .music-play,
+html[data-theme="dark"] .music-volume {
+    color: #d5b56a;
+}
+
+.music-play {
+    font-size: 0.95rem;
+    width: 25px;
+}
+
+.music-volume {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.music-progress {
+    flex: 1;
+    min-width: 0;
+    height: 3px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+html[data-theme="dark"] .music-progress {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.music-progress::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    cursor: pointer;
+}
+
+html[data-theme="dark"] .music-progress::-webkit-slider-thumb {
+    background: #d5b56a;
+}
+
+.music-progress::-moz-range-thumb {
+    width: 9px;
+    height: 9px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gold);
+    cursor: pointer;
+}
+
+html[data-theme="dark"] .music-progress::-moz-range-thumb {
+    background: #d5b56a;
+}
+
+.player-status {
+    font-size: 0.68rem;
+    color: var(--text-soft);
+    transition: color 0.4s ease;
+}
+
+html[data-theme="dark"] .player-status {
+    color: #aaa49a;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 20px;
+    text-align: center;
+    color: var(--text-soft);
+    background: var(--surface);
+}
+
+.site-footer a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.site-footer p {
+    margin: 5px 0;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .articles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .post-card { opacity: 1; transform: none; }
-  }
+}
+
+@media (max-width: 650px) {
+
+    .site-header {
+        padding: 25px 16px;
+    }
+
+    .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-actions {
+        justify-content: flex-start;
+    }
+
+    .page {
+        width: min(100% - 20px, 1180px);
+    }
+
+    .intro {
+        padding-top: 38px;
+    }
+
+    .search-row {
+        flex-direction: column;
+    }
+
+    .filter-row {
+        align-items: stretch;
+    }
+
+    .right-controls {
+        width: 100%;
+    }
+
+    .sort-select {
+        flex: 1;
+    }
+
+    .articles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .articles-grid.list-view .article-card {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .results-info {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .music-player {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .player-toggle {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+    }
+
+    .player-panel {
+        width: min(240px, calc(100vw - 32px));
+        bottom: 56px;
+    }
+}
+
+@media (max-width: 480px) {
+    .player-toggle {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .player-panel {
+        width: min(220px, calc(100vw - 24px));
+        padding: 14px;
+        bottom: 50px;
+    }
+
+    .music-title {
+        font-size: 1rem;
+    }
+}
+
+/* ============================================
+   RIMUOVI LA X NATIVA DI CANCELLAZIONE
+   ============================================ */
+   input[type="search"]::-webkit-search-cancel-button {
+    display: none;
+}
 </style>
 </head>
+
 <body>
 
-<!-- ============ HEADER ============ -->
-<header>
-  <div class="container header-inner">
-    <a href="../index.html" class="logo"><span class="num">[0]</span> Echi di Sofia</a>
+<header class="site-header">
+    <div class="header-inner">
 
-    <nav>
-      <ul>
-        <li><a href="../index.html">Esplora</a></li>
-        <li><a href="index.html" class="is-active" aria-current="page">Leggi</a></li>
-        <li><span class="nav-soon">Sperimenta</span></li>
-        <li><span class="nav-soon">Strumenti</span></li>
-      </ul>
-    </nav>
+        <a class="brand" href="../index.html">
+            <h1 class="brand-title">Echi di Sofia</h1>
+            <p class="brand-subtitle">Filosofia e pensiero</p>
+        </a>
 
-    <div class="header-actions">
-      <!--
-        ⚙️ GTranslate: se vuoi il selettore anche qui,
-        incolla qui il widget che usi negli articoli.
-        Se invece usi GTranslate con il solo pulsante flottante, non serve nulla.
-      -->
-      <button class="btn-ghost" type="button">IT</button>
+        <div class="header-actions">
+         <a class="header-btn" href="/">← Echi di Sofia</a>
+
+            <a class="header-btn" href="../filosofia/index.html">🏛 Filosofia</a>
+
+            <button
+                class="header-btn"
+                id="themeToggle"
+                type="button"
+                aria-label="Cambia tema">
+                ◐ Tema
+            </button>
+        </div>
+
     </div>
-  </div>
 </header>
 
-<main>
+<main class="page">
 
-  <!-- ============ HERO ============ -->
-  <section class="index-hero">
-    <div class="container">
-      <p class="hero-eyebrow">Archivio</p>
-      <h1>Tutti gli <em>articoli</em></h1>
-      <p class="hero-sub">Percorsi nella filosofia, dalla caverna di Platone ai dilemmi dell'etica contemporanea. Ogni articolo è pensato per essere letto in una sola seduta.</p>
-      <p class="hero-stats" id="heroStats"></p>
-    </div>
-  </section>
+    <section class="intro">
+        <h1>Archivio degli <span>articoli</span></h1>
+        <p>
+            Un percorso attraverso filosofi, scuole, correnti e idee:
+            dai presocratici al pensiero contemporaneo.
+        </p>
+    </section>
 
-  <!-- ============ FILTRI ============ -->
-  <div class="container">
-    <div class="filters-bar">
-      <div class="filters" id="filters" role="group" aria-label="Filtra per categoria"></div>
-      <div class="filter-status" id="filterStatus" aria-live="polite"></div>
-    </div>
-  </div>
+    <section class="controls" aria-label="Controlli archivio">
 
-  <!-- ============ GRIGLIA ============ -->
-  <section class="posts-section">
-    <div class="container">
-      <div class="posts-grid" id="postsGrid"></div>
+        <div class="search-row">
+
+            <div class="search-box">
+                <span class="search-icon">🔎</span>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Cerca un filosofo, una scuola o un tema…"
+                    autocomplete="off"
+                    aria-label="Cerca negli articoli">
+
+                <button
+                    class="clear-search"
+                    id="clearSearch"
+                    type="button"
+                    aria-label="Cancella ricerca">
+                    ×
+                </button>
+            </div>
+
+        </div>
+
+        <div class="filter-row">
+
+            <div class="filters" id="filters">
+                <button
+                    class="filter-btn active"
+                    type="button"
+                    data-category="Tutti">
+                    Tutti
+                </button>
+
+                <button
+                    class="filter-btn"
+                    type="button"
+                    data-category="Antica">
+                    Antica
+                </button>
+
+                <button
+                    class="filter-btn"
+                    type="button"
+                    data-category="Medievale">
+                    Medievale
+                </button>
+
+                <button
+                    class="filter-btn"
+                    type="button"
+                    data-category="">
+                    
+                </button>
+
+                <button
+                    class="filter-btn"
+                    type="button"
+                    data-category="Contemporanea">
+                    Contemporanea
+                </button>
+
+                <button
+                    class="filter-btn"
+                    type="button"
+                    data-category="Altre tradizioni">
+                    Altre tradizioni
+                </button>
+            </div>
+
+            <div class="right-controls">
+
+                <select
+                    id="sortSelect"
+                    class="sort-select"
+                    aria-label="Ordina articoli">
+
+                    <option value="az">A → Z</option>
+                    <option value="za">Z → A</option>
+                    <option value="recent">Prima i più recenti</option>
+                </select>
+
+                <div class="view-buttons">
+
+                    <button
+                        class="view-btn active"
+                        type="button"
+                        id="gridView"
+                        aria-label="Vista griglia">
+                        ▦
+                    </button>
+
+                    <button
+                        class="view-btn"
+                        type="button"
+                        id="listView"
+                        aria-label="Vista lista">
+                        ☰
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <div class="results-info">
+        <div id="resultsCount"></div>
+        <div id="pageInfo"></div>
     </div>
-  </section>
+
+    <section id="lista-articoli">
+
+        <div
+            class="articles-grid"
+            id="articlesGrid"
+            aria-live="polite">
+        </div>
+
+        <div
+            class="no-results"
+            id="noResults">
+
+            <div class="no-results-icon">⌕</div>
+
+            <h2>Nessun articolo trovato</h2>
+
+            <p>
+                Prova a modificare la ricerca oppure a scegliere
+                un'altra categoria.
+            </p>
+
+        </div>
+
+    </section>
+
+    <nav
+        class="pagination"
+        id="pagination"
+        aria-label="Paginazione articoli">
+    </nav>
 
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="container footer-inner">
-    <div>© 2025 Echi di Sofia</div>
-    <div class="footer-links">
-      <a href="#">Chi siamo</a>
-      <a href="#">Dizionario</a>
-      <a href="#">Privacy</a>
-    </div>
-  </div>
+<footer class="site-footer">
+
+    <p>
+        <a href="../index.html">Echi di Sofia</a>
+        ·
+        <a href="../filosofia/index.html">Filosofia</a>
+        ·
+        <a href="../pagine/risorse.html">Risorse</a>
+    </p>
+
+    <p>Un viaggio attraverso la storia del pensiero.</p>
+
 </footer>
 
-<script>
-/* =========================================================================
-   📚 ELENCO ARTICOLI — MODIFICA QUI
-   -------------------------------------------------------------------------
-   Per aggiungere un articolo: copia un blocco { ... }, incollalo e cambia i campi.
-   Per correggere un nome file sbagliato: cambia solo il valore di `slug`.
-   Per rinominare una categoria: cambia `category` in tutti gli articoli che la usano.
+<!-- =========================================================
+   PLAYER — AUDIO
+   ========================================================= -->
+<audio id="myAudio"
+       playsinline
+       preload="auto"
+       src="https://casi0048.github.io/suoni/Strauss.mp3">
+</audio>
 
-   Campi:
-     slug     → nome esatto del file dentro /articoli/  (es. "mito-caverna.html")
-     title    → titolo completo; usa *asterischi* per la parte in corsivo dorato
-     category → categoria (Platone, Stoicismo, Estetica, Etica, ...)
-     minutes  → minuti di lettura
-     date     → formato YYYY-MM-DD (serve per l'ordinamento e la data mostrata)
-     excerpt  → 1-2 frasi di presentazione
-   ========================================================================= */
-const ARTICLES = [
-       /* ---------------- ANTICA ---------------- */
+<!-- =========================================================
+   PLAYER — HTML
+   ========================================================= -->
+<div class="music-player" id="music-player">
+    <button class="player-toggle" id="player-toggle" type="button" aria-label="Apri lettore musicale" aria-expanded="false">
+        ♪
+    </button>
+
+    <div class="player-panel">
+        <div class="music-header">
+            <div>
+                <span class="music-label">MUSICA PER LO STUDIO</span>
+                <span class="music-title">Strauss – 'Sul bel Danubio blu'</span>
+            </div>
+            <button class="music-close" id="musicClose" aria-label="Chiudi player">✕</button>
+        </div>
+        <div class="music-controls">
+            <button class="music-play" id="player-play" aria-label="Riproduci musica">▶</button>
+            <button class="music-volume" id="volumeToggle" aria-label="Attiva/disattiva audio">🔊</button>
+            <input type="range" class="music-progress" id="musicProgress" min="0" max="100" value="0" aria-label="Avanzamento brano">
+            <div class="player-status" id="player-status">Pronto</div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+/* =========================================================
+   DATABASE ARTICOLI
+   ========================================================= */
+
+const articles = [
+
+    /* ---------------- ANTICA ---------------- */
 ["alcmeone.html", "Alcmeone", "Antica"], 
 ["ammonio-sacca.html", "Ammonio Sacca", "Antica"],     
 ["anassimandro.html", "Anassimandro", "Antica"],
@@ -745,208 +1355,714 @@ const ARTICLES = [
     ["filosofia_ellenistica.html", "Filosofia ellenistica", "Antica"],
     ["filosofia_presocratica.html", "Filosofia presocratica", "Antica"],
     ["ermarco.html", "Ermarco", "Antica"]
-  {
-    slug: 'che-cosa-devo-fare.html',
-    title: 'Che cosa *devo* fare?',
-    category: 'Etica',
-    minutes: 14,
-    date: '2025-12-02',
-    excerpt: 'L\u2019etica è la domanda più antica e più scomoda della filosofia: non «che cosa è», ma «che cosa è giusto». Un viaggio tra virtù, doveri, conseguenze e cura — per capire perché nessuna risposta basta da sola.'
-  },
-  {
-    slug: 'il-senso-del-bello.html',
-    title: 'Il senso *del bello*',
-    category: 'Estetica',
-    minutes: 13,
-    date: '2025-12-01',
-    excerpt: 'L\u2019estetica non è la filosofia dell\u2019arte: è la filosofia dell\u2019esperienza. Da Platone a Kant, dal sublime al kitsch, per capire che cosa succede quando qualcosa ci tocca.'
-  },
-  {
-    slug: 'l-arte-di-dire-altro.html',
-    title: 'L\u2019arte di *dire altro*',
-    category: 'Estetica',
-    minutes: 11,
-    date: '2025-11-29',
-    excerpt: 'Dalla caverna di Platone alla Fattoria degli animali, l\u2019allegoria è il modo in cui la filosofia e la letteratura dicono la verità senza dirla. Una mappa per orientarsi.'
-  },
-  {
-    slug: 'le-forme-dell-eterno.html',
-    title: 'Le forme *dell\u2019eterno*',
-    category: 'Platone',
-    minutes: 13,
-    date: '2025-11-27',
-    excerpt: 'Il platonismo non è una dottrina tra le altre: è la matrice segreta del nostro modo di pensare. Un viaggio nel mondo delle Idee, da Platone all\u2019intelligenza artificiale.'
-  },
-  {
-    slug: 'quello-che-credi-di-sapere.html',
-    title: 'Quello che credi *di sapere*',
-    category: 'Epistemologia',
-    minutes: 12,
-    date: '2025-11-24',
-    excerpt: 'Che differenza c\u2019è tra credere qualcosa e saperlo? Un viaggio nell\u2019epistemologia, dalla definizione di Platone ai problemi che ancora oggi non abbiamo risolto.'
-  },
-  {
-    slug: 'stoicismo-non-quello-che-credi.html',
-    title: 'Lo stoicismo *non è* quello che credi',
-    category: 'Stoicismo',
-    minutes: 10,
-    date: '2025-11-20',
-    excerpt: 'Cinque pregiudizi sull\u2019arte di sopportare che quasi tutti abbiamo — e perché la filosofia di Epitteto è più sovversiva di quanto sembri.'
-  },
-  {
-    slug: 'mito-caverna.html',
-    title: 'Il mito della caverna: la filosofia come *liberazione*',
-    category: 'Platone',
-    minutes: 12,
-    date: '2025-11-15',
-    excerpt: 'Il celebre racconto di Platone non è solo un\u2019allegoria della conoscenza. È una mappa per capire come usciamo dall\u2019ignoranza — e perché spesso scegliamo di restarci.'
-  }
 ];
-/* ===================== FINE ELENCO ARTICOLI ===================== */
 
 
-(function () {
-  'use strict';
+/* =========================================================
+   CONFIGURAZIONE
+   ========================================================= */
 
-  const MONTHS = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const ARTICLES_PER_PAGE = 24;
 
-  const grid         = document.getElementById('postsGrid');
-  const filtersEl    = document.getElementById('filters');
-  const statusEl     = document.getElementById('filterStatus');
-  const heroStatsEl  = document.getElementById('heroStats');
+let currentPage = 1;
+let currentCategory = "Tutti";
+let currentSearch = "";
+let currentSort = "az";
+let currentView = "grid";
 
-  if (!grid || !filtersEl || !statusEl || !heroStatsEl) return;
 
-  const state = { filter: 'all' };
+/* =========================================================
+   ELEMENTI DOM
+   ========================================================= */
 
-  /* ---------- Utility ---------- */
+const grid = document.getElementById("articlesGrid");
+const searchInput = document.getElementById("searchInput");
+const clearSearch = document.getElementById("clearSearch");
+const resultsCount = document.getElementById("resultsCount");
+const pageInfo = document.getElementById("pageInfo");
+const pagination = document.getElementById("pagination");
+const noResults = document.getElementById("noResults");
+const sortSelect = document.getElementById("sortSelect");
+const gridView = document.getElementById("gridView");
+const listView = document.getElementById("listView");
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, function (c) {
-      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
-    });
-  }
 
-  // Trasforma *testo* in <em>testo</em> (dopo l'escape, così è sicuro)
-  function emphasize(str) {
-    return escapeHtml(str).replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  }
+/* =========================================================
+   NORMALIZZAZIONE RICERCA
+   ========================================================= */
 
-  function formatDate(iso) {
-    const parts = iso.split('-');
-    if (parts.length !== 3) return iso;
-    const y = parts[0];
-    const m = parseInt(parts[1], 10) - 1;
-    const d = parseInt(parts[2], 10);
-    const label = MONTHS[m] || '';
-    return d + ' ' + label + ' ' + y;
-  }
+function normalize(text) {
+    return String(text)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
 
-  function byDateDesc(a, b) {
-    return String(b.date).localeCompare(String(a.date));
-  }
 
-  /* ---------- Costruzione categorie ---------- */
+/* =========================================================
+   ESCAPE HTML
+   ========================================================= */
 
-  function buildCategoryMap() {
-    const map = new Map();
-    ARTICLES.forEach(function (a) {
-      const c = a.category || 'Senza categoria';
-      map.set(c, (map.get(c) || 0) + 1);
-    });
-    return map;
-  }
+function escapeHtml(text) {
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
 
-  /* ---------- Rendering filtri ---------- */
 
-  function renderFilters() {
-    const cats = buildCategoryMap();
-    const items = [{ name: 'all', label: 'Tutti', count: ARTICLES.length }];
-    cats.forEach(function (count, name) {
-      items.push({ name: name, label: name, count: count });
-    });
+/* =========================================================
+   EVIDENZIAZIONE
+   ========================================================= */
 
-    filtersEl.innerHTML = items.map(function (it) {
-      const active = it.name === state.filter ? ' is-active' : '';
-      return '<button type="button" class="filter-chip' + active + '" data-cat="' +
-             escapeHtml(it.name) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
-             escapeHtml(it.label) +
-             '<span class="chip-count">' + it.count + '</span>' +
-             '</button>';
-    }).join('');
-  }
+function highlight(text, query) {
 
-  /* ---------- Rendering articoli ---------- */
-
-  function renderArticles() {
-    const list = (state.filter === 'all'
-      ? ARTICLES.slice()
-      : ARTICLES.filter(function (a) { return a.category === state.filter; })
-    ).sort(byDateDesc);
-
-    if (!list.length) {
-      grid.innerHTML = '<div class="empty">Nessun articolo in questa categoria.</div>';
-      statusEl.textContent = '';
-      return;
+    if (!query.trim()) {
+        return escapeHtml(text);
     }
 
-    grid.innerHTML = list.map(function (a, i) {
-      return '' +
-        '<a class="post-card" href="' + escapeHtml(a.slug) + '" style="--i:' + i + '">' +
-          '<div class="post-meta">' +
-            '<span class="post-cat">' + escapeHtml(a.category) + '</span>' +
-            '<span class="post-dot">·</span>' +
-            '<span class="post-min">' + a.minutes + ' min</span>' +
-          '</div>' +
-          '<h2 class="post-title">' + emphasize(a.title) + '</h2>' +
-          '<p class="post-excerpt">' + escapeHtml(a.excerpt) + '</p>' +
-          '<div class="post-footer">' +
-            '<time datetime="' + escapeHtml(a.date) + '">' + formatDate(a.date) + '</time>' +
-            '<span class="post-arrow" aria-hidden="true">→</span>' +
-          '</div>' +
-        '</a>';
-    }).join('');
+    const safeText = escapeHtml(text);
+    const words = query
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .sort((a, b) => b.length - a.length);
 
-    statusEl.textContent = state.filter === 'all'
-      ? ARTICLES.length + ' articoli'
-      : state.filter + ' · ' + list.length + (list.length === 1 ? ' articolo' : ' articoli');
-  }
+    let result = safeText;
 
-  /* ---------- Statistiche in hero ---------- */
+    words.forEach(word => {
 
-  function renderHeroStats() {
-    const cats = buildCategoryMap();
-    heroStatsEl.innerHTML =
-      '<span class="stat-num">' + ARTICLES.length + '</span> articoli' +
-      ' &nbsp;·&nbsp; ' +
-      '<span class="stat-num">' + cats.size + '</span> categorie';
-  }
+        const escapedWord = word
+            .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-  /* ---------- Interazione filtri ---------- */
+        try {
+            const regex = new RegExp(
+                "(" + escapedWord + ")",
+                "gi"
+            );
 
-  filtersEl.addEventListener('click', function (e) {
-    const btn = e.target.closest('.filter-chip');
-    if (!btn) return;
-    const cat = btn.dataset.cat;
-    if (cat === state.filter) return;
+            result = result.replace(
+                regex,
+                "<mark>$1</mark>"
+            );
 
-    state.filter = cat;
-
-    filtersEl.querySelectorAll('.filter-chip').forEach(function (b) {
-      const isActive = b.dataset.cat === cat;
-      b.classList.toggle('is-active', isActive);
-      b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        } catch (error) {
+            /* parola non valida per RegExp: ignorata */
+        }
     });
 
+    return result;
+}
+
+
+/* =========================================================
+   FILTRAGGIO
+   ========================================================= */
+
+function getFilteredArticles() {
+
+    const query = normalize(currentSearch);
+
+    let filtered = articles.filter(article => {
+
+        const file = article[0];
+        const title = article[1];
+        const category = article[2];
+
+        const matchesCategory =
+            currentCategory === "Tutti" ||
+            category === currentCategory;
+
+        if (!matchesCategory) {
+            return false;
+        }
+
+        if (!query) {
+            return true;
+        }
+
+        const searchable = normalize(
+            title + " " + category + " " + file
+        );
+
+        return searchable.includes(query);
+    });
+
+
+    /* ordinamento */
+
+    filtered.sort((a, b) => {
+
+        if (currentSort === "za") {
+            return normalize(b[1])
+                .localeCompare(normalize(a[1]), "it");
+        }
+
+        if (currentSort === "recent") {
+
+            /*
+             * Non abbiamo la data di modifica come dato
+             * affidabile nel browser.
+             *
+             * Manteniamo quindi l'ordine originale
+             * dell'archivio per questa modalità.
+             */
+
+            return articles.indexOf(a) - articles.indexOf(b);
+        }
+
+        return normalize(a[1])
+            .localeCompare(normalize(b[1]), "it");
+    });
+
+    return filtered;
+}
+
+
+/* =========================================================
+   RENDER ARTICOLI
+   ========================================================= */
+
+function renderArticles() {
+
+    const filtered = getFilteredArticles();
+
+    const total = filtered.length;
+
+    const totalPages =
+        Math.max(1, Math.ceil(total / ARTICLES_PER_PAGE));
+
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
+
+    const start =
+        (currentPage - 1) * ARTICLES_PER_PAGE;
+
+    const visible =
+        filtered.slice(
+            start,
+            start + ARTICLES_PER_PAGE
+        );
+
+
+    grid.innerHTML = "";
+
+    grid.classList.toggle(
+        "list-view",
+        currentView === "list"
+    );
+
+
+    if (total === 0) {
+
+        noResults.classList.add("visible");
+        pagination.innerHTML = "";
+        resultsCount.innerHTML = "Nessun risultato";
+        pageInfo.textContent = "";
+
+        return;
+    }
+
+
+    noResults.classList.remove("visible");
+
+
+    visible.forEach(article => {
+
+        const [file, title, category] = article;
+
+        const card = document.createElement("article");
+
+        card.className = "article-card";
+
+
+        /*
+         * encodeURI preserva correttamente caratteri
+         * accentati e spazi nei nomi dei file.
+         */
+
+        const href =
+            "./" + encodeURI(file);
+
+
+        card.innerHTML = `
+            <a href="${href}">
+
+                <span class="article-category">
+                    ${highlight(category, currentSearch)}
+                </span>
+
+                <h2 class="article-title">
+                    ${highlight(title, currentSearch)}
+                </h2>
+
+                <div class="article-file">
+                    ${highlight(file, currentSearch)}
+                </div>
+
+            </a>
+        `;
+
+
+        grid.appendChild(card);
+    });
+
+
+    const first = start + 1;
+    const last = Math.min(
+        start + ARTICLES_PER_PAGE,
+        total
+    );
+
+
+    resultsCount.innerHTML =
+        `<strong>${total}</strong> articoli · ` +
+        `${first}–${last}`;
+
+
+    pageInfo.textContent =
+        `Pagina ${currentPage} di ${totalPages}`;
+
+
+    renderPagination(totalPages);
+}
+
+
+/* =========================================================
+   PAGINAZIONE
+   ========================================================= */
+
+function renderPagination(totalPages) {
+
+    pagination.innerHTML = "";
+
+    if (totalPages <= 1) {
+        return;
+    }
+
+
+    const previous =
+        document.createElement("button");
+
+    previous.className = "page-btn";
+    previous.textContent = "‹";
+    previous.title = "Pagina precedente";
+    previous.disabled = currentPage === 1;
+
+    previous.addEventListener("click", () => {
+
+        if (currentPage > 1) {
+            currentPage--;
+            renderArticles();
+            scrollToArticles();
+        }
+
+    });
+
+    pagination.appendChild(previous);
+
+
+    const pages = getPaginationPages(
+        currentPage,
+        totalPages
+    );
+
+
+    pages.forEach(page => {
+
+        if (page === "...") {
+
+            const dots =
+                document.createElement("span");
+
+            dots.className = "page-dots";
+            dots.textContent = "…";
+
+            pagination.appendChild(dots);
+
+            return;
+        }
+
+
+        const button =
+            document.createElement("button");
+
+        button.className = "page-btn";
+
+        if (page === currentPage) {
+            button.classList.add("active");
+        }
+
+        button.textContent = page;
+
+        button.addEventListener("click", () => {
+
+            currentPage = page;
+
+            renderArticles();
+            scrollToArticles();
+
+        });
+
+        pagination.appendChild(button);
+
+    });
+
+
+    const next =
+        document.createElement("button");
+
+    next.className = "page-btn";
+    next.textContent = "›";
+    next.title = "Pagina successiva";
+    next.disabled = currentPage === totalPages;
+
+    next.addEventListener("click", () => {
+
+        if (currentPage < totalPages) {
+            currentPage++;
+            renderArticles();
+            scrollToArticles();
+        }
+
+    });
+
+    pagination.appendChild(next);
+}
+
+
+/* =========================================================
+   PAGINE DA VISUALIZZARE
+   ========================================================= */
+
+function getPaginationPages(current, total) {
+
+    if (total <= 7) {
+        return Array.from(
+            { length: total },
+            (_, i) => i + 1
+        );
+    }
+
+    const pages = [1];
+
+    if (current > 4) {
+        pages.push("...");
+    }
+
+
+    const start =
+        Math.max(2, current - 1);
+
+    const end =
+        Math.min(total - 1, current + 1);
+
+
+    for (let i = start; i <= end; i++) {
+        pages.push(i);
+    }
+
+
+    if (current < total - 3) {
+        pages.push("...");
+    }
+
+
+    pages.push(total);
+
+    return pages;
+}
+
+
+/* =========================================================
+   SCROLL
+   ========================================================= */
+
+function scrollToArticles() {
+
+    const target =
+        document.getElementById("lista-articoli");
+
+    if (!target) return;
+
+    target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
+/* =========================================================
+   RICERCA
+   ========================================================= */
+
+searchInput.addEventListener("input", () => {
+
+    currentSearch =
+        searchInput.value.trim();
+
+    currentPage = 1;
+
+    clearSearch.style.display =
+        currentSearch ? "block" : "none";
+
     renderArticles();
-  });
+});
 
-  /* ---------- Avvio ---------- */
 
-  renderHeroStats();
-  renderFilters();
-  renderArticles();
-})();
+clearSearch.addEventListener("click", () => {
+
+    searchInput.value = "";
+    currentSearch = "";
+    currentPage = 1;
+
+    clearSearch.style.display = "none";
+
+    searchInput.focus();
+
+    renderArticles();
+});
+
+
+/* =========================================================
+   FILTRI
+   ========================================================= */
+
+document
+    .querySelectorAll(".filter-btn")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            document
+                .querySelectorAll(".filter-btn")
+                .forEach(btn =>
+                    btn.classList.remove("active")
+                );
+
+            button.classList.add("active");
+
+            currentCategory =
+                button.dataset.category;
+
+            currentPage = 1;
+
+            renderArticles();
+        });
+
+    });
+
+
+/* =========================================================
+   ORDINAMENTO
+   ========================================================= */
+
+sortSelect.addEventListener("change", () => {
+
+    currentSort =
+        sortSelect.value;
+
+    currentPage = 1;
+
+    renderArticles();
+});
+
+
+/* =========================================================
+   VISTA GRIGLIA / LISTA
+   ========================================================= */
+
+gridView.addEventListener("click", () => {
+
+    currentView = "grid";
+
+    gridView.classList.add("active");
+    listView.classList.remove("active");
+
+    renderArticles();
+});
+
+
+listView.addEventListener("click", () => {
+
+    currentView = "list";
+
+    listView.classList.add("active");
+    gridView.classList.remove("active");
+
+    renderArticles();
+});
+
+
+/* =========================================================
+   TEMA CHIARO / SCURO
+   ========================================================= */
+
+const themeToggle =
+    document.getElementById("themeToggle");
+
+
+function setTheme(theme) {
+
+    document.documentElement
+        .setAttribute("data-theme", theme);
+
+    localStorage.setItem(
+        "echi-articoli-theme",
+        theme
+    );
+}
+
+
+function loadTheme() {
+
+    const saved =
+        localStorage.getItem(
+            "echi-articoli-theme"
+        );
+
+    if (saved) {
+        setTheme(saved);
+        return;
+    }
+
+
+    const prefersDark =
+        window.matchMedia &&
+        window.matchMedia(
+            "(prefers-color-scheme: dark)"
+        ).matches;
+
+    setTheme(
+        prefersDark ? "dark" : "light"
+    );
+}
+
+
+themeToggle.addEventListener("click", () => {
+
+    const current =
+        document.documentElement
+            .getAttribute("data-theme");
+
+    setTheme(
+        current === "dark"
+            ? "light"
+            : "dark"
+    );
+});
+
+
+/* =========================================================
+   PLAYER MUSICALE
+   ========================================================= */
+
+const audio = document.getElementById('myAudio');
+const playButton = document.getElementById('player-play');
+const playerStatus = document.getElementById('player-status');
+const player = document.getElementById('music-player');
+const playerToggle = document.getElementById('player-toggle');
+const musicClose = document.getElementById('musicClose');
+const progress = document.getElementById('musicProgress');
+const volumeToggle = document.getElementById('volumeToggle');
+
+if (audio && playButton) {
+    playButton.addEventListener('click', function() {
+        if (audio.paused) {
+            audio.play()
+                .then(function() {
+                    playButton.textContent = '❚❚';
+                    if (playerStatus) playerStatus.textContent = 'In riproduzione';
+                })
+                .catch(function(error) {
+                    console.warn('Riproduzione audio non avviata:', error);
+                });
+        } else {
+            audio.pause();
+            playButton.textContent = '▶';
+            if (playerStatus) playerStatus.textContent = 'In pausa';
+        }
+    });
+
+    audio.addEventListener('ended', function() {
+        playButton.textContent = '▶';
+        if (playerStatus) playerStatus.textContent = 'Pronto';
+    });
+}
+
+// Apertura / chiusura pannello
+if (player && playerToggle) {
+    function openPanel() {
+        player.classList.add('open');
+        playerToggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function closePanel() {
+        player.classList.remove('open');
+        playerToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    playerToggle.addEventListener('click', function() {
+        if (player.classList.contains('open')) {
+            closePanel();
+        } else {
+            openPanel();
+        }
+    });
+
+    if (musicClose) {
+        musicClose.addEventListener('click', closePanel);
+    }
+
+    document.addEventListener('click', function(event) {
+        if (!player.contains(event.target)) {
+            closePanel();
+        }
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && player.classList.contains('open')) {
+            closePanel();
+        }
+    });
+}
+
+// Progress bar
+if (audio && progress) {
+    audio.addEventListener('timeupdate', function() {
+        if (audio.duration) {
+            progress.value = (audio.currentTime / audio.duration) * 100;
+        }
+    });
+
+    progress.addEventListener('input', function() {
+        if (audio.duration) {
+            audio.currentTime = (this.value / 100) * audio.duration;
+        }
+    });
+}
+
+// Volume toggle
+let isMuted = false;
+if (volumeToggle && audio) {
+    volumeToggle.addEventListener('click', function() {
+        isMuted = !isMuted;
+        audio.muted = isMuted;
+        this.textContent = isMuted ? '🔇' : '🔊';
+    });
+}
+
+
+/* =========================================================
+   AVVIO
+   ========================================================= */
+
+loadTheme();
+renderArticles();
+
 </script>
 
 </body>
