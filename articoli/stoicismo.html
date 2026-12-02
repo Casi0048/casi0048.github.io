@@ -1,1038 +1,1593 @@
 <!DOCTYPE html>
 <html lang="it">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lo stoicismo non è quello che credi — Echi di Sofia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  /* ============ BASE ============ */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --bg:          #141414;
-    --bg-elevated: #1c1c1c;
-    --bg-soft:     #222222;
-    --border:      #2e2e2e;
-    --border-soft: #242424;
-    --text:        #e6e6e6;
-    --text-muted:  #8a8a8a;
-    --text-dim:    #6a6a6a;
-    --accent:      #d4af37;
-    --accent-soft: rgba(212, 175, 55, 0.12);
-    --radius:      6px;
-    --font-mono:   'JetBrains Mono', monospace;
-    --font-body:   'Inter', system-ui, sans-serif;
-  }
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lo stoicismo non è quello che credi — Echi di Sofia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta name=google-site-verification content=PpwsR1To4InKAaDc4aFaUvzx9mNnUA34u98cfvCUrZk>
+    <link rel=icon type=image/svg+xml href=/favicon_io/favicon.svg>
+    <link rel=icon type=image/x-icon href=/favicon_io/favicon.ico>
+    <link rel=icon type=image/png sizes=48x48 href=/favicon_io/favicon-48x48.png>
+    <link rel=icon type=image/png sizes=32x32 href=/favicon_io/favicon-32x32.png>
+    <link rel=icon type=image/png sizes=16x16 href=/favicon_io/favicon-16x16.png>
+    <link rel=apple-touch-icon sizes=180x180 href=/favicon_io/apple-touch-icon.png>
+    <link rel=manifest href=/favicon_io/site.webmanifest>
+    <style>
+      /* ============ BASE ============ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+      :root {
+        --bg: #141414;
+        --bg-elevated: #1c1c1c;
+        --bg-soft: #222222;
+        --border: #2e2e2e;
+        --border-soft: #242424;
+        --text: #e6e6e6;
+        --text-muted: #8a8a8a;
+        --text-dim: #6a6a6a;
+        --accent: #d4af37;
+        --accent-soft: rgba(212, 175, 55, 0.12);
+        --radius: 6px;
+        --font-mono: 'JetBrains Mono', monospace;
+        --font-body: 'Inter', system-ui, sans-serif;
+      }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
 
-  a { color: inherit; text-decoration: none; }
-  button { font-family: inherit; cursor: pointer; }
-  ::selection { background: var(--accent-soft); color: var(--accent); }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
 
-  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
 
-  /* ============ READING PROGRESS ============ */
-  .reading-progress {
-    position: fixed; top: 0; left: 0;
-    height: 2px; width: 0%;
-    background: linear-gradient(90deg, var(--accent), #f0d060);
-    z-index: 100;
-    transition: width 0.05s linear;
-    box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
-  }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
 
-  /* ============ HEADER ============ */
-  header {
-    border-bottom: 1px solid var(--border);
-    position: sticky; top: 0;
-    background: rgba(20, 20, 20, 0.92);
-    backdrop-filter: blur(8px);
-    z-index: 50;
-  }
-  .header-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 0; gap: 16px; flex-wrap: wrap;
-  }
-  .logo {
-    font-family: var(--font-mono); font-size: 14px;
-    letter-spacing: 0.5px; color: var(--text);
-  }
-  .logo .num { color: var(--accent); }
-  nav ul {
-    display: flex; gap: 22px; list-style: none;
-    font-family: var(--font-mono); font-size: 13px;
-  }
-  nav a { color: var(--text-muted); transition: color 0.2s; }
-  nav a:hover, nav a.is-active { color: var(--accent); }
-  .header-actions {
-    display: flex; align-items: center; gap: 10px;
-    font-family: var(--font-mono); font-size: 12px;
-  }
-  .btn-ghost {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: transparent; border: 1px solid var(--border);
-    color: var(--text-muted); padding: 6px 12px;
-    border-radius: var(--radius); transition: all 0.2s;
-  }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-  .icon { width: 24px; height: 24px; stroke-width: 1.75; flex-shrink: 0; display: block; }
-  .icon-sm { width: 16px; height: 16px; stroke-width: 2; }
+      ::selection {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
 
-  /* ============ ARTICLE ============ */
-  .article { padding: 40px 0 80px; }
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
 
-  .breadcrumb {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-dim);
-    margin-bottom: 32px;
-    display: flex; flex-wrap: wrap; gap: 8px;
-  }
-  .breadcrumb a { color: var(--text-muted); transition: color 0.2s; }
-  .breadcrumb a:hover { color: var(--accent); }
-  .breadcrumb .sep { color: var(--border); }
-  .breadcrumb .current { color: var(--text); }
+      /* ============ READING PROGRESS ============ */
+      .reading-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), #f0d060);
+        z-index: 100;
+        transition: width 0.05s linear;
+        box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+      }
 
-  .article-meta {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    letter-spacing: 0.5px;
-    margin-bottom: 20px;
-  }
-  .article-cat {
-    color: var(--accent);
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-  }
-  .article-meta .dot { color: var(--border); }
+      /* ============ HEADER ============ */
+      header {
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        background: rgba(20, 20, 20, 0.92);
+        backdrop-filter: blur(8px);
+        z-index: 50;
+      }
 
-  .article-title {
-    font-weight: 300;
-    font-size: clamp(30px, 5vw, 48px);
-    line-height: 1.15;
-    letter-spacing: -1px;
-    margin-bottom: 24px;
-    max-width: 800px;
-  }
-  .article-title em {
-    font-style: italic;
-    color: var(--accent);
-    font-weight: 400;
-  }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 0;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
 
-  .article-deck {
-    font-size: 19px;
-    line-height: 1.55;
-    color: var(--text-muted);
-    max-width: 680px;
-    margin-bottom: 32px;
-    font-weight: 300;
-  }
+      .logo {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        color: var(--text);
+      }
 
-  .article-author {
-    display: flex; align-items: center; gap: 12px;
-    margin-bottom: 40px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--border);
-  }
-  .author-avatar {
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent) 0%, #b8942c 100%);
-    color: #141414;
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 18px;
-  }
-  .author-name {
-    font-size: 14px; font-weight: 500;
-    color: var(--text); margin-bottom: 2px;
-  }
-  .author-role {
-    font-family: var(--font-mono);
-    font-size: 11px; color: var(--text-dim);
-    letter-spacing: 0.5px; text-transform: uppercase;
-  }
+      .logo .num {
+        color: var(--accent);
+      }
 
-  /* ============ COVER ANIMATA ============ */
-  .article-cover {
-    width: 100%;
-    aspect-ratio: 960 / 400;
-    border-radius: var(--radius);
-    overflow: hidden;
-    border: 1px solid var(--border);
-    margin-bottom: 60px;
-    background: var(--bg-elevated);
-    position: relative;
-  }
-  .article-cover svg { width: 100%; height: 100%; display: block; }
+      nav ul {
+        display: flex;
+        gap: 22px;
+        list-style: none;
+        font-family: var(--font-mono);
+        font-size: 13px;
+      }
 
-  /* Animazioni SVG della copertina (i "cerchi di Hierocles") */
-  @keyframes breathe {
-    0%, 100% { opacity: 0.65; transform: scale(1); }
-    50%      { opacity: 1;    transform: scale(1.04); }
-  }
-  @keyframes orbitSlow {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
-  @keyframes orbitReverse {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(-360deg); }
-  }
-  @keyframes floatDot {
-    0%, 100% { opacity: 0.3; transform: translateY(0); }
-    50%      { opacity: 1;   transform: translateY(-3px); }
-  }
-  @keyframes shimmer {
-    0%, 100% { opacity: 0.15; }
-    50%      { opacity: 0.4; }
-  }
+      nav a {
+        color: var(--text-muted);
+        transition: color 0.2s;
+      }
 
-  .cover-glow    { animation: breathe 6s ease-in-out infinite; transform-origin: 480px 200px; }
-  .cover-ring-1  { animation: orbitSlow 60s linear infinite; transform-origin: 480px 200px; }
-  .cover-ring-2  { animation: orbitReverse 90s linear infinite; transform-origin: 480px 200px; }
-  .cover-ring-3  { animation: orbitSlow 40s linear infinite; transform-origin: 480px 200px; }
-  .cover-dot     { animation: floatDot 4s ease-in-out infinite; }
-  .cover-dot-1   { animation-delay: 0s; }
-  .cover-dot-2   { animation-delay: 0.8s; }
-  .cover-dot-3   { animation-delay: 1.6s; }
-  .cover-dot-4   { animation-delay: 2.4s; }
-  .cover-dot-5   { animation-delay: 0.4s; }
-  .cover-shimmer { animation: shimmer 5s ease-in-out infinite; }
+      nav a:hover,
+      nav a.is-active {
+        color: var(--accent);
+      }
 
-  /* ============ LAYOUT ============ */
-  .article-layout {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 60px;
-    align-items: start;
-  }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+      }
 
-  .article-toc {
-    position: sticky;
-    top: 100px;
-    align-self: start;
-  }
-  .toc-label {
-    font-family: var(--font-mono);
-    font-size: 11px; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--accent);
-    margin-bottom: 16px; padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .article-toc ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-  .article-toc a {
-    display: block; font-size: 13px;
-    color: var(--text-muted);
-    padding: 6px 0 6px 12px;
-    border-left: 2px solid transparent;
-    transition: all 0.2s; line-height: 1.4;
-  }
-  .article-toc a:hover { color: var(--text); }
-  .article-toc a.is-active {
-    color: var(--accent);
-    border-left-color: var(--accent);
-    background: linear-gradient(90deg, var(--accent-soft), transparent 60%);
-  }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 6px 12px;
+        border-radius: var(--radius);
+        transition: all 0.2s;
+      }
 
-  /* ============ PROSE ============ */
-  .prose {
-    max-width: 680px;
-    font-size: 17px;
-    line-height: 1.8;
-    color: var(--text);
-  }
-  .prose p { margin-bottom: 1.5em; }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
 
-  .prose > p:first-of-type::first-letter {
-    float: left;
-    font-family: var(--font-mono);
-    font-size: 4.4em;
-    line-height: 0.85;
-    margin: 0.08em 0.14em 0 0;
-    color: var(--accent);
-    font-weight: 700;
-  }
+      .icon {
+        width: 24px;
+        height: 24px;
+        stroke-width: 1.75;
+        flex-shrink: 0;
+        display: block;
+      }
 
-  .prose h2 {
-    font-size: 26px;
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.5px;
-    margin: 2.5em 0 1em;
-    padding-top: 0.5em;
-    border-top: 1px solid var(--border);
-    color: var(--text);
-    display: flex; align-items: baseline; gap: 14px;
-  }
-  .prose h2 .h2-num {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--accent);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    flex-shrink: 0;
-  }
-  .prose h3 {
-    font-size: 19px; font-weight: 600;
-    margin: 2em 0 0.8em; color: var(--text);
-  }
+      .icon-sm {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2;
+      }
 
-  .prose a {
-    color: var(--accent);
-    border-bottom: 1px solid var(--accent-soft);
-    transition: border-color 0.2s;
-  }
-  .prose a:hover { border-bottom-color: var(--accent); }
+      /* ============ ARTICLE ============ */
+      .article {
+        padding: 40px 0 80px;
+      }
 
-  .prose blockquote {
-    margin: 2em 0;
-    padding: 4px 0 4px 26px;
-    border-left: 3px solid var(--accent);
-    font-size: 19px;
-    font-style: italic;
-    line-height: 1.65;
-    color: var(--text);
-    position: relative;
-    transition: border-color 0.3s;
-  }
-  .prose blockquote:hover { border-left-color: #f0d060; }
-  .prose blockquote .quote-author {
-    display: block;
-    margin-top: 14px;
-    font-family: var(--font-mono);
-    font-size: 12px; font-style: normal;
-    letter-spacing: 1.5px; text-transform: uppercase;
-    color: var(--text-muted);
-  }
+      .breadcrumb {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-dim);
+        margin-bottom: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
 
-  .prose ul, .prose ol { margin: 0 0 1.5em; padding-left: 1.4em; }
-  .prose li { margin-bottom: 0.6em; padding-left: 0.4em; }
-  .prose ul li::marker { color: var(--accent); }
-  .prose ol li::marker {
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-weight: 700;
-  }
+      .breadcrumb a {
+        color: var(--text-muted);
+        transition: color 0.2s;
+      }
 
-  .prose strong { font-weight: 600; color: var(--text); }
-  .prose em { font-style: italic; color: var(--accent); }
+      .breadcrumb a:hover {
+        color: var(--accent);
+      }
 
-  /* Callout */
-  .callout {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 22px 26px;
-    margin: 2em 0;
-    font-size: 15px;
-    line-height: 1.65;
-    color: var(--text);
-  }
-  .callout-label {
-    font-family: var(--font-mono);
-    font-size: 11px; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--accent);
-    margin-bottom: 10px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .callout p:last-child { margin-bottom: 0; }
+      .breadcrumb .sep {
+        color: var(--border);
+      }
 
-  /* Divider */
-  .divider {
-    text-align: center;
-    margin: 3em 0;
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 14px;
-    letter-spacing: 12px;
-    opacity: 0.6;
-  }
-  .divider span { animation: shimmer 3s ease-in-out infinite; }
-  .divider span:nth-child(2) { animation-delay: 0.3s; }
-  .divider span:nth-child(3) { animation-delay: 0.6s; }
+      .breadcrumb .current {
+        color: var(--text);
+      }
 
-  /* Pull quote grande */
-  .pull-quote {
-    margin: 3.5em 0;
-    padding: 32px 0;
-    text-align: center;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    font-size: clamp(22px, 3vw, 30px);
-    font-weight: 300;
-    line-height: 1.35;
-    letter-spacing: -0.3px;
-    color: var(--text);
-    font-style: italic;
-    position: relative;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .pull-quote.is-visible { opacity: 1; transform: translateY(0); }
-  .pull-quote em { color: var(--accent); font-style: italic; }
-  .pull-quote::before,
-  .pull-quote::after {
-    content: "«";
-    position: absolute;
-    font-size: 56px;
-    line-height: 1;
-    color: var(--accent);
-    opacity: 0.35;
-    font-family: Georgia, serif;
-  }
-  .pull-quote::before { top: 8px; left: -8px; }
-  .pull-quote::after  { content: "»"; bottom: -8px; right: -8px; }
-  .pull-quote .pull-author {
-    display: block;
-    margin-top: 18px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-style: normal;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
+      .article-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+        letter-spacing: 0.5px;
+        margin-bottom: 20px;
+      }
 
-  /* Note */
-  .prose sup a {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    padding: 1px 6px;
-    border: 1px solid var(--accent);
-    border-radius: 3px;
-    text-decoration: none;
-    margin-left: 2px;
-  }
-  .prose sup a:hover { background: var(--accent-soft); }
+      .article-cat {
+        color: var(--accent);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+      }
 
-  /* ============ MICRO-ANIMAZIONI SCROLL ============ */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
-  }
-  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+      .article-meta .dot {
+        color: var(--border);
+      }
 
-  /* Cascata per le liste numerate */
-  .stagger-list li {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .stagger-list.is-visible li { opacity: 1; transform: translateY(0); }
-  .stagger-list.is-visible li:nth-child(1) { transition-delay: 0.05s; }
-  .stagger-list.is-visible li:nth-child(2) { transition-delay: 0.15s; }
-  .stagger-list.is-visible li:nth-child(3) { transition-delay: 0.25s; }
-  .stagger-list.is-visible li:nth-child(4) { transition-delay: 0.35s; }
-  .stagger-list.is-visible li:nth-child(5) { transition-delay: 0.45s; }
-  .stagger-list.is-visible li:nth-child(6) { transition-delay: 0.55s; }
+      .article-title {
+        font-weight: 300;
+        font-size: clamp(30px, 5vw, 48px);
+        line-height: 1.15;
+        letter-spacing: -1px;
+        margin-bottom: 24px;
+        max-width: 800px;
+      }
 
-  /* ============ FOOTER ARTICOLO ============ */
-  .article-footer {
-    margin-top: 60px;
-    padding-top: 32px;
-    border-top: 1px solid var(--border);
-  }
-  .article-tags {
-    display: flex; flex-wrap: wrap; gap: 8px;
-  }
-  .article-tags a {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    padding: 6px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    transition: all 0.2s;
-  }
-  .article-tags a:hover { color: var(--accent); border-color: var(--accent); }
+      .article-title em {
+        font-style: italic;
+        color: var(--accent);
+        font-weight: 400;
+      }
 
-  /* Box "quote del giorno" interattivo */
-  .daily-quote {
-    margin-top: 60px;
-    padding: 32px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--radius);
-    position: relative;
-    overflow: hidden;
-  }
-  .daily-quote::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 0% 0%, var(--accent-soft), transparent 70%);
-    pointer-events: none;
-  }
-  .daily-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-    display: flex; align-items: center; gap: 8px;
-    position: relative;
-  }
-  .daily-text {
-    font-size: 19px;
-    font-style: italic;
-    font-weight: 300;
-    line-height: 1.5;
-    margin-bottom: 16px;
-    color: var(--text);
-    min-height: 3em;
-    transition: opacity 0.4s ease;
-    position: relative;
-  }
-  .daily-text.is-changing { opacity: 0; }
-  .daily-author {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 20px;
-    position: relative;
-  }
-  .daily-btn {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 10px 20px;
-    border-radius: var(--radius);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.5px;
-    transition: all 0.2s;
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .daily-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-1px);
-  }
-  .daily-btn svg {
-    width: 14px; height: 14px;
-    transition: transform 0.4s ease;
-  }
-  .daily-btn:hover svg { transform: rotate(180deg); }
+      .article-deck {
+        font-size: 19px;
+        line-height: 1.55;
+        color: var(--text-muted);
+        max-width: 680px;
+        margin-bottom: 32px;
+        font-weight: 300;
+      }
 
-  /* Continua a leggere */
-  .next-article {
-    margin-top: 80px;
-    padding: 40px 0;
-    border-top: 1px solid var(--border);
-  }
-  .next-label {
-    font-family: var(--font-mono);
-    font-size: 11px; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--text-muted);
-    margin-bottom: 16px;
-  }
-  .next-card {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 24px;
-    padding: 28px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: all 0.25s;
-  }
-  .next-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-  .next-card h3 {
-    font-size: 20px; font-weight: 500;
-    color: var(--text); margin-bottom: 6px;
-    letter-spacing: -0.3px;
-  }
-  .next-card p { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
-  .next-arrow {
-    color: var(--accent);
-    font-size: 26px;
-    flex-shrink: 0;
-    transition: transform 0.2s;
-  }
-  .next-card:hover .next-arrow { transform: translateX(6px); }
+      .article-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 40px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid var(--border);
+      }
 
-  /* ============ FOOTER ============ */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 30px 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .footer-inner {
-    display: flex; flex-wrap: wrap;
-    justify-content: space-between; align-items: center;
-    gap: 20px;
-  }
-  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-  .footer-links a:hover { color: var(--accent); }
+      .author-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent) 0%, #b8942c 100%);
+        color: #141414;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 18px;
+      }
 
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 900px) {
-    .article-layout { grid-template-columns: 1fr; gap: 40px; }
-    .article-toc { display: none; }
-    .prose { max-width: 100%; }
-  }
-  @media (max-width: 640px) {
-    .header-inner { justify-content: center; text-align: center; }
-    nav ul { gap: 14px; flex-wrap: wrap; justify-content: center; }
-    .article { padding: 24px 0 60px; }
-    .article-cover { margin-bottom: 40px; }
-    .prose { font-size: 16px; line-height: 1.75; }
-    .prose h2 { font-size: 22px; }
-    .prose blockquote { font-size: 17px; padding-left: 20px; }
-    .pull-quote { font-size: 20px; }
-    .next-card { flex-direction: column; align-items: flex-start; }
-    .footer-inner { justify-content: center; text-align: center; }
-    .daily-quote { padding: 24px 20px; }
-  }
+      .author-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 2px;
+      }
 
-  /* Riduzione movimento */
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-    .reveal, .stagger-list li, .pull-quote { opacity: 1; transform: none; }
-  }
-</style>
-</head>
-<body>
+      .author-role {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-dim);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
 
-<!-- Barra di progresso -->
-<div class="reading-progress" id="readingProgress"></div>
+      /* ============ COVER ANIMATA ============ */
+      .article-cover {
+        width: 100%;
+        aspect-ratio: 960 / 400;
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        margin-bottom: 60px;
+        background: var(--bg-elevated);
+        position: relative;
+      }
 
-<!-- Header -->
-<header>
-  <div class="container header-inner">
-    <a href="../index.html" class="logo"><span class="num">[0]</span> Echi di Sofia</a>
-    <nav>
-      <ul>
-        <li><a href="../index.html">Esplora</a></li>
+      .article-cover svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Animazioni SVG della copertina (i "cerchi di Hierocles") */
+      @keyframes breathe {
+
+        0%,
+        100% {
+          opacity: 0.65;
+          transform: scale(1);
+        }
+
+        50% {
+          opacity: 1;
+          transform: scale(1.04);
+        }
+      }
+
+      @keyframes orbitSlow {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes orbitReverse {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(-360deg);
+        }
+      }
+
+      @keyframes floatDot {
+
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: translateY(0);
+        }
+
+        50% {
+          opacity: 1;
+          transform: translateY(-3px);
+        }
+      }
+
+      @keyframes shimmer {
+
+        0%,
+        100% {
+          opacity: 0.15;
+        }
+
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      .cover-glow {
+        animation: breathe 6s ease-in-out infinite;
+        transform-origin: 480px 200px;
+      }
+
+      .cover-ring-1 {
+        animation: orbitSlow 60s linear infinite;
+        transform-origin: 480px 200px;
+      }
+
+      .cover-ring-2 {
+        animation: orbitReverse 90s linear infinite;
+        transform-origin: 480px 200px;
+      }
+
+      .cover-ring-3 {
+        animation: orbitSlow 40s linear infinite;
+        transform-origin: 480px 200px;
+      }
+
+      .cover-dot {
+        animation: floatDot 4s ease-in-out infinite;
+      }
+
+      .cover-dot-1 {
+        animation-delay: 0s;
+      }
+
+      .cover-dot-2 {
+        animation-delay: 0.8s;
+      }
+
+      .cover-dot-3 {
+        animation-delay: 1.6s;
+      }
+
+      .cover-dot-4 {
+        animation-delay: 2.4s;
+      }
+
+      .cover-dot-5 {
+        animation-delay: 0.4s;
+      }
+
+      .cover-shimmer {
+        animation: shimmer 5s ease-in-out infinite;
+      }
+
+      /* ============ LAYOUT ============ */
+      .article-layout {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 60px;
+        align-items: start;
+      }
+
+      .article-toc {
+        position: sticky;
+        top: 100px;
+        align-self: start;
+      }
+
+      .toc-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .article-toc ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .article-toc a {
+        display: block;
+        font-size: 13px;
+        color: var(--text-muted);
+        padding: 6px 0 6px 12px;
+        border-left: 2px solid transparent;
+        transition: all 0.2s;
+        line-height: 1.4;
+      }
+
+      .article-toc a:hover {
+        color: var(--text);
+      }
+
+      .article-toc a.is-active {
+        color: var(--accent);
+        border-left-color: var(--accent);
+        background: linear-gradient(90deg, var(--accent-soft), transparent 60%);
+      }
+
+      /* ============ PROSE ============ */
+      .prose {
+        max-width: 680px;
+        font-size: 17px;
+        line-height: 1.8;
+        color: var(--text);
+      }
+
+      .prose p {
+        margin-bottom: 1.5em;
+      }
+
+      .prose>p:first-of-type::first-letter {
+        float: left;
+        font-family: var(--font-mono);
+        font-size: 4.4em;
+        line-height: 0.85;
+        margin: 0.08em 0.14em 0 0;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .prose h2 {
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1.25;
+        letter-spacing: -0.5px;
+        margin: 2.5em 0 1em;
+        padding-top: 0.5em;
+        border-top: 1px solid var(--border);
+        color: var(--text);
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+      }
+
+      .prose h2 .h2-num {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        flex-shrink: 0;
+      }
+
+      .prose h3 {
+        font-size: 19px;
+        font-weight: 600;
+        margin: 2em 0 0.8em;
+        color: var(--text);
+      }
+
+      .prose a {
+        color: var(--accent);
+        border-bottom: 1px solid var(--accent-soft);
+        transition: border-color 0.2s;
+      }
+
+      .prose a:hover {
+        border-bottom-color: var(--accent);
+      }
+
+      .prose blockquote {
+        margin: 2em 0;
+        padding: 4px 0 4px 26px;
+        border-left: 3px solid var(--accent);
+        font-size: 19px;
+        font-style: italic;
+        line-height: 1.65;
+        color: var(--text);
+        position: relative;
+        transition: border-color 0.3s;
+      }
+
+      .prose blockquote:hover {
+        border-left-color: #f0d060;
+      }
+
+      .prose blockquote .quote-author {
+        display: block;
+        margin-top: 14px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-style: normal;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .prose ul,
+      .prose ol {
+        margin: 0 0 1.5em;
+        padding-left: 1.4em;
+      }
+
+      .prose li {
+        margin-bottom: 0.6em;
+        padding-left: 0.4em;
+      }
+
+      .prose ul li::marker {
+        color: var(--accent);
+      }
+
+      .prose ol li::marker {
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-weight: 700;
+      }
+
+      .prose strong {
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .prose em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      /* Callout */
+      .callout {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: var(--radius);
+        padding: 22px 26px;
+        margin: 2em 0;
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--text);
+      }
+
+      .callout-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .callout p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Divider */
+      .divider {
+        text-align: center;
+        margin: 3em 0;
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 12px;
+        opacity: 0.6;
+      }
+
+      .divider span {
+        animation: shimmer 3s ease-in-out infinite;
+      }
+
+      .divider span:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+
+      .divider span:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+
+      /* Pull quote grande */
+      .pull-quote {
+        margin: 3.5em 0;
+        padding: 32px 0;
+        text-align: center;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        font-size: clamp(22px, 3vw, 30px);
+        font-weight: 300;
+        line-height: 1.35;
+        letter-spacing: -0.3px;
+        color: var(--text);
+        font-style: italic;
+        position: relative;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .pull-quote.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .pull-quote em {
+        color: var(--accent);
+        font-style: italic;
+      }
+
+      .pull-quote::before,
+      .pull-quote::after {
+        content: "«";
+        position: absolute;
+        font-size: 56px;
+        line-height: 1;
+        color: var(--accent);
+        opacity: 0.35;
+        font-family: Georgia, serif;
+      }
+
+      .pull-quote::before {
+        top: 8px;
+        left: -8px;
+      }
+
+      .pull-quote::after {
+        content: "»";
+        bottom: -8px;
+        right: -8px;
+      }
+
+      .pull-quote .pull-author {
+        display: block;
+        margin-top: 18px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-style: normal;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      /* Note */
+      .prose sup a {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 1px 6px;
+        border: 1px solid var(--accent);
+        border-radius: 3px;
+        text-decoration: none;
+        margin-left: 2px;
+      }
+
+      .prose sup a:hover {
+        background: var(--accent-soft);
+      }
+
+      /* ============ MICRO-ANIMAZIONI SCROLL ============ */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Cascata per le liste numerate */
+      .stagger-list li {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .stagger-list.is-visible li {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .stagger-list.is-visible li:nth-child(1) {
+        transition-delay: 0.05s;
+      }
+
+      .stagger-list.is-visible li:nth-child(2) {
+        transition-delay: 0.15s;
+      }
+
+      .stagger-list.is-visible li:nth-child(3) {
+        transition-delay: 0.25s;
+      }
+
+      .stagger-list.is-visible li:nth-child(4) {
+        transition-delay: 0.35s;
+      }
+
+      .stagger-list.is-visible li:nth-child(5) {
+        transition-delay: 0.45s;
+      }
+
+      .stagger-list.is-visible li:nth-child(6) {
+        transition-delay: 0.55s;
+      }
+
+      /* ============ FOOTER ARTICOLO ============ */
+      .article-footer {
+        margin-top: 60px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+      }
+
+      .article-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .article-tags a {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        transition: all 0.2s;
+      }
+
+      .article-tags a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* Box "quote del giorno" interattivo */
+      .daily-quote {
+        margin-top: 60px;
+        padding: 32px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: var(--radius);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .daily-quote::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 0% 0%, var(--accent-soft), transparent 70%);
+        pointer-events: none;
+      }
+
+      .daily-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+      }
+
+      .daily-text {
+        font-size: 19px;
+        font-style: italic;
+        font-weight: 300;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        color: var(--text);
+        min-height: 3em;
+        transition: opacity 0.4s ease;
+        position: relative;
+      }
+
+      .daily-text.is-changing {
+        opacity: 0;
+      }
+
+      .daily-author {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .daily-btn {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 10px 20px;
+        border-radius: var(--radius);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        transition: all 0.2s;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .daily-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .daily-btn svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.4s ease;
+      }
+
+      .daily-btn:hover svg {
+        transform: rotate(180deg);
+      }
+
+      /* Continua a leggere */
+      .next-article {
+        margin-top: 80px;
+        padding: 40px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .next-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+
+      .next-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 28px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        transition: all 0.25s;
+      }
+
+      .next-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .next-card h3 {
+        font-size: 20px;
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 6px;
+        letter-spacing: -0.3px;
+      }
+
+      .next-card p {
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      .next-arrow {
+        color: var(--accent);
+        font-size: 26px;
+        flex-shrink: 0;
+        transition: transform 0.2s;
+      }
+
+      .next-card:hover .next-arrow {
+        transform: translateX(6px);
+      }
+
+      /* ============ FOOTER ============ */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 30px 0;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      /* ============ RESPONSIVE ============ */
+      @media (max-width: 900px) {
+        .article-layout {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .article-toc {
+          display: none;
+        }
+
+        .prose {
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .header-inner {
+          justify-content: center;
+          text-align: center;
+        }
+
+        nav ul {
+          gap: 14px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .article {
+          padding: 24px 0 60px;
+        }
+
+        .article-cover {
+          margin-bottom: 40px;
+        }
+
+        .prose {
+          font-size: 16px;
+          line-height: 1.75;
+        }
+
+        .prose h2 {
+          font-size: 22px;
+        }
+
+        .prose blockquote {
+          font-size: 17px;
+          padding-left: 20px;
+        }
+
+        .pull-quote {
+          font-size: 20px;
+        }
+
+        .next-card {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .footer-inner {
+          justify-content: center;
+          text-align: center;
+        }
+
+        .daily-quote {
+          padding: 24px 20px;
+        }
+      }
+
+      /* Riduzione movimento */
+      @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .reveal,
+        .stagger-list li,
+        .pull-quote {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ═══════════════════════════════════════════════════════════
+   GTRANSLATE — Stile personalizzato per il selettore lingua
+   ═══════════════════════════════════════════════════════════ */
+      /* Allinea il contenitore */
+      .gtranslate_wrapper {
+        display: inline-flex;
+        align-items: center;
+        margin-left: 4px;
+      }
+
+      /* Stile del menu a tendina generato da GTranslate */
+      .gtranslate_wrapper select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        /* Larghezza fissa per non far sballare la navbar */
+        width: 105px;
+        max-width: 105px;
+        /* Padding: sopra/sotto, destra (per la freccia), sinistra */
+        padding: 0.3rem 1.6rem 0.3rem 0.9rem;
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        letter-spacing: 0.8px;
+        color: var(--text-soft);
+        cursor: pointer;
+        outline: none;
+        /* Evita che il testo lungo esca dai bordi */
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        transition: border-color var(--dur-base) var(--ease-smooth), color var(--dur-base) var(--ease-smooth), background var(--dur-base) var(--ease-smooth);
+        /* Freccia personalizzata (SVG in linea, usa il colore del testo) */
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238eb5a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 0.6rem center;
+        background-size: 12px;
+      }
+
+      /* Effetto Hover identico al tuo pulsante tema */
+      .gtranslate_wrapper select:hover {
+        border-color: var(--gold-line);
+        color: var(--text);
+        background-color: var(--surface-hover);
+      }
+
+      /* Stile per il menu a tendina aperto (le opzioni) */
+      .gtranslate_wrapper select option {
+        background-color: var(--bg-soft);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 0.85rem;
+      }
+
+      /* TRADUTTORE SU MOBILE */
+      .gtranslate_wrapper {
+        margin-left: 0;
+      }
+
+      .gtranslate_wrapper select {
+        font-size: 0.65rem;
+        padding: 0.2rem 1.8rem 0.2rem 0.6rem;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- Barra di progresso -->
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- Header -->
+    <header>
+      <div class="container header-inner">
+        <a href="../index.html" class="logo"><span class="num"></span> Echi di Sofia</a>
+        <nav>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <!--
         <li><a href="../index.html" class="is-active">Leggi</a></li>
         <li><a href="#">Sperimenta</a></li>
         <li><a href="#">Strumenti</a></li>
-      </ul>
-    </nav>
-    <div class="header-actions">
-      <button class="btn-ghost">
-        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-        </svg>
-        Cerca
-      </button>
-      <button class="btn-ghost">IT</button>
+        --->
+          </ul>
+        </nav>
+        <!-- TRADUTTORE GTRANSLATE -->
+        <div class="gtranslate_wrapper"></div>
+        </nav>
+      </div>
+
+    </header>
+
+    </header>
+
+    <div id=siteSearch class=site-search-panel hidden>
+      <div class=site-search>
+        <form class=site-search-form id=siteSearchForm role=search><label for=siteSearchInput class=sr-only>Cerca nel
+            sito</label><input type=search id=siteSearchInput placeholder="Cerca filosofi, scuole, articoli…" autocomplete=off><button type=submit>Cerca</button></form>
+        <div class=site-search-results id=siteSearchResults hidden aria-live=polite aria-atomic=false></div>
+      </div>
     </div>
-  </div>
-</header>
 
-<article class="article container">
+    <article class="article container">
 
-  <!-- Breadcrumb -->
-  <nav class="breadcrumb" aria-label="Percorso">
-    <a href="../index.html">Home</a>
-    <span class="sep">/</span>
-    <a href="#">Stoicismo</a>
-    <span class="sep">/</span>
-    <span class="current">Lo stoicismo non è quello che credi</span>
-  </nav>
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="#">Stoicismo</a>
+        <span class="sep">/</span>
+        <span class="current">Lo stoicismo non è quello che credi</span>
+      </nav>
 
-  <!-- Meta -->
-  <div class="article-meta">
-    <span class="article-cat">Stoicismo</span>
-    <span class="dot">·</span>
-    <span>10 min di lettura</span>
-    <span class="dot">·</span>
-    <time datetime="2025-12-01">1 dicembre 2025</time>
-  </div>
+      <!-- Meta -->
+      <div class="article-meta">
+        <span class="article-cat">Stoicismo</span>
+        <span class="dot">·</span>
+        <span>10 min di lettura</span>
+        <span class="dot">·</span>
+        <time datetime="2025-12-01">1 dicembre 2025</time>
+      </div>
 
-  <!-- Titolo -->
-  <h1 class="article-title">Lo stoicismo <em>non è</em> quello che credi</h1>
+      <!-- Titolo -->
+      <h1 class="article-title">Lo stoicismo <em>non è</em> quello che credi</h1>
 
-  <!-- Deck -->
-  <p class="article-deck">Cinque pregiudizi sull'arte di sopportare che quasi tutti abbiamo — e perché la filosofia di Epitteto è più sovversiva di quanto sembri.</p>
+      <!-- Deck -->
+      <p class="article-deck">Cinque pregiudizi sull'arte di sopportare che quasi tutti abbiamo — e perché la filosofia di Epitteto è più sovversiva di quanto sembri.</p>
 
-  <!-- Autore -->
-  <div class="article-author">
-    <div class="author-avatar">E</div>
-    <div>
-      <div class="author-name">Redazione Echi di Sofia</div>
-      <div class="author-role">Filosofia ellenistica</div>
-    </div>
-  </div>
-
-  <!-- Cover animata: cerchi di Hierocles -->
-  <div class="article-cover">
-    <svg viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <radialGradient id="centralGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#d4af37" stop-opacity="0.45"/>
-          <stop offset="40%" stop-color="#d4af37" stop-opacity="0.1"/>
-          <stop offset="100%" stop-color="#141414" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="bgG" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#1c1c1c"/>
-          <stop offset="100%" stop-color="#0f0f0f"/>
-        </linearGradient>
-      </defs>
-
-      <rect width="960" height="400" fill="url(#bgG)"/>
-
-      <!-- Alone centrale che respira -->
-      <circle class="cover-glow" cx="480" cy="200" r="180" fill="url(#centralGlow)"/>
-
-      <!-- Anello 1 (interno) -->
-      <g class="cover-ring-1">
-        <circle cx="480" cy="200" r="60" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.5" stroke-dasharray="2 6"/>
-      </g>
-
-      <!-- Anello 2 (medio) -->
-      <g class="cover-ring-2">
-        <circle cx="480" cy="200" r="110" fill="none" stroke="#d4af37" stroke-width="0.6" opacity="0.35" stroke-dasharray="4 8"/>
-      </g>
-
-      <!-- Anello 3 (esterno) -->
-      <g class="cover-ring-3">
-        <circle cx="480" cy="200" r="165" fill="none" stroke="#d4af37" stroke-width="0.5" opacity="0.2" stroke-dasharray="1 10"/>
-      </g>
-
-      <!-- Punti orbitali (i cerchi di preoccupazione di Hierocles) -->
-      <circle class="cover-dot cover-dot-1" cx="540" cy="200" r="3" fill="#d4af37"/>
-      <circle class="cover-dot cover-dot-2" cx="590" cy="200" r="2.5" fill="#d4af37"/>
-      <circle class="cover-dot cover-dot-3" cx="645" cy="200" r="2" fill="#d4af37"/>
-      <circle class="cover-dot cover-dot-4" cx="420" cy="200" r="3" fill="#d4af37"/>
-      <circle class="cover-dot cover-dot-5" cx="370" cy="200" r="2.5" fill="#d4af37"/>
-
-      <!-- Punto centrale: la prohairesis (facoltà di scelta) -->
-      <circle cx="480" cy="200" r="7" fill="#d4af37" opacity="0.9"/>
-      <circle cx="480" cy="200" r="14" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.5"/>
-
-      <!-- Raggi sottili dal centro (logos) -->
-      <g stroke="#d4af37" stroke-width="0.4" opacity="0.25">
-        <line x1="480" y1="200" x2="480" y2="30"/>
-        <line x1="480" y1="200" x2="480" y2="370"/>
-        <line x1="480" y1="200" x2="300" y2="200"/>
-        <line x1="480" y1="200" x2="660" y2="200"/>
-        <line x1="480" y1="200" x2="360" y2="80"/>
-        <line x1="480" y1="200" x2="600" y2="80"/>
-        <line x1="480" y1="200" x2="360" y2="320"/>
-        <line x1="480" y1="200" x2="600" y2="320"/>
-      </g>
-
-      <!-- Linea di orizzonte in basso (la terra) -->
-      <path d="M 0 380 Q 240 360 480 370 Q 720 380 960 365" fill="none" stroke="#d4af37" stroke-width="0.5" opacity="0.3"/>
-      <path d="M 0 390 Q 240 375 480 382 Q 720 390 960 378" fill="none" stroke="#d4af37" stroke-width="0.3" opacity="0.15"/>
-    </svg>
-  </div>
-
-  <!-- Layout con ToC -->
-  <div class="article-layout">
-
-    <aside class="article-toc" aria-label="Indice dell'articolo">
-      <div class="toc-label">In questo articolo</div>
-      <ul>
-        <li><a href="#insensibilita" class="toc-link">Non è insensibilità</a></li>
-        <li><a href="#sopportare" class="toc-link">Non è sopportare</a></li>
-        <li><a href="#ottimismo" class="toc-link">Non è ottimismo</a></li>
-        <li><a href="#solitudine" class="toc-link">Non è solitudine</a></li>
-        <li><a href="#self-help" class="toc-link">Non è self-help</a></li>
-        <li><a href="#vero-stoicismo" class="toc-link">Allora cos'è?</a></li>
-      </ul>
-    </aside>
-
-    <div class="prose" id="articleBody">
-
-      <p>Pochi nomi sono stati più fraintesi dello stoicismo. Nel linguaggio comune, "essere stoici" significa non lamentarsi, incassare, mostrare il sorriso anche quando il mondo crolla. Una sorta di superpotere emotivo per gente che non ha tempo di soffrire. Peccato che questa immagine abbia quasi nulla a che fare con quello che Epitteto, Seneca e Marco Aurelio intendevano davvero — e che una parte consistente dello stoicismo moderno, quello dei social e degli uomini di successo, abbia costruito un prodotto che con la filosofia greca ha rapporti molto tenui.</p>
-
-      <p>Vale la pena smontare, uno per uno, i cinque pregiudizi più diffusi. Non per amore di pedanteria, ma perché dietro le semplificazioni si nasconde un'idea di essere umano molto più radicale — e molto più scomoda — di quella che gli stoici moderni ci stanno vendendo.</p>
-
-      <h2 id="insensibilita"><span class="h2-num">01</span>Non è insensibilità</h2>
-
-      <p>Il fraintendimento numero uno: lo stoico non prova emozioni. Non si arrabbia, non si addolora, non si entusiasma. È una statua. E come tutte le statue, è anche un po' inquietante.</p>
-
-      <p>Falso. Gli stoici antichi non predicavano l'assenza di emozioni, ma una <em>diversa gestione</em> delle stesse. Distinguevano nettamente tra due categorie: le <strong>passioni</strong> (<em>pathē</em>) e le <strong>buone emozioni</strong> (<em>eupatheiai</em>). Le prime — paura, desiderio sfrenato, piacere smodato, dolore eccessivo — nascono da un giudizio errato: credere che qualcosa di esterno (una persona, un lavoro, una reputazione) sia un bene o un male assoluto, quando invece non dipende da noi. Le seconde — gioia, volontà, cautela — sono invece perfettamente razionali, e lo stoico le coltiva attivamente.</p>
-
-      <p>Lo stoico non è insensibile. È <strong>lucido</strong>. Prova gioia quando la gioia è giustificata, cautela quando serve, e una forma di "dolore" che i greci chiamavano <em>protopathos</em>, una reazione istintiva che nemmeno il saggio può evitare. La differenza è che non ci si aggrappa, non ci costruisce sopra una narrazione, non lascia che quel dolore diventi una gabbia.</p>
-
-      <div class="callout">
-        <div class="callout-label">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
-          </svg>
-          Da ricordare
+      <!-- Autore -->
+      <div class="article-author">
+        <div class="author-avatar">E</div>
+        <div>
+          <div class="author-name">Echi di Sofia</div>
+          <div class="author-role">Filosofia ellenistica</div>
         </div>
-        <p>La parola greca <em>pathē</em> (πάθη) non significa "emozioni": significa <em>passioni</em>, nel senso di ciò che ci accade e a cui reagiamo automaticamente. Gli stoici non volevano eliminare tutto ciò che sentiamo — volevano smettere di essere <em>agiti</em> dalle nostre reazioni.</p>
       </div>
 
-      <h2 id="sopportare"><span class="h2-num">02</span>Non è sopportare</h2>
+      <!-- Cover animata: cerchi di Hierocles -->
+      <div class="article-cover">
+        <svg viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="centralGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#d4af37" stop-opacity="0.45" />
+              <stop offset="40%" stop-color="#d4af37" stop-opacity="0.1" />
+              <stop offset="100%" stop-color="#141414" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="bgG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1c1c1c" />
+              <stop offset="100%" stop-color="#0f0f0f" />
+            </linearGradient>
+          </defs>
 
-      <p>Secondo fraintendimento: lo stoico "sopporta". Incassa i colpi, stringe i denti, resiste. È il santo laico della pazienza, una specie di eroe silenzioso che non si lamenta mai.</p>
+          <rect width="960" height="400" fill="url(#bgG)" />
 
-      <p>Ma lo stoicismo non è una filosofia della resistenza passiva. È una filosofia della <strong>distinzione</strong>. Il suo cuore è la <em>dicotomia del controllo</em>, formulata con straordinaria chiarezza da Epitteto nelle prime righe del <em>Manuale</em>: alcune cose dipendono da noi, altre no. Dipendono da noi i giudizi, le scelte, i desideri, le avversioni — in una parola, la nostra <em>prohairesis</em>, la facoltà di scegliere come rispondere. Non dipendono da noi il corpo, i beni, la reputazione, le persone che amiamo, il tempo che passa.</p>
+          <!-- Alone centrale che respira -->
+          <circle class="cover-glow" cx="480" cy="200" r="180" fill="url(#centralGlow)" />
 
-      <p>Lo stoico non sopporta: <strong>distingue</strong>. E agisce con tutte le sue forze su ciò che è in suo potere, accettando con serenità il resto. Non è rassegnazione: è la forma più alta di realismo politico applicata alla propria vita interiore.</p>
+          <!-- Anello 1 (interno) -->
+          <g class="cover-ring-1">
+            <circle cx="480" cy="200" r="60" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.5" stroke-dasharray="2 6" />
+          </g>
 
-      <div class="pull-quote">
-        «Non sono gli eventi a turbare gli uomini, ma i giudizi che essi ne danno.»
-        <span class="pull-author">— Epitteto, Manuale, 5</span>
+          <!-- Anello 2 (medio) -->
+          <g class="cover-ring-2">
+            <circle cx="480" cy="200" r="110" fill="none" stroke="#d4af37" stroke-width="0.6" opacity="0.35" stroke-dasharray="4 8" />
+          </g>
+
+          <!-- Anello 3 (esterno) -->
+          <g class="cover-ring-3">
+            <circle cx="480" cy="200" r="165" fill="none" stroke="#d4af37" stroke-width="0.5" opacity="0.2" stroke-dasharray="1 10" />
+          </g>
+
+          <!-- Punti orbitali (i cerchi di preoccupazione di Hierocles) -->
+          <circle class="cover-dot cover-dot-1" cx="540" cy="200" r="3" fill="#d4af37" />
+          <circle class="cover-dot cover-dot-2" cx="590" cy="200" r="2.5" fill="#d4af37" />
+          <circle class="cover-dot cover-dot-3" cx="645" cy="200" r="2" fill="#d4af37" />
+          <circle class="cover-dot cover-dot-4" cx="420" cy="200" r="3" fill="#d4af37" />
+          <circle class="cover-dot cover-dot-5" cx="370" cy="200" r="2.5" fill="#d4af37" />
+
+          <!-- Punto centrale: la prohairesis (facoltà di scelta) -->
+          <circle cx="480" cy="200" r="7" fill="#d4af37" opacity="0.9" />
+          <circle cx="480" cy="200" r="14" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.5" />
+
+          <!-- Raggi sottili dal centro (logos) -->
+          <g stroke="#d4af37" stroke-width="0.4" opacity="0.25">
+            <line x1="480" y1="200" x2="480" y2="30" />
+            <line x1="480" y1="200" x2="480" y2="370" />
+            <line x1="480" y1="200" x2="300" y2="200" />
+            <line x1="480" y1="200" x2="660" y2="200" />
+            <line x1="480" y1="200" x2="360" y2="80" />
+            <line x1="480" y1="200" x2="600" y2="80" />
+            <line x1="480" y1="200" x2="360" y2="320" />
+            <line x1="480" y1="200" x2="600" y2="320" />
+          </g>
+
+          <!-- Linea di orizzonte in basso (la terra) -->
+          <path d="M 0 380 Q 240 360 480 370 Q 720 380 960 365" fill="none" stroke="#d4af37" stroke-width="0.5" opacity="0.3" />
+          <path d="M 0 390 Q 240 375 480 382 Q 720 390 960 378" fill="none" stroke="#d4af37" stroke-width="0.3" opacity="0.15" />
+        </svg>
       </div>
 
-      <h2 id="ottimismo"><span class="h2-num">03</span>Non è ottimismo</h2>
+      <!-- Layout con ToC -->
+      <div class="article-layout">
 
-      <p>Terzo pregiudizio: lo stoico è ottimista. Vede il bicchiere mezzo pieno, trova sempre il lato positivo, "pensa positivo". È l'immagine che gli stoici moderni hanno contribuito a diffondere, e che col pensiero antico ha poco a che vedere.</p>
+        <aside class="article-toc" aria-label="Indice dell'articolo">
+          <div class="toc-label">In questo articolo</div>
+          <ul>
+            <li><a href="#insensibilita" class="toc-link">Non è insensibilità</a></li>
+            <li><a href="#sopportare" class="toc-link">Non è sopportare</a></li>
+            <li><a href="#ottimismo" class="toc-link">Non è ottimismo</a></li>
+            <li><a href="#solitudine" class="toc-link">Non è solitudine</a></li>
+            <li><a href="#self-help" class="toc-link">Non è self-help</a></li>
+            <li><a href="#vero-stoicismo" class="toc-link">Allora cos'è?</a></li>
+          </ul>
+        </aside>
 
-      <p>Lo stoicismo non è ottimismo: è <strong>amor fati</strong>, amore per il destino — ma nell'accezione greca del termine, non in quella sentimentaloide. Non si tratta di convincersi che tutto andrà bene. Si tratta di riconoscere che ciò che accade è parte di un ordine più grande (il <em>logos</em>), e che ribellarsi a quell'ordine è la fonte principale della nostra sofferenza. Marco Aurelio, imperatore e filosofo, scriveva a se stesso: <em>«Ciò che non danneggia la città non danneggia nemmeno il cittadino»</em>. Non era ottimismo: era una disciplina percettiva, un allenamento quotidiano a <em>vedere</em> diversamente.</p>
+        <div class="prose" id="articleBody">
 
-      <p>Non a caso gli stoici praticavano la <em>premeditatio malorum</em>: l'anticipazione volontaria dei mali possibili. Non per fare catastrofismo, ma per non essere travolti da ciò che non avevano previsto. Il vero stoico non si illude che tutto andrà bene: si prepara a ciò che potrebbe andare male, e poi vive.</p>
+          <p>Pochi nomi sono stati più fraintesi dello stoicismo. Nel linguaggio comune, "essere stoici" significa non lamentarsi, incassare, mostrare il sorriso anche quando il mondo crolla. Una sorta di superpotere emotivo per gente che non ha tempo di soffrire. Peccato che questa immagine abbia quasi nulla a che fare con quello che Epitteto, Seneca e Marco Aurelio intendevano davvero — e che una parte consistente dello stoicismo moderno, quello dei social e degli uomini di successo, abbia costruito un prodotto che con la filosofia greca ha rapporti molto tenui.</p>
 
-      <h2 id="solitudine"><span class="h2-num">04</span>Non è solitudine</h2>
+          <p>Vale la pena smontare, uno per uno, i cinque pregiudizi più diffusi. Non per amore di pedanteria, ma perché dietro le semplificazioni si nasconde un'idea di essere umano molto più radicale — e molto più scomoda — di quella che gli stoici moderni ci stanno vendendo.</p>
 
-      <p>Quarto pregiudizio: lo stoico è autosufficiente, indipendente, un'isola. Non ha bisogno di nessuno. La sua forza è nella sua solitudine.</p>
+          <h2 id="insensibilita"><span class="h2-num">01</span>Non è insensibilità</h2>
 
-      <p>Anche questo è falso. Lo stoicismo è tra le filosofie antiche più <strong>profondamente sociali</strong> e cosmopolite. Zenone, il fondatore, immaginava una <em>repubblica universale</em> in cui tutti gli esseri umani fossero concittadini. Epitteto, schiavo liberato, insisteva sulla fratellanza universale: <em>«Sei un membro di un tutto»</em>. E Ierocle, filosofo stoico del II secolo, descriveva la morale come una serie di <strong>cerchi concentrici</strong>: al centro il sé, poi la famiglia, poi gli amici, poi la città, poi la nazione, poi l'umanità intera. Il compito etico consiste nel <em>tirare</em> i cerchi esterni verso il centro — sentire come propri i bisogni degli altri.</p>
+          <p>Il fraintendimento numero uno: lo stoico non prova emozioni. Non si arrabbia, non si addolora, non si entusiasma. È una statua. E come tutte le statue, è anche un po' inquietante.</p>
 
-      <p>Marco Aurelio stesso, l'uomo più potente del suo tempo, scriveva che la comunità è la ragion d'essere dell'individuo. Lo stoicismo non è una filosofia dell'isolamento: è una filosofia della <strong>cura</strong>. Del prendersi cura, con lucidità, di ciò che ci circonda.</p>
+          <p>Falso. Gli stoici antichi non predicavano l'assenza di emozioni, ma una <em>diversa gestione</em> delle stesse. Distinguevano nettamente tra due categorie: le <strong>passioni</strong> (<em>pathē</em>) e le <strong>buone emozioni</strong> (<em>eupatheiai</em>). Le prime — paura, desiderio sfrenato, piacere smodato, dolore eccessivo — nascono da un giudizio errato: credere che qualcosa di esterno (una persona, un lavoro, una reputazione) sia un bene o un male assoluto, quando invece non dipende da noi. Le seconde — gioia, volontà, cautela — sono invece perfettamente razionali, e lo stoico le coltiva attivamente.</p>
 
-      <h2 id="self-help"><span class="h2-num">05</span>Non è self-help</h2>
+          <p>Lo stoico non è insensibile. È <strong>lucido</strong>. Prova gioia quando la gioia è giustificata, cautela quando serve, e una forma di "dolore" che i greci chiamavano <em>protopathos</em>, una reazione istintiva che nemmeno il saggio può evitare. La differenza è che non ci si aggrappa, non ci costruisce sopra una narrazione, non lascia che quel dolore diventi una gabbia.</p>
 
-      <p>Quinto pregiudizio, e il più insidioso: lo stoicismo è una tecnica di automiglioramento. Una specie di life-coaching con la toga. Lo si trova in copertina dei manuali di produttività, nelle bio dei CEO di Silicon Valley, nei post motivazionali di LinkedIn.</p>
+          <div class="callout">
+            <div class="callout-label">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+              Da ricordare
+            </div>
+            <p>La parola greca <em>pathē</em> (πάθη) non significa "emozioni": significa <em>passioni</em>, nel senso di ciò che ci accade e a cui reagiamo automaticamente. Gli stoici non volevano eliminare tutto ciò che sentiamo — volevano smettere di essere <em>agiti</em> dalle nostre reazioni.</p>
+          </div>
 
-      <p>Ma lo stoicismo antico non era una tecnica di <em>ottimizzazione</em>: era una <strong>filosofia della vita</strong> totale, che includeva fisica, logica ed etica come tre facce di un unico sapere. Non prometteva il successo, il denaro, la carriera. Prometteva una cosa sola, enorme e difficile: l'<em>eudaimonia</em>, la vita buona, la fioritura dell'essere umano in quanto tale — indipendentemente da ciò che gli accade intorno. Il che, peraltro, rende lo stoicismo un pensiero politicamente radicale, non conservatore: se il bene supremo non dipende dai beni esteriori, allora l'intero ordine sociale fondato sul possesso è, di colpo, messo in discussione.</p>
+          <h2 id="sopportare"><span class="h2-num">02</span>Non è sopportare</h2>
 
-      <div class="divider"><span>·</span> <span>·</span> <span>·</span></div>
+          <p>Secondo fraintendimento: lo stoico "sopporta". Incassa i colpi, stringe i denti, resiste. È il santo laico della pazienza, una specie di eroe silenzioso che non si lamenta mai.</p>
 
-      <h2 id="vero-stoicismo"><span class="h2-num">06</span>Allora cos'è, davvero?</h2>
+          <p>Ma lo stoicismo non è una filosofia della resistenza passiva. È una filosofia della <strong>distinzione</strong>. Il suo cuore è la <em>dicotomia del controllo</em>, formulata con straordinaria chiarezza da Epitteto nelle prime righe del <em>Manuale</em>: alcune cose dipendono da noi, altre no. Dipendono da noi i giudizi, le scelte, i desideri, le avversioni — in una parola, la nostra <em>prohairesis</em>, la facoltà di scegliere come rispondere. Non dipendono da noi il corpo, i beni, la reputazione, le persone che amiamo, il tempo che passa.</p>
 
-      <p>Se non è insensibilità, non è sopportazione, non è ottimismo, non è solitudine, non è self-help — allora cos'è?</p>
+          <p>Lo stoico non sopporta: <strong>distingue</strong>. E agisce con tutte le sue forze su ciò che è in suo potere, accettando con serenità il resto. Non è rassegnazione: è la forma più alta di realismo politico applicata alla propria vita interiore.</p>
 
-      <p>Lo stoicismo è una <strong>pratica di giudizio</strong>. Un esercizio quotidiano (la parola greca è <em>askesis</em>) che non mira a controllare le emozioni, ma a <em>esaminare i pensieri</em> che le producono. Non si tratta di non provare nulla: si tratta di non credere a tutto ciò che proviamo. È una disciplina dell'attenzione, prima ancora che della volontà.</p>
+          <div class="pull-quote">
+            «Non sono gli eventi a turbare gli uomini, ma i giudizi che essi ne danno.»
+            <span class="pull-author">— Epitteto, Manuale, 5</span>
+          </div>
 
-      <p>Lo stoico non è un superuomo. È una persona che ha smesso di combattere contro ciò che non può cambiare, e ha cominciato a lavorare — con tutte le sue forze e tutta la sua intelligenza — su ciò che dipende da lei: il suo carattere, le sue scelte, il suo modo di stare al mondo. Il resto, con un po' di fortuna e molta pratica, viene da sé.</p>
+          <h2 id="ottimismo"><span class="h2-num">03</span>Non è ottimismo</h2>
 
-      <blockquote>
-        «Non desiderare che gli eventi accadano come vuoi tu, ma desidera che accadano come accadono: e la tua vita scorrerà serena.»
-        <span class="quote-author">— Epitteto, Manuale, 8</span>
-      </blockquote>
+          <p>Terzo pregiudizio: lo stoico è ottimista. Vede il bicchiere mezzo pieno, trova sempre il lato positivo, "pensa positivo". È l'immagine che gli stoici moderni hanno contribuito a diffondere, e che col pensiero antico ha poco a che vedere.</p>
 
-      <p>È una frase che, a prima vista, suona come rassegnazione. A leggerla bene, è una delle affermazioni più sovversive che la filosofia antica ci abbia lasciato. Perché non dice di accettare il mondo <em>così com'è</em>: dice di <strong>smettere di pretendere che il mondo sia come vogliamo noi</strong>. E di investire, invece, tutta la nostra energia nella sola cosa che possiamo davvero cambiare: il nostro modo di rispondere. Che è, poi, l'unica cosa che siamo davvero.</p>
+          <p>Lo stoicismo non è ottimismo: è <strong>amor fati</strong>, amore per il destino — ma nell'accezione greca del termine, non in quella sentimentaloide. Non si tratta di convincersi che tutto andrà bene. Si tratta di riconoscere che ciò che accade è parte di un ordine più grande (il <em>logos</em>), e che ribellarsi a quell'ordine è la fonte principale della nostra sofferenza. Marco Aurelio, imperatore e filosofo, scriveva a se stesso: <em>«Ciò che non danneggia la città non danneggia nemmeno il cittadino»</em>. Non era ottimismo: era una disciplina percettiva, un allenamento quotidiano a <em>vedere</em> diversamente.</p>
 
-      <p>Non è poco. È tutto.</p>
+          <p>Non a caso gli stoici praticavano la <em>premeditatio malorum</em>: l'anticipazione volontaria dei mali possibili. Non per fare catastrofismo, ma per non essere travolti da ciò che non avevano previsto. Il vero stoico non si illude che tutto andrà bene: si prepara a ciò che potrebbe andare male, e poi vive.</p>
 
-    </div>
-  </div>
+          <h2 id="solitudine"><span class="h2-num">04</span>Non è solitudine</h2>
 
-  <!-- Tag -->
-  <div class="article-footer">
-    <div class="article-tags">
-      <a href="#">#Stoicismo</a>
-      <a href="#">#Epitteto</a>
-      <a href="#">#MarcoAurelio</a>
-      <a href="#">#FilosofiaEllenistica</a>
-      <a href="#">#Etica</a>
-    </div>
-  </div>
+          <p>Quarto pregiudizio: lo stoico è autosufficiente, indipendente, un'isola. Non ha bisogno di nessuno. La sua forza è nella sua solitudine.</p>
 
-  <!-- Quote del giorno interattiva -->
-  <section class="daily-quote reveal" id="dailyQuote">
-    <div class="daily-label">
-      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>
-        <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
-      </svg>
-      Una massima stoica per oggi
-    </div>
-    <div class="daily-text" id="dailyText">«Hai potere sulla tua mente, non sugli eventi esterni. Renditi conto di questo, e troverai la forza.»</div>
-    <div class="daily-author" id="dailyAuthor">— Marco Aurelio</div>
-    <button class="daily-btn" id="dailyBtn">
-      Un'altra massima
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
-        <path d="M21 3v5h-5"/>
-      </svg>
-    </button>
-  </section>
+          <p>Anche questo è falso. Lo stoicismo è tra le filosofie antiche più <strong>profondamente sociali</strong> e cosmopolite. Zenone, il fondatore, immaginava una <em>repubblica universale</em> in cui tutti gli esseri umani fossero concittadini. Epitteto, schiavo liberato, insisteva sulla fratellanza universale: <em>«Sei un membro di un tutto»</em>. E Ierocle, filosofo stoico del II secolo, descriveva la morale come una serie di <strong>cerchi concentrici</strong>: al centro il sé, poi la famiglia, poi gli amici, poi la città, poi la nazione, poi l'umanità intera. Il compito etico consiste nel <em>tirare</em> i cerchi esterni verso il centro — sentire come propri i bisogni degli altri.</p>
 
-  <!-- Continua a leggere -->
-  <section class="next-article">
-    <div class="next-label">Leggi anche</div>
-    <a href="il-mito-della-caverna.html" class="next-card">
-      <div>
-        <h3>Il mito della caverna: la filosofia come liberazione</h3>
-        <p>Il celebre racconto di Platone non è solo un'allegoria della conoscenza. È una mappa per capire come usciamo dall'ignoranza — e perché spesso scegliamo di restarci.</p>
+          <p>Marco Aurelio stesso, l'uomo più potente del suo tempo, scriveva che la comunità è la ragion d'essere dell'individuo. Lo stoicismo non è una filosofia dell'isolamento: è una filosofia della <strong>cura</strong>. Del prendersi cura, con lucidità, di ciò che ci circonda.</p>
+
+          <h2 id="self-help"><span class="h2-num">05</span>Non è self-help</h2>
+
+          <p>Quinto pregiudizio, e il più insidioso: lo stoicismo è una tecnica di automiglioramento. Una specie di life-coaching con la toga. Lo si trova in copertina dei manuali di produttività, nelle bio dei CEO di Silicon Valley, nei post motivazionali di LinkedIn.</p>
+
+          <p>Ma lo stoicismo antico non era una tecnica di <em>ottimizzazione</em>: era una <strong>filosofia della vita</strong> totale, che includeva fisica, logica ed etica come tre facce di un unico sapere. Non prometteva il successo, il denaro, la carriera. Prometteva una cosa sola, enorme e difficile: l'<em>eudaimonia</em>, la vita buona, la fioritura dell'essere umano in quanto tale — indipendentemente da ciò che gli accade intorno. Il che, peraltro, rende lo stoicismo un pensiero politicamente radicale, non conservatore: se il bene supremo non dipende dai beni esteriori, allora l'intero ordine sociale fondato sul possesso è, di colpo, messo in discussione.</p>
+
+          <div class="divider"><span>·</span> <span>·</span> <span>·</span></div>
+
+          <h2 id="vero-stoicismo"><span class="h2-num">06</span>Allora cos'è, davvero?</h2>
+
+          <p>Se non è insensibilità, non è sopportazione, non è ottimismo, non è solitudine, non è self-help — allora cos'è?</p>
+
+          <p>Lo stoicismo è una <strong>pratica di giudizio</strong>. Un esercizio quotidiano (la parola greca è <em>askesis</em>) che non mira a controllare le emozioni, ma a <em>esaminare i pensieri</em> che le producono. Non si tratta di non provare nulla: si tratta di non credere a tutto ciò che proviamo. È una disciplina dell'attenzione, prima ancora che della volontà.</p>
+
+          <p>Lo stoico non è un superuomo. È una persona che ha smesso di combattere contro ciò che non può cambiare, e ha cominciato a lavorare — con tutte le sue forze e tutta la sua intelligenza — su ciò che dipende da lei: il suo carattere, le sue scelte, il suo modo di stare al mondo. Il resto, con un po' di fortuna e molta pratica, viene da sé.</p>
+
+          <blockquote>
+            «Non desiderare che gli eventi accadano come vuoi tu, ma desidera che accadano come accadono: e la tua vita scorrerà serena.»
+            <span class="quote-author">— Epitteto, Manuale, 8</span>
+          </blockquote>
+
+          <p>È una frase che, a prima vista, suona come rassegnazione. A leggerla bene, è una delle affermazioni più sovversive che la filosofia antica ci abbia lasciato. Perché non dice di accettare il mondo <em>così com'è</em>: dice di <strong>smettere di pretendere che il mondo sia come vogliamo noi</strong>. E di investire, invece, tutta la nostra energia nella sola cosa che possiamo davvero cambiare: il nostro modo di rispondere. Che è, poi, l'unica cosa che siamo davvero.</p>
+
+          <p>Non è poco. È tutto.</p>
+
+        </div>
       </div>
-      <span class="next-arrow">→</span>
-    </a>
-  </section>
 
-</article>
+      <!-- Tag -->
+      <div class="article-footer">
+        <div class="article-tags">
+          <a href="#">#Stoicismo</a>
+          <a href="#">#Epitteto</a>
+          <a href="#">#MarcoAurelio</a>
+          <a href="#">#FilosofiaEllenistica</a>
+          <a href="#">#Etica</a>
+        </div>
+      </div>
 
-<!-- Footer -->
-<footer>
-  <div class="container footer-inner">
-    <div>© 2025 Echi di Sofia</div>
-    <div class="footer-links">
-      <a href="#">Chi siamo</a>
-      <a href="#">Dizionario</a>
-      <a href="#">Privacy</a>
-      <a href="#">Lingue: IT</a>
-    </div>
-  </div>
-</footer>
+      <!-- Quote del giorno interattiva -->
+      <section class="daily-quote reveal" id="dailyQuote">
+        <div class="daily-label">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" />
+            <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" />
+          </svg>
+          Una massima stoica per oggi
+        </div>
+        <div class="daily-text" id="dailyText">«Hai potere sulla tua mente, non sugli eventi esterni. Renditi conto di questo, e troverai la forza.»</div>
+        <div class="daily-author" id="dailyAuthor">— Marco Aurelio</div>
+        <button class="daily-btn" id="dailyBtn">
+          Un'altra massima
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+            <path d="M21 3v5h-5" />
+          </svg>
+        </button>
+      </section>
 
-<script>
-/* =========================================
+      <!-- Continua a leggere -->
+      <section class="next-article">
+        <div class="next-label">Leggi anche</div>
+        <a href="il-mito-della-caverna.html" class="next-card">
+          <div>
+            <h3>Il mito della caverna: la filosofia come liberazione</h3>
+            <p>Il celebre racconto di Platone non è solo un'allegoria della conoscenza. È una mappa per capire come usciamo dall'ignoranza — e perché spesso scegliamo di restarci.</p>
+          </div>
+          <span class="next-arrow">→</span>
+        </a>
+      </section>
+
+    </article>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-inner">
+        <div>© 2025 Echi di Sofia</div>
+        <div class="footer-links">
+          <a href="#">Chi siamo</a>
+          <a href="#">Dizionario</a>
+          <a href="#">Privacy</a>
+          <a href="#">Lingue: IT</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* =========================================
    1. READING PROGRESS
    ========================================= */
-(function () {
-  const bar = document.getElementById('readingProgress');
-  const article = document.querySelector('.article');
-  if (!bar || !article) return;
-  let ticking = false;
-  function update() {
-    const rect = article.getBoundingClientRect();
-    const top = rect.top + window.scrollY;
-    const max = rect.height - window.innerHeight;
-    const scrolled = window.scrollY - top;
-    const pct = Math.max(0, Math.min(100, (scrolled / max) * 100));
-    bar.style.width = pct + '%';
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) { requestAnimationFrame(update); ticking = true; }
-  }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-})();
+      (function() {
+        const bar = document.getElementById('readingProgress');
+        const article = document.querySelector('.article');
+        if (!bar || !article) return;
+        let ticking = false;
 
-/* =========================================
-   2. ToC ATTIVO
-   ========================================= */
-(function () {
-  const links = document.querySelectorAll('.toc-link');
-  const headings = document.querySelectorAll('.prose h2[id]');
-  if (!links.length || !headings.length) return;
-  const map = {};
-  links.forEach(l => { map[l.getAttribute('href').slice(1)] = l; });
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const link = map[entry.target.id];
-      if (!link) return;
-      if (entry.isIntersecting) {
-        links.forEach(l => l.classList.remove('is-active'));
-        link.classList.add('is-active');
+        function update() {
+          const rect = article.getBoundingClientRect();
+          const top = rect.top + window.scrollY;
+          const max = rect.height - window.innerHeight;
+          const scrolled = window.scrollY - top;
+          const pct = Math.max(0, Math.min(100, (scrolled / max) * 100));
+          bar.style.width = pct + '%';
+          ticking = false;
+        }
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(update);
+            ticking = true;
+          }
+        }, {
+          passive: true
+        });
+        window.addEventListener('resize', update);
+        update();
+      })();
+      /* =========================================
+         2. ToC ATTIVO
+         ========================================= */
+      (function() {
+        const links = document.querySelectorAll('.toc-link');
+        const headings = document.querySelectorAll('.prose h2[id]');
+        if (!links.length || !headings.length) return;
+        const map = {};
+        links.forEach(l => {
+          map[l.getAttribute('href').slice(1)] = l;
+        });
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const link = map[entry.target.id];
+            if (!link) return;
+            if (entry.isIntersecting) {
+              links.forEach(l => l.classList.remove('is-active'));
+              link.classList.add('is-active');
+            }
+          });
+        }, {
+          rootMargin: '-100px 0px -70% 0px',
+          threshold: 0
+        });
+        headings.forEach(h => obs.observe(h));
+      })();
+      /* =========================================
+         3. SCROLL REVEAL (pull-quote, callout, daily-quote, liste)
+         ========================================= */
+      (function() {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const targets = document.querySelectorAll('.pull-quote, .callout, .reveal, .stagger-list, .prose ol, .prose ul');
+        if (reduce) {
+          targets.forEach(el => el.classList.add('is-visible'));
+          return;
+        }
+        targets.forEach(el => {
+          if (!el.classList.contains('pull-quote') && !el.classList.contains('reveal')) {
+            el.classList.add('reveal');
+          }
+          if (el.tagName === 'OL' || el.tagName === 'UL') {
+            el.classList.add('stagger-list');
+          }
+        });
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.15,
+          rootMargin: '0px 0px -60px 0px'
+        });
+        targets.forEach(el => obs.observe(el));
+      })();
+      /* =========================================
+         4. QUOTE DEL GIORNO (rotazione)
+         ========================================= */
+      (function() {
+        const quotes = [{
+            text: "«Hai potere sulla tua mente, non sugli eventi esterni. Renditi conto di questo, e troverai la forza.»",
+            author: "— Marco Aurelio"
+          },
+          {
+            text: "«Non sono gli eventi a turbare gli uomini, ma i giudizi che essi ne danno.»",
+            author: "— Epitteto"
+          },
+          {
+            text: "«Soffriamo più nell'immaginazione che nella realtà.»",
+            author: "— Seneca"
+          },
+          {
+            text: "«Il impedimento all'azione fa avanzare l'azione. Ciò che ostacola la via diventa la via.»",
+            author: "— Marco Aurelio"
+          },
+          {
+            text: "«Nessun uomo è libero se non è padrone di se stesso.»",
+            author: "— Epitteto"
+          },
+          {
+            text: "«Mentre rimandiamo, la vita passa.»",
+            author: "— Seneca"
+          },
+          {
+            text: "«Ciò che non è bene per l'alveare non è bene nemmeno per l'ape.»",
+            author: "— Marco Aurelio"
+          },
+          {
+            text: "«La sorte non porta mai via ciò che non ha dato.»",
+            author: "— Seneca"
+          }
+        ];
+        const textEl = document.getElementById('dailyText');
+        const authorEl = document.getElementById('dailyAuthor');
+        const btn = document.getElementById('dailyBtn');
+        if (!textEl || !authorEl || !btn) return;
+        let index = 0;
+        btn.addEventListener('click', () => {
+          // Sceglie un indice diverso dal corrente
+          let next = index;
+          while (next === index && quotes.length > 1) {
+            next = Math.floor(Math.random() * quotes.length);
+          }
+          index = next;
+          textEl.classList.add('is-changing');
+          authorEl.classList.add('is-changing');
+          setTimeout(() => {
+            textEl.textContent = quotes[index].text;
+            authorEl.textContent = quotes[index].author;
+            textEl.classList.remove('is-changing');
+            authorEl.classList.remove('is-changing');
+          }, 280);
+        });
+      })();
+    </script>
+    <script>
+      window.gtranslateSettings = {
+        "default_language": "it",
+        /* <--- CAMBIATO IN ITALIANO */
+        "languages": ["it", "en", "es", "de", "fr", "pt", "zh-CN", "pl"],
+        /* Ho aggiunto il polacco */
+        "wrapper_selector": ".gtranslate_wrapper",
+        "flag_size": 16,
+        "switcher_horizontal_position": "right",
+        "switcher_vertical_position": "top",
+        "alt_flags": {
+          "pt": "portugal"
+        } /* Opzionale per evitare bandiere sbagliate (es. brasiliana) */
       }
-    });
-  }, { rootMargin: '-100px 0px -70% 0px', threshold: 0 });
-  headings.forEach(h => obs.observe(h));
-})();
+    </script>
+    <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+  </body>
 
-/* =========================================
-   3. SCROLL REVEAL (pull-quote, callout, daily-quote, liste)
-   ========================================= */
-(function () {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets = document.querySelectorAll('.pull-quote, .callout, .reveal, .stagger-list, .prose ol, .prose ul');
-  if (reduce) {
-    targets.forEach(el => el.classList.add('is-visible'));
-    return;
-  }
-  targets.forEach(el => {
-    if (!el.classList.contains('pull-quote') && !el.classList.contains('reveal')) {
-      el.classList.add('reveal');
-    }
-    if (el.tagName === 'OL' || el.tagName === 'UL') {
-      el.classList.add('stagger-list');
-    }
-  });
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-  targets.forEach(el => obs.observe(el));
-})();
-
-/* =========================================
-   4. QUOTE DEL GIORNO (rotazione)
-   ========================================= */
-(function () {
-  const quotes = [
-    { text: "«Hai potere sulla tua mente, non sugli eventi esterni. Renditi conto di questo, e troverai la forza.»", author: "— Marco Aurelio" },
-    { text: "«Non sono gli eventi a turbare gli uomini, ma i giudizi che essi ne danno.»", author: "— Epitteto" },
-    { text: "«Soffriamo più nell'immaginazione che nella realtà.»", author: "— Seneca" },
-    { text: "«Il impedimento all'azione fa avanzare l'azione. Ciò che ostacola la via diventa la via.»", author: "— Marco Aurelio" },
-    { text: "«Nessun uomo è libero se non è padrone di se stesso.»", author: "— Epitteto" },
-    { text: "«Mentre rimandiamo, la vita passa.»", author: "— Seneca" },
-    { text: "«Ciò che non è bene per l'alveare non è bene nemmeno per l'ape.»", author: "— Marco Aurelio" },
-    { text: "«La sorte non porta mai via ciò che non ha dato.»", author: "— Seneca" }
-  ];
-
-  const textEl = document.getElementById('dailyText');
-  const authorEl = document.getElementById('dailyAuthor');
-  const btn = document.getElementById('dailyBtn');
-  if (!textEl || !authorEl || !btn) return;
-
-  let index = 0;
-
-  btn.addEventListener('click', () => {
-    // Sceglie un indice diverso dal corrente
-    let next = index;
-    while (next === index && quotes.length > 1) {
-      next = Math.floor(Math.random() * quotes.length);
-    }
-    index = next;
-
-    textEl.classList.add('is-changing');
-    authorEl.classList.add('is-changing');
-
-    setTimeout(() => {
-      textEl.textContent = quotes[index].text;
-      authorEl.textContent = quotes[index].author;
-      textEl.classList.remove('is-changing');
-      authorEl.classList.remove('is-changing');
-    }, 280);
-  });
-})();
-</script>
-
-</body>
 </html>
