@@ -1,1282 +1,1758 @@
 <!DOCTYPE html>
 <html lang="it">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>L'arte di dire altro — Echi di Sofia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  /* ============ BASE ============ */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg:          #141414;
-    --bg-elevated: #1c1c1c;
-    --bg-soft:     #222222;
-    --border:      #2e2e2e;
-    --border-soft: #242424;
-    --text:        #e6e6e6;
-    --text-muted:  #8a8a8a;
-    --text-dim:    #6a6a6a;
-    --accent:      #d4af37;
-    --accent-soft: rgba(212, 175, 55, 0.12);
-    --radius:      6px;
-    --font-mono:   'JetBrains Mono', monospace;
-    --font-body:   'Inter', system-ui, sans-serif;
-  }
-
-  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  a { color: inherit; text-decoration: none; }
-  button { font-family: inherit; cursor: pointer; }
-  ::selection { background: var(--accent-soft); color: var(--accent); }
-
-  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-
-  /* ============ READING PROGRESS ============ */
-  .reading-progress {
-    position: fixed; top: 0; left: 0;
-    height: 2px; width: 0%;
-    background: linear-gradient(90deg, var(--accent), #f0d060);
-    z-index: 100;
-    transition: width 0.05s linear;
-    box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
-  }
-
-  /* ============ HEADER ============ */
-  header {
-    border-bottom: 1px solid var(--border);
-    position: sticky; top: 0;
-    background: rgba(20, 20, 20, 0.92);
-    backdrop-filter: blur(8px);
-    z-index: 50;
-  }
-  .header-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 0; gap: 16px; flex-wrap: wrap;
-  }
-  .logo {
-    font-family: var(--font-mono); font-size: 14px;
-    letter-spacing: 0.5px; color: var(--text);
-  }
-  .logo .num { color: var(--accent); }
-  nav ul {
-    display: flex; gap: 22px; list-style: none;
-    font-family: var(--font-mono); font-size: 13px;
-  }
-  nav a { color: var(--text-muted); transition: color 0.2s; }
-  nav a:hover, nav a.is-active { color: var(--accent); }
-  .header-actions {
-    display: flex; align-items: center; gap: 10px;
-    font-family: var(--font-mono); font-size: 12px;
-  }
-  .btn-ghost {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: transparent; border: 1px solid var(--border);
-    color: var(--text-muted); padding: 6px 12px;
-    border-radius: var(--radius); transition: all 0.2s;
-  }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-  .icon { width: 24px; height: 24px; stroke-width: 1.75; flex-shrink: 0; display: block; }
-  .icon-sm { width: 16px; height: 16px; stroke-width: 2; }
-
-  /* ============ ARTICLE ============ */
-  .article { padding: 40px 0 80px; }
-
-  .breadcrumb {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-dim);
-    margin-bottom: 32px;
-    display: flex; flex-wrap: wrap; gap: 8px;
-  }
-  .breadcrumb a { color: var(--text-muted); transition: color 0.2s; }
-  .breadcrumb a:hover { color: var(--accent); }
-  .breadcrumb .sep { color: var(--border); }
-  .breadcrumb .current { color: var(--text); }
-
-  .article-meta {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    letter-spacing: 0.5px;
-    margin-bottom: 20px;
-  }
-  .article-cat {
-    color: var(--accent);
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-  }
-  .article-meta .dot { color: var(--border); }
-
-  .article-title {
-    font-weight: 300;
-    font-size: clamp(30px, 5vw, 48px);
-    line-height: 1.15;
-    letter-spacing: -1px;
-    margin-bottom: 24px;
-    max-width: 800px;
-  }
-  .article-title em {
-    font-style: italic;
-    color: var(--accent);
-    font-weight: 400;
-  }
-
-  .article-deck {
-    font-size: 19px;
-    line-height: 1.55;
-    color: var(--text-muted);
-    max-width: 680px;
-    margin-bottom: 32px;
-    font-weight: 300;
-  }
-
-  .article-author {
-    display: flex; align-items: center; gap: 12px;
-    margin-bottom: 40px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--border);
-  }
-  .author-avatar {
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent) 0%, #b8942c 100%);
-    color: #141414;
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 18px;
-  }
-  .author-name {
-    font-size: 14px; font-weight: 500;
-    color: var(--text); margin-bottom: 2px;
-  }
-  .author-role {
-    font-family: var(--font-mono);
-    font-size: 11px; color: var(--text-dim);
-    letter-spacing: 0.5px; text-transform: uppercase;
-  }
-
-  /* ============ COVER ANIMATA (libro + simboli) ============ */
-  .article-cover {
-    width: 100%;
-    aspect-ratio: 960 / 400;
-    border-radius: var(--radius);
-    overflow: hidden;
-    border: 1px solid var(--border);
-    margin-bottom: 60px;
-    background: var(--bg-elevated);
-    position: relative;
-  }
-  .article-cover svg { width: 100%; height: 100%; display: block; }
-
-  @keyframes floatUp {
-    0%, 100% { transform: translateY(0); opacity: 0.7; }
-    50%      { transform: translateY(-8px); opacity: 1; }
-  }
-  @keyframes floatUpSmall {
-    0%, 100% { transform: translateY(0); opacity: 0.5; }
-    50%      { transform: translateY(-5px); opacity: 0.85; }
-  }
-  @keyframes pageBreathe {
-    0%, 100% { opacity: 0.55; }
-    50%      { opacity: 0.9; }
-  }
-  @keyframes trailGrow {
-    0%   { stroke-dashoffset: 40; opacity: 0; }
-    50%  { opacity: 0.6; }
-    100% { stroke-dashoffset: 0; opacity: 0; }
-  }
-  @keyframes glowPulse {
-    0%, 100% { opacity: 0.25; transform: scale(1); }
-    50%      { opacity: 0.5;  transform: scale(1.05); }
-  }
-
-  .cv-sym-1 { animation: floatUp 5s ease-in-out infinite; transform-origin: 320px 180px; }
-  .cv-sym-2 { animation: floatUp 6s ease-in-out infinite 0.8s; transform-origin: 480px 140px; }
-  .cv-sym-3 { animation: floatUp 5.5s ease-in-out infinite 1.6s; transform-origin: 640px 180px; }
-  .cv-sym-4 { animation: floatUpSmall 4.5s ease-in-out infinite 0.4s; transform-origin: 380px 240px; }
-  .cv-sym-5 { animation: floatUpSmall 5s ease-in-out infinite 2s; transform-origin: 580px 240px; }
-  .cv-page-line-1 { animation: pageBreathe 4s ease-in-out infinite; }
-  .cv-page-line-2 { animation: pageBreathe 4s ease-in-out infinite 0.5s; }
-  .cv-page-line-3 { animation: pageBreathe 4s ease-in-out infinite 1s; }
-  .cv-page-line-4 { animation: pageBreathe 4s ease-in-out infinite 1.5s; }
-  .cv-trail-1 { animation: trailGrow 4s ease-in-out infinite; }
-  .cv-trail-2 { animation: trailGrow 4s ease-in-out infinite 1.3s; }
-  .cv-trail-3 { animation: trailGrow 4s ease-in-out infinite 2.6s; }
-  .cv-glow   { animation: glowPulse 6s ease-in-out infinite; transform-origin: 480px 200px; }
-
-  /* ============ LAYOUT ============ */
-  .article-layout {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 60px;
-    align-items: start;
-  }
-
-  .article-toc {
-    position: sticky;
-    top: 100px;
-    align-self: start;
-  }
-  .toc-label {
-    font-family: var(--font-mono);
-    font-size: 11px; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--accent);
-    margin-bottom: 16px; padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .article-toc ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-  .article-toc a {
-    display: block; font-size: 13px;
-    color: var(--text-muted);
-    padding: 6px 0 6px 12px;
-    border-left: 2px solid transparent;
-    transition: all 0.2s; line-height: 1.4;
-  }
-  .article-toc a:hover { color: var(--text); }
-  .article-toc a.is-active {
-    color: var(--accent);
-    border-left-color: var(--accent);
-    background: linear-gradient(90deg, var(--accent-soft), transparent 60%);
-  }
-
-  /* ============ PROSE ============ */
-  .prose {
-    max-width: 680px;
-    font-size: 17px;
-    line-height: 1.8;
-    color: var(--text);
-  }
-  .prose p { margin-bottom: 1.5em; }
-
-  .prose > p:first-of-type::first-letter {
-    float: left;
-    font-family: var(--font-mono);
-    font-size: 4.4em;
-    line-height: 0.85;
-    margin: 0.08em 0.14em 0 0;
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  .prose h2 {
-    font-size: 26px;
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.5px;
-    margin: 2.5em 0 1em;
-    padding-top: 0.5em;
-    border-top: 1px solid var(--border);
-    color: var(--text);
-    display: flex; align-items: baseline; gap: 14px;
-  }
-  .prose h2 .h2-num {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--accent);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    flex-shrink: 0;
-  }
-  .prose h3 {
-    font-size: 19px; font-weight: 600;
-    margin: 2em 0 0.8em; color: var(--text);
-  }
-
-  .prose a {
-    color: var(--accent);
-    border-bottom: 1px solid var(--accent-soft);
-    transition: border-color 0.2s;
-  }
-  .prose a:hover { border-bottom-color: var(--accent); }
-
-  .prose blockquote {
-    margin: 2em 0;
-    padding: 4px 0 4px 26px;
-    border-left: 3px solid var(--accent);
-    font-size: 19px;
-    font-style: italic;
-    line-height: 1.65;
-    color: var(--text);
-    position: relative;
-    transition: border-color 0.3s;
-  }
-  .prose blockquote:hover { border-left-color: #f0d060; }
-  .prose blockquote .quote-author {
-    display: block;
-    margin-top: 14px;
-    font-family: var(--font-mono);
-    font-size: 12px; font-style: normal;
-    letter-spacing: 1.5px; text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  .prose ul, .prose ol { margin: 0 0 1.5em; padding-left: 1.4em; }
-  .prose li { margin-bottom: 0.6em; padding-left: 0.4em; }
-  .prose ul li::marker { color: var(--accent); }
-  .prose ol li::marker {
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-weight: 700;
-  }
-
-  .prose strong { font-weight: 600; color: var(--text); }
-  .prose em { font-style: italic; color: var(--accent); }
-
-  /* Callout */
-  .callout {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 22px 26px;
-    margin: 2em 0;
-    font-size: 15px;
-    line-height: 1.65;
-    color: var(--text);
-  }
-  .callout-label {
-    font-family: var(--font-mono);
-    font-size: 11px; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--accent);
-    margin-bottom: 10px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .callout p:last-child { margin-bottom: 0; }
-
-  /* Divider */
-  .divider {
-    text-align: center;
-    margin: 3em 0;
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 14px;
-    letter-spacing: 12px;
-    opacity: 0.6;
-  }
-
-  /* Pull quote */
-  .pull-quote {
-    margin: 3.5em 0;
-    padding: 32px 0;
-    text-align: center;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    font-size: clamp(22px, 3vw, 30px);
-    font-weight: 300;
-    line-height: 1.35;
-    letter-spacing: -0.3px;
-    color: var(--text);
-    font-style: italic;
-    position: relative;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .pull-quote.is-visible { opacity: 1; transform: translateY(0); }
-  .pull-quote em { color: var(--accent); font-style: italic; }
-  .pull-quote::before,
-  .pull-quote::after {
-    content: "«";
-    position: absolute;
-    font-size: 56px;
-    line-height: 1;
-    color: var(--accent);
-    opacity: 0.35;
-    font-family: Georgia, serif;
-  }
-  .pull-quote::before { top: 8px; left: -8px; }
-  .pull-quote::after  { content: "»"; bottom: -8px; right: -8px; }
-  .pull-quote .pull-author {
-    display: block;
-    margin-top: 18px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-style: normal;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  /* Tabella dei quattro sensi */
-  .quattro-sensi {
-    width: 100%;
-    margin: 2em 0;
-    border-collapse: collapse;
-    font-size: 15px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-  .quattro-sensi th {
-    text-align: left;
-    padding: 14px 20px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-  }
-  .quattro-sensi td {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border-soft);
-    color: var(--text);
-    vertical-align: top;
-    font-size: 14px;
-  }
-  .quattro-sensi tr:last-child td { border-bottom: none; }
-  .quattro-sensi td:first-child {
-    font-family: var(--font-mono);
-    color: var(--accent);
-    font-weight: 700;
-    width: 30%;
-    font-size: 12px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
-  .quattro-sensi td:nth-child(2) {
-    color: var(--text-muted);
-    font-size: 13px;
-    font-style: italic;
-  }
-
-  /* Note */
-  .prose sup a {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    padding: 1px 6px;
-    border: 1px solid var(--accent);
-    border-radius: 3px;
-    text-decoration: none;
-    margin-left: 2px;
-  }
-  .prose sup a:hover { background: var(--accent-soft); }
-
-  /* ============ MICRO-ANIMAZIONI SCROLL ============ */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
-  }
-  .reveal.is-visible { opacity: 1; transform: translateY(0); }
-
-  .stagger-list li {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .stagger-list.is-visible li { opacity: 1; transform: translateY(0); }
-  .stagger-list.is-visible li:nth-child(1) { transition-delay: 0.05s; }
-  .stagger-list.is-visible li:nth-child(2) { transition-delay: 0.15s; }
-  .stagger-list.is-visible li:nth-child(3) { transition-delay: 0.25s; }
-  .stagger-list.is-visible li:nth-child(4) { transition-delay: 0.35s; }
-  .stagger-list.is-visible li:nth-child(5) { transition-delay: 0.45s; }
-
-  /* ============ FOOTER ARTICOLO ============ */
-  .article-footer {
-    margin-top: 60px;
-    padding-top: 32px;
-    border-top: 1px solid var(--border);
-  }
-  .article-tags {
-    display: flex; flex-wrap: wrap; gap: 8px;
-  }
-  .article-tags a {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    padding: 6px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    transition: all 0.2s;
-  }
-  .article-tags a:hover { color: var(--accent); border-color: var(--accent); }
-
-  /* ============ DECODIFICATORE ============ */
-  .decoder {
-    margin-top: 60px;
-    padding: 40px 36px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--radius);
-    position: relative;
-    overflow: hidden;
-  }
-  .decoder::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 0% 0%, var(--accent-soft), transparent 60%),
-      radial-gradient(ellipse at 100% 100%, rgba(212, 175, 55, 0.05), transparent 60%);
-    pointer-events: none;
-  }
-  .decoder-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    position: relative;
-  }
-  .decoder-title {
-    font-family: var(--font-body);
-    font-size: clamp(22px, 3vw, 28px);
-    font-weight: 500;
-    letter-spacing: -0.4px;
-    line-height: 1.25;
-    color: var(--text);
-    margin-bottom: 6px;
-    position: relative;
-    transition: opacity 0.4s ease, transform 0.4s ease;
-  }
-  .decoder-author {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 1px;
-    color: var(--text-dim);
-    margin-bottom: 28px;
-    position: relative;
-    transition: opacity 0.4s ease;
-  }
-  .decoder-levels {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 28px;
-    position: relative;
-  }
-  .decoder-level {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    transition: opacity 0.4s ease, border-color 0.3s;
-  }
-  .decoder-level:hover { border-color: var(--accent); }
-  .decoder-level-tag {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .decoder-level-tag::before {
-    content: "";
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-  .decoder-level--allegoric .decoder-level-tag::before {
-    background: var(--text-muted);
-  }
-  .decoder-level-text {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--text);
-  }
-  .decoder-level--allegoric .decoder-level-text {
-    color: var(--text-muted);
-    font-style: italic;
-  }
-  .decoder-title.is-changing,
-  .decoder-author.is-changing,
-  .decoder-levels.is-changing {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  .decoder-btn {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 11px 22px;
-    border-radius: var(--radius);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.5px;
-    transition: all 0.2s;
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .decoder-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-1px);
-  }
-  .decoder-btn svg {
-    width: 14px; height: 14px;
-    transition: transform 0.4s ease;
-  }
-  .decoder-btn:hover svg { transform: rotate(180deg); }
-  .decoder-counter {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--text-dim);
-    margin-left: 16px;
-    position: relative;
-  }
-  .decoder-btn-row {
-    display: flex;
-    align-items: center;
-    position: relative;
-  }
-
-  /* Continua a leggere */
-  .next-article {
-    margin-top: 80px;
-    padding: 40px 0;
-    border-top: 1px solid var(--border);
-  }
-  .next-label {
-    font-family: var(--font-mono);
-    font-size: 11px; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--text-muted);
-    margin-bottom: 16px;
-  }
-  .next-card {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 24px;
-    padding: 28px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: all 0.25s;
-  }
-  .next-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-  .next-card h3 {
-    font-size: 20px; font-weight: 500;
-    color: var(--text); margin-bottom: 6px;
-    letter-spacing: -0.3px;
-  }
-  .next-card p { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
-  .next-arrow {
-    color: var(--accent);
-    font-size: 26px;
-    flex-shrink: 0;
-    transition: transform 0.2s;
-  }
-  .next-card:hover .next-arrow { transform: translateX(6px); }
-
-  /* ============ FOOTER ============ */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 30px 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .footer-inner {
-    display: flex; flex-wrap: wrap;
-    justify-content: space-between; align-items: center;
-    gap: 20px;
-  }
-  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-  .footer-links a:hover { color: var(--accent); }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 900px) {
-    .article-layout { grid-template-columns: 1fr; gap: 40px; }
-    .article-toc { display: none; }
-    .prose { max-width: 100%; }
-  }
-  @media (max-width: 640px) {
-    .header-inner { justify-content: center; text-align: center; }
-    nav ul { gap: 14px; flex-wrap: wrap; justify-content: center; }
-    .article { padding: 24px 0 60px; }
-    .article-cover { margin-bottom: 40px; }
-    .prose { font-size: 16px; line-height: 1.75; }
-    .prose h2 { font-size: 22px; flex-direction: column; gap: 4px; }
-    .prose blockquote { font-size: 17px; padding-left: 20px; }
-    .pull-quote { font-size: 20px; }
-    .next-card { flex-direction: column; align-items: flex-start; }
-    .footer-inner { justify-content: center; text-align: center; }
-    .decoder { padding: 28px 22px; }
-    .decoder-levels { grid-template-columns: 1fr; }
-    .quattro-sensi td:first-child { width: 40%; font-size: 11px; }
-    .quattro-sensi td, .quattro-sensi th { padding: 12px 14px; }
-    .decoder-btn-row { flex-wrap: wrap; gap: 12px; }
-    .decoder-counter { margin-left: 0; }
-  }
-
-  /* Riduzione movimento */
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-    .reveal, .stagger-list li, .pull-quote { opacity: 1; transform: none; }
-  }
-</style>
-</head>
-<body>
-
-<div class="reading-progress" id="readingProgress"></div>
-
-<!-- Header -->
-<header>
-  <div class="container header-inner">
-    <a href="../index.html" class="logo"><span class="num"></span> Echi di Sofia</a>
-    <div class="header-actions">
-      <button class="btn-ghost">
-        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-        </svg>
-        Cerca
-      </button>
-      <button class="btn-ghost">IT</button>
-    </div>
-  </div>
-</header>
-
-<article class="article container">
-
-  <nav class="breadcrumb" aria-label="Percorso">
-    <a href="../index.html">Home</a>
-    <span class="sep">/</span>
-    <a href="#">Estetica</a>
-    <span class="sep">/</span>
-    <span class="current">L'arte di dire altro</span>
-  </nav>
-
-  <div class="article-meta">
-    <span class="article-cat">Estetica</span>
-    <span class="dot">·</span>
-    <span>11 min di lettura</span>
-    <span class="dot">·</span>
-    <time datetime="2025-12-01">1 dicembre 2025</time>
-  </div>
-
-  <h1 class="article-title">L'arte di <em>dire altro</em></h1>
-
-  <p class="article-deck">Dalla caverna di Platone alla Fattoria degli animali, l'allegoria è il modo in cui la filosofia e la letteratura dicono la verità senza dirla. Una mappa per orientarsi.</p>
-
-  <div class="article-author">
-    <div class="author-avatar">E</div>
-    <div>
-      <div class="author-name">Echi di Sofia</div>
-      <div class="author-role">Estetica e retorica</div>
-    </div>
-  </div>
-
-  <!-- Cover animata: libro + simboli che salgono -->
-  <div class="article-cover">
-    <svg viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <radialGradient id="algGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#d4af37" stop-opacity="0.18"/>
-          <stop offset="100%" stop-color="#141414" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="algBg" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#1c1c1c"/>
-          <stop offset="100%" stop-color="#0f0f0f"/>
-        </linearGradient>
-        <linearGradient id="pageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#d4af37" stop-opacity="0.6"/>
-          <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-
-      <rect width="960" height="400" fill="url(#algBg)"/>
-
-      <!-- Alone centrale -->
-      <circle class="cv-glow" cx="480" cy="200" r="220" fill="url(#algGlow)"/>
-
-      <!-- Il libro aperto in basso (pagine = linee di testo) -->
-      <g>
-        <!-- Pagina sinistra -->
-        <path d="M 200 360 L 480 350 L 480 400 L 200 400 Z" fill="#1c1c1c" opacity="0.6"/>
-        <!-- Pagina destra -->
-        <path d="M 760 360 L 480 350 L 480 400 L 760 400 Z" fill="#1c1c1c" opacity="0.6"/>
-
-        <!-- Linee di testo (pulsano) -->
-        <g stroke="#d4af37" stroke-width="0.8" opacity="0.4">
-          <line class="cv-page-line-1" x1="230" y1="372" x2="460" y2="366"/>
-          <line class="cv-page-line-2" x1="230" y1="380" x2="460" y2="374"/>
-          <line class="cv-page-line-3" x1="230" y1="388" x2="460" y2="382"/>
-          <line class="cv-page-line-4" x1="230" y1="396" x2="460" y2="390"/>
-          <line class="cv-page-line-1" x1="500" y1="366" x2="730" y2="372"/>
-          <line class="cv-page-line-2" x1="500" y1="374" x2="730" y2="380"/>
-          <line class="cv-page-line-3" x1="500" y1="382" x2="730" y2="388"/>
-          <line class="cv-page-line-4" x1="500" y1="390" x2="730" y2="396"/>
-        </g>
-
-        <!-- Costola del libro -->
-        <line x1="480" y1="350" x2="480" y2="400" stroke="#d4af37" stroke-width="0.6" opacity="0.5"/>
-      </g>
-
-      <!-- Scie luminose che salgono dal libro ai simboli -->
-      <g stroke="#d4af37" stroke-width="1" fill="none" stroke-linecap="round">
-        <path class="cv-trail-1" d="M 320 360 Q 310 280 320 220" pathLength="100" stroke-dasharray="60 40" opacity="0"/>
-        <path class="cv-trail-2" d="M 480 350 Q 480 250 480 180" pathLength="100" stroke-dasharray="60 40" opacity="0"/>
-        <path class="cv-trail-3" d="M 640 360 Q 650 280 640 220" pathLength="100" stroke-dasharray="60 40" opacity="0"/>
-      </g>
-
-      <!-- Simboli che fluttuano: il significato allegorico -->
-      <g stroke="#d4af37" fill="none" stroke-width="1.3">
-        <!-- Simbolo 1: cerchio (sinistra, alto) -->
-        <g class="cv-sym-1">
-          <circle cx="320" cy="180" r="18"/>
-          <circle cx="320" cy="180" r="6" fill="#d4af37" opacity="0.4"/>
-        </g>
-
-        <!-- Simbolo 2: triangolo (centro, più in alto) -->
-        <g class="cv-sym-2">
-          <polygon points="480,115 502,155 458,155"/>
-        </g>
-
-        <!-- Simbolo 3: stella a 5 punte (destra, alto) -->
-        <g class="cv-sym-3">
-          <polygon points="640,160 648,184 673,184 653,199 660,223 640,208 620,223 627,199 607,184 632,184"/>
-        </g>
-
-        <!-- Simbolo 4: chiave stilizzata (sinistra, medio) -->
-        <g class="cv-sym-4" stroke-width="1">
-          <circle cx="380" cy="240" r="7"/>
-          <line x1="387" y1="240" x2="405" y2="240"/>
-          <line x1="400" y1="240" x2="400" y2="246"/>
-          <line x1="405" y1="240" x2="405" y2="247"/>
-        </g>
-
-        <!-- Simbolo 5: occhio stilizzato (destra, medio) -->
-        <g class="cv-sym-5" stroke-width="1">
-          <path d="M 570 240 Q 580 230 590 240 Q 580 250 570 240 Z"/>
-          <circle cx="580" cy="240" r="2.5" fill="#d4af37" opacity="0.6"/>
-        </g>
-      </g>
-
-      <!-- Punti decorativi (polvere di stelle) -->
-      <g fill="#d4af37" opacity="0.4">
-        <circle cx="260" cy="120" r="1"/>
-        <circle cx="700" cy="140" r="1"/>
-        <circle cx="420" cy="90" r="1"/>
-        <circle cx="560" cy="100" r="1"/>
-        <circle cx="180" cy="200" r="1"/>
-        <circle cx="780" cy="260" r="1"/>
-        <circle cx="340" cy="300" r="1"/>
-        <circle cx="620" cy="310" r="1"/>
-      </g>
-
-      <!-- Orizzonte in basso -->
-      <path d="M 0 395 Q 240 390 480 393 Q 720 396 960 392" fill="none" stroke="#d4af37" stroke-width="0.4" opacity="0.2"/>
-    </svg>
-  </div>
-
-  <!-- Layout con ToC -->
-  <div class="article-layout">
-
-    <aside class="article-toc" aria-label="Indice dell'articolo">
-      <div class="toc-label">In questo articolo</div>
-      <ul>
-        <li><a href="#definizione" class="toc-link">Che cos'è l'allegoria</a></li>
-        <li><a href="#simbolo" class="toc-link">Allegoria e simbolo</a></li>
-        <li><a href="#platone" class="toc-link">L'allegoria di Platone</a></li>
-        <li><a href="#quattro-sensi" class="toc-link">I quattro sensi</a></li>
-        <li><a href="#arma" class="toc-link">L'allegoria come arma</a></li>
-        <li><a href="#riabilitazione" class="toc-link">La riabilitazione moderna</a></li>
-        <li><a href="#oggi" class="toc-link">Perché conta oggi</a></li>
-      </ul>
-    </aside>
-
-    <div class="prose" id="articleBody">
-
-      <p>C'è un'esperienza che tutti abbiamo fatto, almeno una volta da bambini: ascoltare una favola e capire, prima ancora di saperlo dire, che "dietro" c'era qualcosa. Il lupo e l'agnello non erano davvero un lupo e un agnello: erano il potente e il debole. La volpe e il corvo non erano davvero una volpe e un corvo: erano l'astuzia e la vanità. Nessuno ci aveva spiegato la regola, eppure la applicavamo con naturalezza. Stavamo leggendo un'allegoria.</p>
-
-      <p>L'allegoria è una delle forme più antiche e più potenti del pensiero umano, e anche una delle più fraintese. La si confonde spesso con il simbolo, con la metafora, con la morale. La si considera una figura retorica minore, un ornamento per bambini o per predicatori. Nulla di più sbagliato. L'allegoria è una struttura del significato, un modo di organizzare il rapporto tra le parole e le cose, e la sua storia attraversa Platone, il Medioevo, il Romanticismo, il Novecento. Capirla significa capire come funziona una parte consistente della letteratura, dell'arte e della filosofia occidentali.</p>
-
-      <h2 id="definizione"><span class="h2-num">01</span>Che cos'è l'allegoria</h2>
-
-      <p>La parola viene dal greco <em>allos</em> ("altro") e <em>agoreuein</em> ("parlare in pubblico", nell'agorà). Letteralmente: <strong>parlare d'altro in pubblico</strong>. L'allegoria è un discorso che, alla lettera, dice una cosa, ma intende un'altra. Non una parola per un'altra (quella è la metafora), ma un <em>intero discorso</em> per un altro discorso: una narrazione che, letta sul piano letterale, ne nasconde una seconda, sul piano del significato.</p>
-
-      <p>Prendiamo l'esempio più celebre della filosofia occidentale. Nel libro VII della <em>Repubblica</em>, Platone racconta di prigionieri incatenati in una caverna, che vedono solo ombre proiettate su una parete e le scambiano per la realtà. Uno di loro si libera, sale, vede il mondo vero, e poi torna — ma non viene creduto. Sul piano letterale, è un racconto straniante, quasi fantascientifico. Sul piano allegorico, è una teoria della conoscenza: le catene sono i sensi, le ombre sono le apparenze, il fuoco è il mondo sensibile, la salita è l'educazione filosofica, il sole è l'Idea del Bene.</p>
-
-      <p>Ogni allegoria ha dunque una struttura a <strong>due livelli</strong>: un <em>senso letterale</em> (ciò che il testo dice) e un <em>senso allegorico</em> (ciò che il testo intende). Per funzionare, i due livelli devono essere collegati da una <strong>chiave</strong>: una convenzione, un codice, un contesto che permetta la decodifica. Senza chiave, l'allegoria resta una storia strana o incomprensibile. Con la chiave, si apre come una scatola cinese.</p>
-
-      <div class="callout">
-        <div class="callout-label">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
-          </svg>
-          Da ricordare
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'arte di dire altro — Echi di Sofia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+      /* ============ BASE ============ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #141414;
+        --bg-elevated: #1c1c1c;
+        --bg-soft: #222222;
+        --border: #2e2e2e;
+        --border-soft: #242424;
+        --text: #e6e6e6;
+        --text-muted: #8a8a8a;
+        --text-dim: #6a6a6a;
+        --accent: #d4af37;
+        --accent-soft: rgba(212, 175, 55, 0.12);
+        --radius: 6px;
+        --font-mono: 'JetBrains Mono', monospace;
+        --font-body: 'Inter', system-ui, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      ::selection {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ============ READING PROGRESS ============ */
+      .reading-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), #f0d060);
+        z-index: 100;
+        transition: width 0.05s linear;
+        box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+      }
+
+      /* ============ HEADER ============ */
+      header {
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        background: rgba(20, 20, 20, 0.92);
+        backdrop-filter: blur(8px);
+        z-index: 50;
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 0;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        color: var(--text);
+      }
+
+      .logo .num {
+        color: var(--accent);
+      }
+
+      nav ul {
+        display: flex;
+        gap: 22px;
+        list-style: none;
+        font-family: var(--font-mono);
+        font-size: 13px;
+      }
+
+      nav a {
+        color: var(--text-muted);
+        transition: color 0.2s;
+      }
+
+      nav a:hover,
+      nav a.is-active {
+        color: var(--accent);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+      }
+
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 6px 12px;
+        border-radius: var(--radius);
+        transition: all 0.2s;
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .icon {
+        width: 24px;
+        height: 24px;
+        stroke-width: 1.75;
+        flex-shrink: 0;
+        display: block;
+      }
+
+      .icon-sm {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2;
+      }
+
+      /* ============ ARTICLE ============ */
+      .article {
+        padding: 40px 0 80px;
+      }
+
+      .breadcrumb {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-dim);
+        margin-bottom: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .breadcrumb a {
+        color: var(--text-muted);
+        transition: color 0.2s;
+      }
+
+      .breadcrumb a:hover {
+        color: var(--accent);
+      }
+
+      .breadcrumb .sep {
+        color: var(--border);
+      }
+
+      .breadcrumb .current {
+        color: var(--text);
+      }
+
+      .article-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+        letter-spacing: 0.5px;
+        margin-bottom: 20px;
+      }
+
+      .article-cat {
+        color: var(--accent);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+      }
+
+      .article-meta .dot {
+        color: var(--border);
+      }
+
+      .article-title {
+        font-weight: 300;
+        font-size: clamp(30px, 5vw, 48px);
+        line-height: 1.15;
+        letter-spacing: -1px;
+        margin-bottom: 24px;
+        max-width: 800px;
+      }
+
+      .article-title em {
+        font-style: italic;
+        color: var(--accent);
+        font-weight: 400;
+      }
+
+      .article-deck {
+        font-size: 19px;
+        line-height: 1.55;
+        color: var(--text-muted);
+        max-width: 680px;
+        margin-bottom: 32px;
+        font-weight: 300;
+      }
+
+      .article-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 40px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .author-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent) 0%, #b8942c 100%);
+        color: #141414;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 18px;
+      }
+
+      .author-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 2px;
+      }
+
+      .author-role {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-dim);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      /* ============ COVER ANIMATA (libro + simboli) ============ */
+      .article-cover {
+        width: 100%;
+        aspect-ratio: 960 / 400;
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        margin-bottom: 60px;
+        background: var(--bg-elevated);
+        position: relative;
+      }
+
+      .article-cover svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      @keyframes floatUp {
+
+        0%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.7;
+        }
+
+        50% {
+          transform: translateY(-8px);
+          opacity: 1;
+        }
+      }
+
+      @keyframes floatUpSmall {
+
+        0%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.5;
+        }
+
+        50% {
+          transform: translateY(-5px);
+          opacity: 0.85;
+        }
+      }
+
+      @keyframes pageBreathe {
+
+        0%,
+        100% {
+          opacity: 0.55;
+        }
+
+        50% {
+          opacity: 0.9;
+        }
+      }
+
+      @keyframes trailGrow {
+        0% {
+          stroke-dashoffset: 40;
+          opacity: 0;
+        }
+
+        50% {
+          opacity: 0.6;
+        }
+
+        100% {
+          stroke-dashoffset: 0;
+          opacity: 0;
+        }
+      }
+
+      @keyframes glowPulse {
+
+        0%,
+        100% {
+          opacity: 0.25;
+          transform: scale(1);
+        }
+
+        50% {
+          opacity: 0.5;
+          transform: scale(1.05);
+        }
+      }
+
+      .cv-sym-1 {
+        animation: floatUp 5s ease-in-out infinite;
+        transform-origin: 320px 180px;
+      }
+
+      .cv-sym-2 {
+        animation: floatUp 6s ease-in-out infinite 0.8s;
+        transform-origin: 480px 140px;
+      }
+
+      .cv-sym-3 {
+        animation: floatUp 5.5s ease-in-out infinite 1.6s;
+        transform-origin: 640px 180px;
+      }
+
+      .cv-sym-4 {
+        animation: floatUpSmall 4.5s ease-in-out infinite 0.4s;
+        transform-origin: 380px 240px;
+      }
+
+      .cv-sym-5 {
+        animation: floatUpSmall 5s ease-in-out infinite 2s;
+        transform-origin: 580px 240px;
+      }
+
+      .cv-page-line-1 {
+        animation: pageBreathe 4s ease-in-out infinite;
+      }
+
+      .cv-page-line-2 {
+        animation: pageBreathe 4s ease-in-out infinite 0.5s;
+      }
+
+      .cv-page-line-3 {
+        animation: pageBreathe 4s ease-in-out infinite 1s;
+      }
+
+      .cv-page-line-4 {
+        animation: pageBreathe 4s ease-in-out infinite 1.5s;
+      }
+
+      .cv-trail-1 {
+        animation: trailGrow 4s ease-in-out infinite;
+      }
+
+      .cv-trail-2 {
+        animation: trailGrow 4s ease-in-out infinite 1.3s;
+      }
+
+      .cv-trail-3 {
+        animation: trailGrow 4s ease-in-out infinite 2.6s;
+      }
+
+      .cv-glow {
+        animation: glowPulse 6s ease-in-out infinite;
+        transform-origin: 480px 200px;
+      }
+
+      /* ============ LAYOUT ============ */
+      .article-layout {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 60px;
+        align-items: start;
+      }
+
+      .article-toc {
+        position: sticky;
+        top: 100px;
+        align-self: start;
+      }
+
+      .toc-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .article-toc ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .article-toc a {
+        display: block;
+        font-size: 13px;
+        color: var(--text-muted);
+        padding: 6px 0 6px 12px;
+        border-left: 2px solid transparent;
+        transition: all 0.2s;
+        line-height: 1.4;
+      }
+
+      .article-toc a:hover {
+        color: var(--text);
+      }
+
+      .article-toc a.is-active {
+        color: var(--accent);
+        border-left-color: var(--accent);
+        background: linear-gradient(90deg, var(--accent-soft), transparent 60%);
+      }
+
+      /* ============ PROSE ============ */
+      .prose {
+        max-width: 680px;
+        font-size: 17px;
+        line-height: 1.8;
+        color: var(--text);
+      }
+
+      .prose p {
+        margin-bottom: 1.5em;
+      }
+
+      .prose>p:first-of-type::first-letter {
+        float: left;
+        font-family: var(--font-mono);
+        font-size: 4.4em;
+        line-height: 0.85;
+        margin: 0.08em 0.14em 0 0;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .prose h2 {
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1.25;
+        letter-spacing: -0.5px;
+        margin: 2.5em 0 1em;
+        padding-top: 0.5em;
+        border-top: 1px solid var(--border);
+        color: var(--text);
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+      }
+
+      .prose h2 .h2-num {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        flex-shrink: 0;
+      }
+
+      .prose h3 {
+        font-size: 19px;
+        font-weight: 600;
+        margin: 2em 0 0.8em;
+        color: var(--text);
+      }
+
+      .prose a {
+        color: var(--accent);
+        border-bottom: 1px solid var(--accent-soft);
+        transition: border-color 0.2s;
+      }
+
+      .prose a:hover {
+        border-bottom-color: var(--accent);
+      }
+
+      .prose blockquote {
+        margin: 2em 0;
+        padding: 4px 0 4px 26px;
+        border-left: 3px solid var(--accent);
+        font-size: 19px;
+        font-style: italic;
+        line-height: 1.65;
+        color: var(--text);
+        position: relative;
+        transition: border-color 0.3s;
+      }
+
+      .prose blockquote:hover {
+        border-left-color: #f0d060;
+      }
+
+      .prose blockquote .quote-author {
+        display: block;
+        margin-top: 14px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-style: normal;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .prose ul,
+      .prose ol {
+        margin: 0 0 1.5em;
+        padding-left: 1.4em;
+      }
+
+      .prose li {
+        margin-bottom: 0.6em;
+        padding-left: 0.4em;
+      }
+
+      .prose ul li::marker {
+        color: var(--accent);
+      }
+
+      .prose ol li::marker {
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-weight: 700;
+      }
+
+      .prose strong {
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .prose em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      /* Callout */
+      .callout {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: var(--radius);
+        padding: 22px 26px;
+        margin: 2em 0;
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--text);
+      }
+
+      .callout-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .callout p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Divider */
+      .divider {
+        text-align: center;
+        margin: 3em 0;
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 12px;
+        opacity: 0.6;
+      }
+
+      /* Pull quote */
+      .pull-quote {
+        margin: 3.5em 0;
+        padding: 32px 0;
+        text-align: center;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        font-size: clamp(22px, 3vw, 30px);
+        font-weight: 300;
+        line-height: 1.35;
+        letter-spacing: -0.3px;
+        color: var(--text);
+        font-style: italic;
+        position: relative;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .pull-quote.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .pull-quote em {
+        color: var(--accent);
+        font-style: italic;
+      }
+
+      .pull-quote::before,
+      .pull-quote::after {
+        content: "«";
+        position: absolute;
+        font-size: 56px;
+        line-height: 1;
+        color: var(--accent);
+        opacity: 0.35;
+        font-family: Georgia, serif;
+      }
+
+      .pull-quote::before {
+        top: 8px;
+        left: -8px;
+      }
+
+      .pull-quote::after {
+        content: "»";
+        bottom: -8px;
+        right: -8px;
+      }
+
+      .pull-quote .pull-author {
+        display: block;
+        margin-top: 18px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-style: normal;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      /* Tabella dei quattro sensi */
+      .quattro-sensi {
+        width: 100%;
+        margin: 2em 0;
+        border-collapse: collapse;
+        font-size: 15px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .quattro-sensi th {
+        text-align: left;
+        padding: 14px 20px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .quattro-sensi td {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border-soft);
+        color: var(--text);
+        vertical-align: top;
+        font-size: 14px;
+      }
+
+      .quattro-sensi tr:last-child td {
+        border-bottom: none;
+      }
+
+      .quattro-sensi td:first-child {
+        font-family: var(--font-mono);
+        color: var(--accent);
+        font-weight: 700;
+        width: 30%;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .quattro-sensi td:nth-child(2) {
+        color: var(--text-muted);
+        font-size: 13px;
+        font-style: italic;
+      }
+
+      /* Note */
+      .prose sup a {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 1px 6px;
+        border: 1px solid var(--accent);
+        border-radius: 3px;
+        text-decoration: none;
+        margin-left: 2px;
+      }
+
+      .prose sup a:hover {
+        background: var(--accent-soft);
+      }
+
+      /* ============ MICRO-ANIMAZIONI SCROLL ============ */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .stagger-list li {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .stagger-list.is-visible li {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .stagger-list.is-visible li:nth-child(1) {
+        transition-delay: 0.05s;
+      }
+
+      .stagger-list.is-visible li:nth-child(2) {
+        transition-delay: 0.15s;
+      }
+
+      .stagger-list.is-visible li:nth-child(3) {
+        transition-delay: 0.25s;
+      }
+
+      .stagger-list.is-visible li:nth-child(4) {
+        transition-delay: 0.35s;
+      }
+
+      .stagger-list.is-visible li:nth-child(5) {
+        transition-delay: 0.45s;
+      }
+
+      /* ============ FOOTER ARTICOLO ============ */
+      .article-footer {
+        margin-top: 60px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+      }
+
+      .article-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .article-tags a {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        transition: all 0.2s;
+      }
+
+      .article-tags a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* ============ DECODIFICATORE ============ */
+      .decoder {
+        margin-top: 60px;
+        padding: 40px 36px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: var(--radius);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .decoder::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse at 0% 0%, var(--accent-soft), transparent 60%),
+          radial-gradient(ellipse at 100% 100%, rgba(212, 175, 55, 0.05), transparent 60%);
+        pointer-events: none;
+      }
+
+      .decoder-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+      }
+
+      .decoder-title {
+        font-family: var(--font-body);
+        font-size: clamp(22px, 3vw, 28px);
+        font-weight: 500;
+        letter-spacing: -0.4px;
+        line-height: 1.25;
+        color: var(--text);
+        margin-bottom: 6px;
+        position: relative;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .decoder-author {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 1px;
+        color: var(--text-dim);
+        margin-bottom: 28px;
+        position: relative;
+        transition: opacity 0.4s ease;
+      }
+
+      .decoder-levels {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 28px;
+        position: relative;
+      }
+
+      .decoder-level {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        transition: opacity 0.4s ease, border-color 0.3s;
+      }
+
+      .decoder-level:hover {
+        border-color: var(--accent);
+      }
+
+      .decoder-level-tag {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .decoder-level-tag::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .decoder-level--allegoric .decoder-level-tag::before {
+        background: var(--text-muted);
+      }
+
+      .decoder-level-text {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--text);
+      }
+
+      .decoder-level--allegoric .decoder-level-text {
+        color: var(--text-muted);
+        font-style: italic;
+      }
+
+      .decoder-title.is-changing,
+      .decoder-author.is-changing,
+      .decoder-levels.is-changing {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      .decoder-btn {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 11px 22px;
+        border-radius: var(--radius);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        transition: all 0.2s;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .decoder-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .decoder-btn svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.4s ease;
+      }
+
+      .decoder-btn:hover svg {
+        transform: rotate(180deg);
+      }
+
+      .decoder-counter {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: var(--text-dim);
+        margin-left: 16px;
+        position: relative;
+      }
+
+      .decoder-btn-row {
+        display: flex;
+        align-items: center;
+        position: relative;
+      }
+
+      /* Continua a leggere */
+      .next-article {
+        margin-top: 80px;
+        padding: 40px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .next-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+
+      .next-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 28px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        transition: all 0.25s;
+      }
+
+      .next-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .next-card h3 {
+        font-size: 20px;
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 6px;
+        letter-spacing: -0.3px;
+      }
+
+      .next-card p {
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      .next-arrow {
+        color: var(--accent);
+        font-size: 26px;
+        flex-shrink: 0;
+        transition: transform 0.2s;
+      }
+
+      .next-card:hover .next-arrow {
+        transform: translateX(6px);
+      }
+
+      /* ============ FOOTER ============ */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 30px 0;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      /* ============ RESPONSIVE ============ */
+      @media (max-width: 900px) {
+        .article-layout {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .article-toc {
+          display: none;
+        }
+
+        .prose {
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .header-inner {
+          justify-content: center;
+          text-align: center;
+        }
+
+        nav ul {
+          gap: 14px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .article {
+          padding: 24px 0 60px;
+        }
+
+        .article-cover {
+          margin-bottom: 40px;
+        }
+
+        .prose {
+          font-size: 16px;
+          line-height: 1.75;
+        }
+
+        .prose h2 {
+          font-size: 22px;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .prose blockquote {
+          font-size: 17px;
+          padding-left: 20px;
+        }
+
+        .pull-quote {
+          font-size: 20px;
+        }
+
+        .next-card {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .footer-inner {
+          justify-content: center;
+          text-align: center;
+        }
+
+        .decoder {
+          padding: 28px 22px;
+        }
+
+        .decoder-levels {
+          grid-template-columns: 1fr;
+        }
+
+        .quattro-sensi td:first-child {
+          width: 40%;
+          font-size: 11px;
+        }
+
+        .quattro-sensi td,
+        .quattro-sensi th {
+          padding: 12px 14px;
+        }
+
+        .decoder-btn-row {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .decoder-counter {
+          margin-left: 0;
+        }
+      }
+
+      /* Riduzione movimento */
+      @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .reveal,
+        .stagger-list li,
+        .pull-quote {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- Header -->
+    <header>
+      <div class="container header-inner">
+        <a href="../index.html" class="logo"><span class="num"></span> Echi di Sofia</a>
+        <div class="header-actions">
+          <button class="btn-ghost">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            Cerca
+          </button>
+          <button class="btn-ghost">IT</button>
         </div>
-        <p>L'allegoria non è una "bugia": è un modo di dire la verità <strong>per figure</strong>. Il suo senso letterale non è falso, è <em>strumentale</em>. Le ombre della caverna esistono davvero, nel racconto: ma il loro significato non è quello che i prigionieri credono. Così l'allegoria funziona come un <em>velo</em>: copre e rivela allo stesso tempo.</p>
+      </div>
+    </header>
+
+    <article class="article container">
+
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="../index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="#">Estetica</a>
+        <span class="sep">/</span>
+        <span class="current">L'arte di dire altro</span>
+      </nav>
+
+      <div class="article-meta">
+        <span class="article-cat">Estetica</span>
+        <span class="dot">·</span>
+        <span>11 min di lettura</span>
+        <span class="dot">·</span>
+        <time datetime="2025-12-01">1 dicembre 2025</time>
       </div>
 
-      <h2 id="simbolo"><span class="h2-num">02</span>Allegoria e simbolo</h2>
+      <h1 class="article-title">L'arte di <em>dire altro</em></h1>
 
-      <p>Qui si annida il nodo filosofico più importante. L'allegoria viene spesso confusa con il <strong>simbolo</strong>, ma i due concetti sono profondamente diversi — e la loro distinzione ha una storia tormentata, che vale la pena ripercorrere.</p>
+      <p class="article-deck">Dalla caverna di Platone alla Fattoria degli animali, l'allegoria è il modo in cui la filosofia e la letteratura dicono la verità senza dirla. Una mappa per orientarsi.</p>
 
-      <p>Il <strong>simbolo</strong> (dal greco <em>symbolon</em>, "metto insieme") è un'immagine che rimanda a una realtà più profonda, ma in modo <em>non codificato</em>, aperto, inesauribile. Il simbolo non si "decodifica": si contempla. La rosa di Dante, la croce, la bilancia della giustizia, il teschio: non rimandano a un significato univoco e traducibile, ma a una riserva di senso che eccede ogni interpretazione.</p>
-
-      <p>L'<strong>allegoria</strong>, invece, è <em>codificata</em>, convenzionale, traducibile. Il rapporto tra il livello letterale e quello allegorico è stabilito da una regola, e l'allegoria si può "tradurre" in un altro linguaggio (filosofico, politico, morale): la caverna si può spiegare in termini di teoria della conoscenza, la fattoria degli animali in termini di storia sovietica. Il simbolo non si traduce: si abita. L'allegoria si traduce: si spiega.</p>
-
-      <p>Nel cuore del Romanticismo tedesco, questa distinzione diventa una <strong>svalutazione</strong>. Goethe e i romantici considerano il simbolo superiore all'allegoria. Il simbolo è vivo, organico, immediato; l'allegoria è meccanica, artificiosa, convenzionale. Il simbolo rappresenta l'universale attraverso il particolare; l'allegoria cerca il particolare per indicare l'universale. L'allegoria è una specie di enigma da risolvere, mentre il simbolo è un'esperienza da vivere.</p>
-
-      <div class="pull-quote">
-        «L'allegoria è l'arte di dire una cosa per significarne un'altra: il che, se non è la definizione della menzogna, è almeno la definizione della <em>letteratura</em>.»
-        <span class="pull-author">— Da una riflessione di critica letteraria</span>
-      </div>
-
-      <p>Nel Novecento, però, la gerarchia si ribalta. <strong>Walter Benjamin</strong>, nel suo <em>Il dramma barocco tedesco</em> (1928), riabilita l'allegoria: per lui non è un ornamento, ma un modo di fare i conti con la morte, la caducità, la rovina. L'allegoria barocca — le rovine, i teschi, i frammenti — esprime l'esperienza della crisi meglio di qualsiasi simbolo armonico. L'allegoria è più "vera" del simbolo, perché non nasconde la frammentarietà del mondo. <strong>Paul de Man</strong> va oltre: l'allegoria è la struttura stessa del linguaggio, il suo essere sempre "altro" rispetto a ciò che sembra dire. Non esiste un senso letterale "prima" dell'allegoria: ogni linguaggio è già allegorico.</p>
-
-      <h2 id="platone"><span class="h2-num">03</span>L'allegoria di Platone</h2>
-
-      <p>Platone è il primo grande allegorista della filosofia occidentale. La caverna, il mito di Er, la biga alata del <em>Fedro</em>, il mito di Theuth nel <em>Fedro</em>: sono tutti racconti che "dicono altro". Ma perché Platone, che vuole la verità, usa l'allegoria? Perché non dice le cose direttamente?</p>
-
-      <p>La risposta è più complessa di quanto sembri, e ha almeno due livelli. Il primo è <strong>pedagogico</strong>: la verità è difficile, e il racconto la rende accessibile. Platone stesso usa l'immagine del medico che addolcisce la medicina per il bambino (<em>Repubblica</em>, II). Il mito è lo zucchero che fa passare la pillola della dottrina.</p>
-
-      <p>Ma c'è un secondo livello, più profondo e più inquietante. Per Platone, alcune verità <strong>non si possono dire in modo diretto</strong>, perché il linguaggio discorsivo (il <em>logos</em>) non basta. Il mito è un logos che si fa immagine, e che dice ciò che il logos da solo non riesce a dire. La caverna non è solo un esempio: è la struttura stessa del reale, che può essere colta solo per immagini. L'allegoria non è un trucco retorico: è un modo di conoscenza.</p>
-
-      <p>Questo ha aperto un dibattito che dura ancora oggi. Da un lato, studiosi come Schleiermacher e la scuola di Tübingen sottolineano che Platone usa il mito come strumento serio, non come ornamento. Dall'altro, Karl Popper, in <em>La società aperta e i suoi nemici</em>, legge l'allegoria platonica come pericolosamente autoritaria: la caverna giustificherebbe il dominio dei filosofi sugli altri, la superiorità di chi "sa" su chi "crede alle ombre". È un dibattito aperto, e la posta in gioco non è solo filologica: è politica.</p>
-
-      <p>Una cosa è certa: la caverna è un'allegoria <strong>filosofica</strong>, non una favola morale. Ogni elemento — le catene, il fuoco, le ombre, la salita, il sole, il ritorno — ha un significato preciso nella teoria della conoscenza di Platone. Non è un racconto "aperto" come un simbolo: è un racconto <em>codificato</em>, che va decodificato. Ed è proprio questa codificazione a renderlo così potente, e così discusso.</p>
-
-      <h2 id="quattro-sensi"><span class="h2-num">04</span>I quattro sensi</h2>
-
-      <p>L'allegoria raggiunge il suo massimo sviluppo teorico nel Medioevo cristiano. La Bibbia — e con essa tutta la realtà — viene letta su <strong>quattro livelli</strong>, i celebri "quattro sensi della scrittura". È una teoria che domina per oltre mille anni, e che ancora oggi struttura il nostro modo di leggere i testi sacri e non solo.</p>
-
-      <table class="quattro-sensi">
-        <thead>
-          <tr>
-            <th>Livello</th>
-            <th>Che cosa indica</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Letterale</td>
-            <td>Ciò che il testo dice: Gerusalemme è una città.</td>
-          </tr>
-          <tr>
-            <td>Allegorico</td>
-            <td>Ciò che bisogna credere: Gerusalemme è la Chiesa.</td>
-          </tr>
-          <tr>
-            <td>Morale</td>
-            <td>Ciò che bisogna fare: Gerusalemme è l'anima da liberare.</td>
-          </tr>
-          <tr>
-            <td>Anagogico</td>
-            <td>Ciò a cui si tende: Gerusalemme è la patria celeste.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p>Dante, nella <em>Epistola a Cangrande</em>, spiega che la sua <em>Commedia</em> va letta esattamente su questi quattro livelli: letterale (il viaggio di Dante nell'aldilà), allegorico (l'itinerario dell'anima verso Dio), morale (l'insegnamento etico), anagogico (la beatitudine celeste). L'allegoria medievale non è un gioco intellettuale: è una <strong>teoria del reale</strong>, che vede il mondo come un sistema di segni che rimandano a Dio. Il mondo è un "libro" scritto da Dio, e l'allegoria è la chiave per leggerlo.</p>
-
-      <p>Questa concezione ha conseguenze enormi. Significa che la realtà sensibile non è l'ultima parola: è un velo che rimanda a un significato più profondo. Significa che l'interpretazione è un dovere, non un lusso: chi non legge il mondo allegoricamente, lo legge male. Significa, infine, che il sapere è gerarchico: il senso letterale è il gradino più basso, quello anagogico il più alto. Il Medioevo è l'età dell'allegoria perché è l'età in cui il mondo è un enigma da decifrare.</p>
-
-      <h2 id="arma"><span class="h2-num">05</span>L'allegoria come arma</h2>
-
-      <p>Nel Novecento, l'allegoria torna in primo piano — ma per ragioni diverse. Non più metafisiche, ma <strong>politiche</strong>. Quando non si può dire la verità direttamente (per censura, per prudenza, per paura), la si dice "per figure". L'allegoria diventa uno strumento di resistenza, un modo di parlare al potere senza farsi arrestare.</p>
-
-      <p>Il caso più celebre è <strong>George Orwell</strong>, con <em>La fattoria degli animali</em> (1945). Una favola sugli animali che gestiscono una fattoria e finiscono per replicare le peggiori nefandezze dei loro padroni: sul piano letterale, è una storia per bambini; sul piano allegorico, è una critica feroce allo stalinismo e al tradimento della Rivoluzione russa. Orwell non poteva scrivere un pamphlet diretto: l'allegoria gli permette di dire tutto, e di renderlo universale. I maiali non sono solo Stalin e Trockij: sono ogni élite che tradisce la propria rivoluzione.</p>
-
-      <p>Il secondo caso è <strong>Franz Kafka</strong>, con <em>Il processo</em> (1925). Un uomo, Joseph K., è accusato di un crimine che non conosce, in un processo che non capisce, davanti a un tribunale che non vede. Sul piano letterale, è una storia assurda; sul piano allegorico, è la descrizione della burocrazia, della colpa, della condizione moderna. Ma qui l'allegoria è <em>aperta</em>: Kafka non dà la chiave. Il processo non è "la burocrazia austroungarica" o "la colpa originale": è tutte queste cose e nessuna. E proprio per questo è più potente.</p>
-
-      <p>Altri esempi si potrebbero fare: <em>Il signore delle mosche</em> di Golding (allegoria della natura umana e della civiltà), <em>Matrix</em> dei Wachowski (allegoria della caverna platonica e della società dello spettacolo), <em>1984</em> dello stesso Orwell (allegoria del totalitarismo). In tutti questi casi, l'allegoria non è un ornamento: è un <strong>mezzo di sopravvivenza</strong>. Permette di dire il vero a chi è in grado di capire, nascondendolo a chi non lo è.</p>
-
-      <div class="callout">
-        <div class="callout-label">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2v20M2 12h20"/>
-            <circle cx="12" cy="12" r="9"/>
-          </svg>
-          La tradizione esoterica
+      <div class="article-author">
+        <div class="author-avatar">E</div>
+        <div>
+          <div class="author-name">Echi di Sofia</div>
+          <div class="author-role">Estetica e retorica</div>
         </div>
-        <p>L'allegoria come strumento di comunicazione "riservata" ha una storia antichissima. I pitagorici, Platone stesso, i filosofi alessandrini, i cabalisti, i poeti stilnovisti: tutti hanno usato l'allegoria per dire cose che non potevano (o non volevano) dire a tutti. È la logica dell'<em>esoterismo</em>: la verità non si nasconde per egoismo, ma perché richiede un percorso, una preparazione, un'educazione dello sguardo. Chi non è pronto, non capirebbe — e fraintenderebbe.</p>
       </div>
 
-      <h2 id="riabilitazione"><span class="h2-num">06</span>La riabilitazione moderna</h2>
+      <!-- Cover animata: libro + simboli che salgono -->
+      <div class="article-cover">
+        <svg viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="algGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#d4af37" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#141414" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="algBg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1c1c1c" />
+              <stop offset="100%" stop-color="#0f0f0f" />
+            </linearGradient>
+            <linearGradient id="pageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#d4af37" stop-opacity="0.6" />
+              <stop offset="100%" stop-color="#d4af37" stop-opacity="0" />
+            </linearGradient>
+          </defs>
 
-      <p>Il Novecento, dopo la svalutazione romantica, riscopre l'allegoria e la riabilita come categoria centrale dell'estetica e della filosofia. Non è un caso: il secolo delle ideologie e dei totalitarismi ha bisogno di un linguaggio che dica il vero senza dirlo, che mostri la distanza tra le parole e le cose.</p>
+          <rect width="960" height="400" fill="url(#algBg)" />
 
-      <p><strong>Walter Benjamin</strong>, come si è detto, legge l'allegoria barocca come forma della modernità. <strong>Northrop Frye</strong>, in <em>Anatomia della critica</em> (1957), la inserisce tra i quattro "miti" della letteratura (commedia, tragedia, romance, allegoria). <strong>Fredric Jameson</strong>, in <em>L'inconscio politico</em> (1981), arriva a sostenere che "tutto è allegorico", perché ogni testo è attraversato da forze storiche e sociali che non dice esplicitamente. <strong>Paul de Man</strong>, infine, ne fa la struttura stessa del linguaggio: non c'è un senso letterale "prima" dell'allegoria, perché ogni linguaggio è già, per natura, un dire altro.</p>
+          <!-- Alone centrale -->
+          <circle class="cv-glow" cx="480" cy="200" r="220" fill="url(#algGlow)" />
 
-      <p>Da figura minore della retorica, l'allegoria diventa una categoria centrale. Questo spostamento ha una conseguenza filosofica importante: se tutto è allegorico, allora l'interpretazione non è mai finita. Ogni testo rimanda a un altro testo, ogni significato a un altro significato, in una catena che non ha un fondamento ultimo. È una tesi radicale, che ha diviso la filosofia del Novecento tra chi la accoglie (ermeneutica, decostruzionismo) e chi la rifiuta (realismo, fenomenologia). Ma è una tesi che, piaccia o no, ha cambiato il nostro modo di leggere.</p>
+          <!-- Il libro aperto in basso (pagine = linee di testo) -->
+          <g>
+            <!-- Pagina sinistra -->
+            <path d="M 200 360 L 480 350 L 480 400 L 200 400 Z" fill="#1c1c1c" opacity="0.6" />
+            <!-- Pagina destra -->
+            <path d="M 760 360 L 480 350 L 480 400 L 760 400 Z" fill="#1c1c1c" opacity="0.6" />
 
-      <div class="divider">· · ·</div>
+            <!-- Linee di testo (pulsano) -->
+            <g stroke="#d4af37" stroke-width="0.8" opacity="0.4">
+              <line class="cv-page-line-1" x1="230" y1="372" x2="460" y2="366" />
+              <line class="cv-page-line-2" x1="230" y1="380" x2="460" y2="374" />
+              <line class="cv-page-line-3" x1="230" y1="388" x2="460" y2="382" />
+              <line class="cv-page-line-4" x1="230" y1="396" x2="460" y2="390" />
+              <line class="cv-page-line-1" x1="500" y1="366" x2="730" y2="372" />
+              <line class="cv-page-line-2" x1="500" y1="374" x2="730" y2="380" />
+              <line class="cv-page-line-3" x1="500" y1="382" x2="730" y2="388" />
+              <line class="cv-page-line-4" x1="500" y1="390" x2="730" y2="396" />
+            </g>
 
-      <h2 id="oggi"><span class="h2-num">07</span>Perché conta oggi</h2>
+            <!-- Costola del libro -->
+            <line x1="480" y1="350" x2="480" y2="400" stroke="#d4af37" stroke-width="0.6" opacity="0.5" />
+          </g>
 
-      <p>Viviamo in un'epoca che sembra aver perso il gusto dell'allegoria. Tutto è letterale: i social media premiano la dichiarazione diretta, l'immagine esplicita, lo slogan. L'allegoria richiede tempo, competenza, un codice condiviso. E il codice, oggi, è frammentato.</p>
+          <!-- Scie luminose che salgono dal libro ai simboli -->
+          <g stroke="#d4af37" stroke-width="1" fill="none" stroke-linecap="round">
+            <path class="cv-trail-1" d="M 320 360 Q 310 280 320 220" pathLength="100" stroke-dasharray="60 40" opacity="0" />
+            <path class="cv-trail-2" d="M 480 350 Q 480 250 480 180" pathLength="100" stroke-dasharray="60 40" opacity="0" />
+            <path class="cv-trail-3" d="M 640 360 Q 650 280 640 220" pathLength="100" stroke-dasharray="60 40" opacity="0" />
+          </g>
 
-      <p>Eppure l'allegoria è ovunque, forse più di prima. I <strong>meme</strong> sono allegorie: un'immagine che dice una cosa e ne significa un'altra. Le <strong>serie TV</strong> sono allegorie (<em>Black Mirror</em>, <em>The Handmaid's Tale</em>, <em>Severance</em>). Le <strong>fake news</strong> sono allegorie involontarie: raccontano una storia che dovrebbe significare altro, ma il significato è andato perduto. Il <strong>complottismo</strong> è una forma di allegoria degenerata: tutto è segno di qualcos'altro, ma il codice è impazzito.</p>
+          <!-- Simboli che fluttuano: il significato allegorico -->
+          <g stroke="#d4af37" fill="none" stroke-width="1.3">
+            <!-- Simbolo 1: cerchio (sinistra, alto) -->
+            <g class="cv-sym-1">
+              <circle cx="320" cy="180" r="18" />
+              <circle cx="320" cy="180" r="6" fill="#d4af37" opacity="0.4" />
+            </g>
 
-      <p>Capire l'allegoria, oggi, significa capire la differenza tra <strong>ciò che un testo dice</strong> e <strong>ciò che un testo intende</strong>. Significa resistere al letteralismo, che è la malattia del nostro tempo: credere che le parole significhino solo ciò che dicono, che le immagini siano trasparenti, che i fatti parlino da soli. L'allegoria ci ricorda che il linguaggio è <em>strutturalmente</em> altro, che ogni discorso ha un livello manifesto e un livello latente, e che leggere significa sempre <strong>interpretare</strong>.</p>
+            <!-- Simbolo 2: triangolo (centro, più in alto) -->
+            <g class="cv-sym-2">
+              <polygon points="480,115 502,155 458,155" />
+            </g>
 
-      <p>In un mondo di algoritmi che generano testi e immagini, la capacità di distinguere il senso letterale dal senso allegorico diventa una competenza civile, prima ancora che filosofica. Non possiamo permetterci di essere lettori ingenui. E l'allegoria, con la sua lunga storia, ci offre gli strumenti per non esserlo.</p>
+            <!-- Simbolo 3: stella a 5 punte (destra, alto) -->
+            <g class="cv-sym-3">
+              <polygon points="640,160 648,184 673,184 653,199 660,223 640,208 620,223 627,199 607,184 632,184" />
+            </g>
 
-      <p>Alla fine, l'allegoria è l'arte di dire altro. Non è una figura minore, un ornamento o un enigma: è una delle forme più alte del pensiero umano, quella che ci permette di parlare dell'invisibile attraverso il visibile, dell'eterno attraverso il tempo, della verità attraverso la finzione. Da Platone a Orwell, da Dante a Kafka, la grande letteratura e la grande filosofia hanno sempre saputo che le parole non bastano: bisogna farle risuonare, farle rimandare, farle significare <em>oltre</em> se stesse. In un'epoca che chiede trasparenza e immediatezza, l'allegoria ci ricorda che le cose più importanti si dicono sempre <strong>per enigmi</strong>. E che forse è giusto così.</p>
+            <!-- Simbolo 4: chiave stilizzata (sinistra, medio) -->
+            <g class="cv-sym-4" stroke-width="1">
+              <circle cx="380" cy="240" r="7" />
+              <line x1="387" y1="240" x2="405" y2="240" />
+              <line x1="400" y1="240" x2="400" y2="246" />
+              <line x1="405" y1="240" x2="405" y2="247" />
+            </g>
 
-    </div>
-  </div>
+            <!-- Simbolo 5: occhio stilizzato (destra, medio) -->
+            <g class="cv-sym-5" stroke-width="1">
+              <path d="M 570 240 Q 580 230 590 240 Q 580 250 570 240 Z" />
+              <circle cx="580" cy="240" r="2.5" fill="#d4af37" opacity="0.6" />
+            </g>
+          </g>
 
-  <!-- Tag -->
-  <div class="article-footer">
-    <div class="article-tags">
-      <a href="#">#Allegoria</a>
-      <a href="#">#Estetica</a>
-      <a href="#">#Retorica</a>
-      <a href="#">#Platone</a>
-      <a href="#">#Letteratura</a>
-    </div>
-  </div>
+          <!-- Punti decorativi (polvere di stelle) -->
+          <g fill="#d4af37" opacity="0.4">
+            <circle cx="260" cy="120" r="1" />
+            <circle cx="700" cy="140" r="1" />
+            <circle cx="420" cy="90" r="1" />
+            <circle cx="560" cy="100" r="1" />
+            <circle cx="180" cy="200" r="1" />
+            <circle cx="780" cy="260" r="1" />
+            <circle cx="340" cy="300" r="1" />
+            <circle cx="620" cy="310" r="1" />
+          </g>
 
-  <!-- Decodificatore -->
-  <section class="decoder reveal" id="decoder">
-    <div class="decoder-label">
-      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2v20M2 12h20"/>
-        <circle cx="12" cy="12" r="9"/>
-      </svg>
-      Il decodificatore
-    </div>
-    <h3 class="decoder-title" id="decoderTitle">Il mito della caverna</h3>
-    <div class="decoder-author" id="decoderAuthor">Platone · Repubblica, VII</div>
-    <div class="decoder-levels" id="decoderLevels">
-      <div class="decoder-level">
-        <div class="decoder-level-tag">Senso letterale</div>
-        <div class="decoder-level-text" id="decoderLiteral">Prigionieri incatenati in una caverna scambiano ombre proiettate su una parete per la realtà. Uno si libera, esce, vede il mondo vero, torna — e non viene creduto.</div>
-      </div>
-      <div class="decoder-level decoder-level--allegoric">
-        <div class="decoder-level-tag">Senso allegorico</div>
-        <div class="decoder-level-text" id="decoderAllegoric">La condizione umana rispetto alla conoscenza: i sensi ci ingannano, la filosofia è la via d'uscita, ma chi conosce il vero è spesso rifiutato dalla comunità.</div>
-      </div>
-    </div>
-    <div class="decoder-btn-row">
-      <button class="decoder-btn" id="decoderBtn">
-        Decodifica un'altra allegoria
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
-          <path d="M21 3v5h-5"/>
+          <!-- Orizzonte in basso -->
+          <path d="M 0 395 Q 240 390 480 393 Q 720 396 960 392" fill="none" stroke="#d4af37" stroke-width="0.4" opacity="0.2" />
         </svg>
-      </button>
-      <span class="decoder-counter" id="decoderCounter">1 / 8</span>
-    </div>
-  </section>
+      </div>
 
-  <!-- Continua a leggere -->
-<section class="next-article">
-  <div class="next-label">Leggi anche</div>
-  <a href="il-mito-della-caverna.html" class="next-card">
-    <div>
-      <h3>Il mito della caverna: la filosofia come liberazione</h3>
-      <p>Prima di chiederci come conosciamo, Platone ci racconta perché spesso preferiamo non conoscere. Il mito della caverna è la premessa di ogni epistemologia.</p>
-      <span class="next-arrow">→</span>
-    </div>
-  </a>
-</section>
+      <!-- Layout con ToC -->
+      <div class="article-layout">
 
-<!-- Footer -->
-<footer>
-  <div class="container footer-inner">
-    <div>© 2025 Echi di Sofia</div>
-  </div>
-</footer>
+        <aside class="article-toc" aria-label="Indice dell'articolo">
+          <div class="toc-label">In questo articolo</div>
+          <ul>
+            <li><a href="#definizione" class="toc-link">Che cos'è l'allegoria</a></li>
+            <li><a href="#simbolo" class="toc-link">Allegoria e simbolo</a></li>
+            <li><a href="#platone" class="toc-link">L'allegoria di Platone</a></li>
+            <li><a href="#quattro-sensi" class="toc-link">I quattro sensi</a></li>
+            <li><a href="#arma" class="toc-link">L'allegoria come arma</a></li>
+            <li><a href="#riabilitazione" class="toc-link">La riabilitazione moderna</a></li>
+            <li><a href="#oggi" class="toc-link">Perché conta oggi</a></li>
+          </ul>
+        </aside>
 
-<script>
-/* =========================================
+        <div class="prose" id="articleBody">
+
+          <p>C'è un'esperienza che tutti abbiamo fatto, almeno una volta da bambini: ascoltare una favola e capire, prima ancora di saperlo dire, che "dietro" c'era qualcosa. Il lupo e l'agnello non erano davvero un lupo e un agnello: erano il potente e il debole. La volpe e il corvo non erano davvero una volpe e un corvo: erano l'astuzia e la vanità. Nessuno ci aveva spiegato la regola, eppure la applicavamo con naturalezza. Stavamo leggendo un'allegoria.</p>
+
+          <p>L'allegoria è una delle forme più antiche e più potenti del pensiero umano, e anche una delle più fraintese. La si confonde spesso con il simbolo, con la metafora, con la morale. La si considera una figura retorica minore, un ornamento per bambini o per predicatori. Nulla di più sbagliato. L'allegoria è una struttura del significato, un modo di organizzare il rapporto tra le parole e le cose, e la sua storia attraversa Platone, il Medioevo, il Romanticismo, il Novecento. Capirla significa capire come funziona una parte consistente della letteratura, dell'arte e della filosofia occidentali.</p>
+
+          <h2 id="definizione"><span class="h2-num">01</span>Che cos'è l'allegoria</h2>
+
+          <p>La parola viene dal greco <em>allos</em> ("altro") e <em>agoreuein</em> ("parlare in pubblico", nell'agorà). Letteralmente: <strong>parlare d'altro in pubblico</strong>. L'allegoria è un discorso che, alla lettera, dice una cosa, ma intende un'altra. Non una parola per un'altra (quella è la metafora), ma un <em>intero discorso</em> per un altro discorso: una narrazione che, letta sul piano letterale, ne nasconde una seconda, sul piano del significato.</p>
+
+          <p>Prendiamo l'esempio più celebre della filosofia occidentale. Nel libro VII della <em>Repubblica</em>, Platone racconta di prigionieri incatenati in una caverna, che vedono solo ombre proiettate su una parete e le scambiano per la realtà. Uno di loro si libera, sale, vede il mondo vero, e poi torna — ma non viene creduto. Sul piano letterale, è un racconto straniante, quasi fantascientifico. Sul piano allegorico, è una teoria della conoscenza: le catene sono i sensi, le ombre sono le apparenze, il fuoco è il mondo sensibile, la salita è l'educazione filosofica, il sole è l'Idea del Bene.</p>
+
+          <p>Ogni allegoria ha dunque una struttura a <strong>due livelli</strong>: un <em>senso letterale</em> (ciò che il testo dice) e un <em>senso allegorico</em> (ciò che il testo intende). Per funzionare, i due livelli devono essere collegati da una <strong>chiave</strong>: una convenzione, un codice, un contesto che permetta la decodifica. Senza chiave, l'allegoria resta una storia strana o incomprensibile. Con la chiave, si apre come una scatola cinese.</p>
+
+          <div class="callout">
+            <div class="callout-label">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+              Da ricordare
+            </div>
+            <p>L'allegoria non è una "bugia": è un modo di dire la verità <strong>per figure</strong>. Il suo senso letterale non è falso, è <em>strumentale</em>. Le ombre della caverna esistono davvero, nel racconto: ma il loro significato non è quello che i prigionieri credono. Così l'allegoria funziona come un <em>velo</em>: copre e rivela allo stesso tempo.</p>
+          </div>
+
+          <h2 id="simbolo"><span class="h2-num">02</span>Allegoria e simbolo</h2>
+
+          <p>Qui si annida il nodo filosofico più importante. L'allegoria viene spesso confusa con il <strong>simbolo</strong>, ma i due concetti sono profondamente diversi — e la loro distinzione ha una storia tormentata, che vale la pena ripercorrere.</p>
+
+          <p>Il <strong>simbolo</strong> (dal greco <em>symbolon</em>, "metto insieme") è un'immagine che rimanda a una realtà più profonda, ma in modo <em>non codificato</em>, aperto, inesauribile. Il simbolo non si "decodifica": si contempla. La rosa di Dante, la croce, la bilancia della giustizia, il teschio: non rimandano a un significato univoco e traducibile, ma a una riserva di senso che eccede ogni interpretazione.</p>
+
+          <p>L'<strong>allegoria</strong>, invece, è <em>codificata</em>, convenzionale, traducibile. Il rapporto tra il livello letterale e quello allegorico è stabilito da una regola, e l'allegoria si può "tradurre" in un altro linguaggio (filosofico, politico, morale): la caverna si può spiegare in termini di teoria della conoscenza, la fattoria degli animali in termini di storia sovietica. Il simbolo non si traduce: si abita. L'allegoria si traduce: si spiega.</p>
+
+          <p>Nel cuore del Romanticismo tedesco, questa distinzione diventa una <strong>svalutazione</strong>. Goethe e i romantici considerano il simbolo superiore all'allegoria. Il simbolo è vivo, organico, immediato; l'allegoria è meccanica, artificiosa, convenzionale. Il simbolo rappresenta l'universale attraverso il particolare; l'allegoria cerca il particolare per indicare l'universale. L'allegoria è una specie di enigma da risolvere, mentre il simbolo è un'esperienza da vivere.</p>
+
+          <div class="pull-quote">
+            «L'allegoria è l'arte di dire una cosa per significarne un'altra: il che, se non è la definizione della menzogna, è almeno la definizione della <em>letteratura</em>.»
+            <span class="pull-author">— Da una riflessione di critica letteraria</span>
+          </div>
+
+          <p>Nel Novecento, però, la gerarchia si ribalta. <strong>Walter Benjamin</strong>, nel suo <em>Il dramma barocco tedesco</em> (1928), riabilita l'allegoria: per lui non è un ornamento, ma un modo di fare i conti con la morte, la caducità, la rovina. L'allegoria barocca — le rovine, i teschi, i frammenti — esprime l'esperienza della crisi meglio di qualsiasi simbolo armonico. L'allegoria è più "vera" del simbolo, perché non nasconde la frammentarietà del mondo. <strong>Paul de Man</strong> va oltre: l'allegoria è la struttura stessa del linguaggio, il suo essere sempre "altro" rispetto a ciò che sembra dire. Non esiste un senso letterale "prima" dell'allegoria: ogni linguaggio è già allegorico.</p>
+
+          <h2 id="platone"><span class="h2-num">03</span>L'allegoria di Platone</h2>
+
+          <p>Platone è il primo grande allegorista della filosofia occidentale. La caverna, il mito di Er, la biga alata del <em>Fedro</em>, il mito di Theuth nel <em>Fedro</em>: sono tutti racconti che "dicono altro". Ma perché Platone, che vuole la verità, usa l'allegoria? Perché non dice le cose direttamente?</p>
+
+          <p>La risposta è più complessa di quanto sembri, e ha almeno due livelli. Il primo è <strong>pedagogico</strong>: la verità è difficile, e il racconto la rende accessibile. Platone stesso usa l'immagine del medico che addolcisce la medicina per il bambino (<em>Repubblica</em>, II). Il mito è lo zucchero che fa passare la pillola della dottrina.</p>
+
+          <p>Ma c'è un secondo livello, più profondo e più inquietante. Per Platone, alcune verità <strong>non si possono dire in modo diretto</strong>, perché il linguaggio discorsivo (il <em>logos</em>) non basta. Il mito è un logos che si fa immagine, e che dice ciò che il logos da solo non riesce a dire. La caverna non è solo un esempio: è la struttura stessa del reale, che può essere colta solo per immagini. L'allegoria non è un trucco retorico: è un modo di conoscenza.</p>
+
+          <p>Questo ha aperto un dibattito che dura ancora oggi. Da un lato, studiosi come Schleiermacher e la scuola di Tübingen sottolineano che Platone usa il mito come strumento serio, non come ornamento. Dall'altro, Karl Popper, in <em>La società aperta e i suoi nemici</em>, legge l'allegoria platonica come pericolosamente autoritaria: la caverna giustificherebbe il dominio dei filosofi sugli altri, la superiorità di chi "sa" su chi "crede alle ombre". È un dibattito aperto, e la posta in gioco non è solo filologica: è politica.</p>
+
+          <p>Una cosa è certa: la caverna è un'allegoria <strong>filosofica</strong>, non una favola morale. Ogni elemento — le catene, il fuoco, le ombre, la salita, il sole, il ritorno — ha un significato preciso nella teoria della conoscenza di Platone. Non è un racconto "aperto" come un simbolo: è un racconto <em>codificato</em>, che va decodificato. Ed è proprio questa codificazione a renderlo così potente, e così discusso.</p>
+
+          <h2 id="quattro-sensi"><span class="h2-num">04</span>I quattro sensi</h2>
+
+          <p>L'allegoria raggiunge il suo massimo sviluppo teorico nel Medioevo cristiano. La Bibbia — e con essa tutta la realtà — viene letta su <strong>quattro livelli</strong>, i celebri "quattro sensi della scrittura". È una teoria che domina per oltre mille anni, e che ancora oggi struttura il nostro modo di leggere i testi sacri e non solo.</p>
+
+          <table class="quattro-sensi">
+            <thead>
+              <tr>
+                <th>Livello</th>
+                <th>Che cosa indica</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Letterale</td>
+                <td>Ciò che il testo dice: Gerusalemme è una città.</td>
+              </tr>
+              <tr>
+                <td>Allegorico</td>
+                <td>Ciò che bisogna credere: Gerusalemme è la Chiesa.</td>
+              </tr>
+              <tr>
+                <td>Morale</td>
+                <td>Ciò che bisogna fare: Gerusalemme è l'anima da liberare.</td>
+              </tr>
+              <tr>
+                <td>Anagogico</td>
+                <td>Ciò a cui si tende: Gerusalemme è la patria celeste.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Dante, nella <em>Epistola a Cangrande</em>, spiega che la sua <em>Commedia</em> va letta esattamente su questi quattro livelli: letterale (il viaggio di Dante nell'aldilà), allegorico (l'itinerario dell'anima verso Dio), morale (l'insegnamento etico), anagogico (la beatitudine celeste). L'allegoria medievale non è un gioco intellettuale: è una <strong>teoria del reale</strong>, che vede il mondo come un sistema di segni che rimandano a Dio. Il mondo è un "libro" scritto da Dio, e l'allegoria è la chiave per leggerlo.</p>
+
+          <p>Questa concezione ha conseguenze enormi. Significa che la realtà sensibile non è l'ultima parola: è un velo che rimanda a un significato più profondo. Significa che l'interpretazione è un dovere, non un lusso: chi non legge il mondo allegoricamente, lo legge male. Significa, infine, che il sapere è gerarchico: il senso letterale è il gradino più basso, quello anagogico il più alto. Il Medioevo è l'età dell'allegoria perché è l'età in cui il mondo è un enigma da decifrare.</p>
+
+          <h2 id="arma"><span class="h2-num">05</span>L'allegoria come arma</h2>
+
+          <p>Nel Novecento, l'allegoria torna in primo piano — ma per ragioni diverse. Non più metafisiche, ma <strong>politiche</strong>. Quando non si può dire la verità direttamente (per censura, per prudenza, per paura), la si dice "per figure". L'allegoria diventa uno strumento di resistenza, un modo di parlare al potere senza farsi arrestare.</p>
+
+          <p>Il caso più celebre è <strong>George Orwell</strong>, con <em>La fattoria degli animali</em> (1945). Una favola sugli animali che gestiscono una fattoria e finiscono per replicare le peggiori nefandezze dei loro padroni: sul piano letterale, è una storia per bambini; sul piano allegorico, è una critica feroce allo stalinismo e al tradimento della Rivoluzione russa. Orwell non poteva scrivere un pamphlet diretto: l'allegoria gli permette di dire tutto, e di renderlo universale. I maiali non sono solo Stalin e Trockij: sono ogni élite che tradisce la propria rivoluzione.</p>
+
+          <p>Il secondo caso è <strong>Franz Kafka</strong>, con <em>Il processo</em> (1925). Un uomo, Joseph K., è accusato di un crimine che non conosce, in un processo che non capisce, davanti a un tribunale che non vede. Sul piano letterale, è una storia assurda; sul piano allegorico, è la descrizione della burocrazia, della colpa, della condizione moderna. Ma qui l'allegoria è <em>aperta</em>: Kafka non dà la chiave. Il processo non è "la burocrazia austroungarica" o "la colpa originale": è tutte queste cose e nessuna. E proprio per questo è più potente.</p>
+
+          <p>Altri esempi si potrebbero fare: <em>Il signore delle mosche</em> di Golding (allegoria della natura umana e della civiltà), <em>Matrix</em> dei Wachowski (allegoria della caverna platonica e della società dello spettacolo), <em>1984</em> dello stesso Orwell (allegoria del totalitarismo). In tutti questi casi, l'allegoria non è un ornamento: è un <strong>mezzo di sopravvivenza</strong>. Permette di dire il vero a chi è in grado di capire, nascondendolo a chi non lo è.</p>
+
+          <div class="callout">
+            <div class="callout-label">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v20M2 12h20" />
+                <circle cx="12" cy="12" r="9" />
+              </svg>
+              La tradizione esoterica
+            </div>
+            <p>L'allegoria come strumento di comunicazione "riservata" ha una storia antichissima. I pitagorici, Platone stesso, i filosofi alessandrini, i cabalisti, i poeti stilnovisti: tutti hanno usato l'allegoria per dire cose che non potevano (o non volevano) dire a tutti. È la logica dell'<em>esoterismo</em>: la verità non si nasconde per egoismo, ma perché richiede un percorso, una preparazione, un'educazione dello sguardo. Chi non è pronto, non capirebbe — e fraintenderebbe.</p>
+          </div>
+
+          <h2 id="riabilitazione"><span class="h2-num">06</span>La riabilitazione moderna</h2>
+
+          <p>Il Novecento, dopo la svalutazione romantica, riscopre l'allegoria e la riabilita come categoria centrale dell'estetica e della filosofia. Non è un caso: il secolo delle ideologie e dei totalitarismi ha bisogno di un linguaggio che dica il vero senza dirlo, che mostri la distanza tra le parole e le cose.</p>
+
+          <p><strong>Walter Benjamin</strong>, come si è detto, legge l'allegoria barocca come forma della modernità. <strong>Northrop Frye</strong>, in <em>Anatomia della critica</em> (1957), la inserisce tra i quattro "miti" della letteratura (commedia, tragedia, romance, allegoria). <strong>Fredric Jameson</strong>, in <em>L'inconscio politico</em> (1981), arriva a sostenere che "tutto è allegorico", perché ogni testo è attraversato da forze storiche e sociali che non dice esplicitamente. <strong>Paul de Man</strong>, infine, ne fa la struttura stessa del linguaggio: non c'è un senso letterale "prima" dell'allegoria, perché ogni linguaggio è già, per natura, un dire altro.</p>
+
+          <p>Da figura minore della retorica, l'allegoria diventa una categoria centrale. Questo spostamento ha una conseguenza filosofica importante: se tutto è allegorico, allora l'interpretazione non è mai finita. Ogni testo rimanda a un altro testo, ogni significato a un altro significato, in una catena che non ha un fondamento ultimo. È una tesi radicale, che ha diviso la filosofia del Novecento tra chi la accoglie (ermeneutica, decostruzionismo) e chi la rifiuta (realismo, fenomenologia). Ma è una tesi che, piaccia o no, ha cambiato il nostro modo di leggere.</p>
+
+          <div class="divider">· · ·</div>
+
+          <h2 id="oggi"><span class="h2-num">07</span>Perché conta oggi</h2>
+
+          <p>Viviamo in un'epoca che sembra aver perso il gusto dell'allegoria. Tutto è letterale: i social media premiano la dichiarazione diretta, l'immagine esplicita, lo slogan. L'allegoria richiede tempo, competenza, un codice condiviso. E il codice, oggi, è frammentato.</p>
+
+          <p>Eppure l'allegoria è ovunque, forse più di prima. I <strong>meme</strong> sono allegorie: un'immagine che dice una cosa e ne significa un'altra. Le <strong>serie TV</strong> sono allegorie (<em>Black Mirror</em>, <em>The Handmaid's Tale</em>, <em>Severance</em>). Le <strong>fake news</strong> sono allegorie involontarie: raccontano una storia che dovrebbe significare altro, ma il significato è andato perduto. Il <strong>complottismo</strong> è una forma di allegoria degenerata: tutto è segno di qualcos'altro, ma il codice è impazzito.</p>
+
+          <p>Capire l'allegoria, oggi, significa capire la differenza tra <strong>ciò che un testo dice</strong> e <strong>ciò che un testo intende</strong>. Significa resistere al letteralismo, che è la malattia del nostro tempo: credere che le parole significhino solo ciò che dicono, che le immagini siano trasparenti, che i fatti parlino da soli. L'allegoria ci ricorda che il linguaggio è <em>strutturalmente</em> altro, che ogni discorso ha un livello manifesto e un livello latente, e che leggere significa sempre <strong>interpretare</strong>.</p>
+
+          <p>In un mondo di algoritmi che generano testi e immagini, la capacità di distinguere il senso letterale dal senso allegorico diventa una competenza civile, prima ancora che filosofica. Non possiamo permetterci di essere lettori ingenui. E l'allegoria, con la sua lunga storia, ci offre gli strumenti per non esserlo.</p>
+
+          <p>Alla fine, l'allegoria è l'arte di dire altro. Non è una figura minore, un ornamento o un enigma: è una delle forme più alte del pensiero umano, quella che ci permette di parlare dell'invisibile attraverso il visibile, dell'eterno attraverso il tempo, della verità attraverso la finzione. Da Platone a Orwell, da Dante a Kafka, la grande letteratura e la grande filosofia hanno sempre saputo che le parole non bastano: bisogna farle risuonare, farle rimandare, farle significare <em>oltre</em> se stesse. In un'epoca che chiede trasparenza e immediatezza, l'allegoria ci ricorda che le cose più importanti si dicono sempre <strong>per enigmi</strong>. E che forse è giusto così.</p>
+
+        </div>
+      </div>
+
+      <!-- Tag -->
+      <div class="article-footer">
+        <div class="article-tags">
+          <a href="#">#Allegoria</a>
+          <a href="#">#Estetica</a>
+          <a href="#">#Retorica</a>
+          <a href="#">#Platone</a>
+          <a href="#">#Letteratura</a>
+        </div>
+      </div>
+
+      <!-- Decodificatore -->
+      <section class="decoder reveal" id="decoder">
+        <div class="decoder-label">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v20M2 12h20" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+          Il decodificatore
+        </div>
+        <h3 class="decoder-title" id="decoderTitle">Il mito della caverna</h3>
+        <div class="decoder-author" id="decoderAuthor">Platone · Repubblica, VII</div>
+        <div class="decoder-levels" id="decoderLevels">
+          <div class="decoder-level">
+            <div class="decoder-level-tag">Senso letterale</div>
+            <div class="decoder-level-text" id="decoderLiteral">Prigionieri incatenati in una caverna scambiano ombre proiettate su una parete per la realtà. Uno si libera, esce, vede il mondo vero, torna — e non viene creduto.</div>
+          </div>
+          <div class="decoder-level decoder-level--allegoric">
+            <div class="decoder-level-tag">Senso allegorico</div>
+            <div class="decoder-level-text" id="decoderAllegoric">La condizione umana rispetto alla conoscenza: i sensi ci ingannano, la filosofia è la via d'uscita, ma chi conosce il vero è spesso rifiutato dalla comunità.</div>
+          </div>
+        </div>
+        <div class="decoder-btn-row">
+          <button class="decoder-btn" id="decoderBtn">
+            Decodifica un'altra allegoria
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+              <path d="M21 3v5h-5" />
+            </svg>
+          </button>
+          <span class="decoder-counter" id="decoderCounter">1 / 8</span>
+        </div>
+      </section>
+
+      <!-- Continua a leggere -->
+      <section class="next-article">
+        <div class="next-label">Leggi anche</div>
+        <a href="mito-caverna.html" class="next-card">
+          <div>
+            <h3>Il mito della caverna: la filosofia come liberazione</h3>
+            <p>Prima di chiederci come conosciamo, Platone ci racconta perché spesso preferiamo non conoscere. Il mito della caverna è la premessa di ogni epistemologia.</p>
+            <span class="next-arrow">→</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <div class="container footer-inner">
+          <div>© 2025 Echi di Sofia</div>
+        </div>
+      </footer>
+
+      <script>
+        /* =========================================
    1. READING PROGRESS
    ========================================= */
-(function () {
-  const bar = document.getElementById('readingProgress');
-  const article = document.querySelector('.article');
-  if (!bar || !article) return;
-  let ticking = false;
-  function update() {
-    const rect = article.getBoundingClientRect();
-    const top = rect.top + window.scrollY;
-    const max = rect.height - window.innerHeight;
-    const scrolled = window.scrollY - top;
-    const pct = Math.max(0, Math.min(100, (scrolled / max) * 100));
-    bar.style.width = pct + '%';
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) { requestAnimationFrame(update); ticking = true; }
-  }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-})();
+        (function() {
+          const bar = document.getElementById('readingProgress');
+          const article = document.querySelector('.article');
+          if (!bar || !article) return;
+          let ticking = false;
 
-/* =========================================
-   2. ToC ATTIVO
-   ========================================= */
-(function () {
-  const links = document.querySelectorAll('.toc-link');
-  const headings = document.querySelectorAll('.prose h2[id]');
-  if (!links.length || !headings.length) return;
-  const map = {};
-  links.forEach(l => { map[l.getAttribute('href').slice(1)] = l; });
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const link = map[entry.target.id];
-      if (!link) return;
-      if (entry.isIntersecting) {
-        links.forEach(l => l.classList.remove('is-active'));
-        link.classList.add('is-active');
-      }
-    });
-  }, { rootMargin: '-100px 0px -70% 0px', threshold: 0 });
-  headings.forEach(h => obs.observe(h));
-})();
+          function update() {
+            const rect = article.getBoundingClientRect();
+            const top = rect.top + window.scrollY;
+            const max = rect.height - window.innerHeight;
+            const scrolled = window.scrollY - top;
+            const pct = Math.max(0, Math.min(100, (scrolled / max) * 100));
+            bar.style.width = pct + '%';
+            ticking = false;
+          }
+          window.addEventListener('scroll', () => {
+            if (!ticking) {
+              requestAnimationFrame(update);
+              ticking = true;
+            }
+          }, {
+            passive: true
+          });
+          window.addEventListener('resize', update);
+          update();
+        })();
+        /* =========================================
+           2. ToC ATTIVO
+           ========================================= */
+        (function() {
+          const links = document.querySelectorAll('.toc-link');
+          const headings = document.querySelectorAll('.prose h2[id]');
+          if (!links.length || !headings.length) return;
+          const map = {};
+          links.forEach(l => {
+            map[l.getAttribute('href').slice(1)] = l;
+          });
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              const link = map[entry.target.id];
+              if (!link) return;
+              if (entry.isIntersecting) {
+                links.forEach(l => l.classList.remove('is-active'));
+                link.classList.add('is-active');
+              }
+            });
+          }, {
+            rootMargin: '-100px 0px -70% 0px',
+            threshold: 0
+          });
+          headings.forEach(h => obs.observe(h));
+        })();
+        /* =========================================
+           3. SCROLL REVEAL
+           ========================================= */
+        (function() {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const targets = document.querySelectorAll('.pull-quote, .callout, .reveal, .stagger-list, .prose ol, .prose ul, .quattro-sensi');
+          if (reduce) {
+            targets.forEach(el => el.classList.add('is-visible'));
+            return;
+          }
+          targets.forEach(el => {
+            if (!el.classList.contains('pull-quote') && !el.classList.contains('reveal')) {
+              el.classList.add('reveal');
+            }
+            if (el.tagName === 'OL' || el.tagName === 'UL') {
+              el.classList.add('stagger-list');
+            }
+          });
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -60px 0px'
+          });
+          targets.forEach(el => obs.observe(el));
+        })();
+        /* =========================================
+           4. DECODIFICATORE
+           ========================================= */
+        (function() {
+          const cases = [{
+              title: "Il mito della caverna",
+              author: "Platone · Repubblica, VII",
+              literal: "Prigionieri incatenati in una caverna scambiano ombre proiettate su una parete per la realtà. Uno si libera, esce, vede il mondo vero, torna — e non viene creduto.",
+              allegoric: "La condizione umana rispetto alla conoscenza: i sensi ci ingannano, la filosofia è la via d'uscita, ma chi conosce il vero è spesso rifiutato dalla comunità."
+            },
+            {
+              title: "La fattoria degli animali",
+              author: "George Orwell · 1945",
+              literal: "Gli animali di una fattoria cacciano il padrone, instaurano un'autogestione egualitaria, ma i maiali prendono il potere e diventano peggiori degli uomini.",
+              allegoric: "La Rivoluzione russa del 1917 e il tradimento del comunismo da parte dello stalinismo. I maiali sono le élite rivoluzionarie che replicano l'oppressione che volevano abbattere."
+            },
+            {
+              title: "Il processo",
+              author: "Franz Kafka · 1925",
+              literal: "Joseph K. è accusato di un crimine che non conosce, in un processo che non capisce, davanti a un tribunale che non vede mai. Alla fine viene giustiziato senza sapere perché.",
+              allegoric: "La burocrazia moderna, il senso di colpa senza colpa, l'alienazione dell'individuo di fronte a un potere opaco e onnipresente. Ma l'allegoria è aperta: Kafka non dà la chiave."
+            },
+            {
+              title: "La Divina Commedia",
+              author: "Dante Alighieri · 1307-1321",
+              literal: "Dante attraversa Inferno, Purgatorio e Paradiso, guidato da Virgilio e poi da Beatrice, e incontra anime dannate, pentite e beate.",
+              allegoric: "L'itinerario dell'anima verso Dio: l'Inferno è il riconoscimento del peccato, il Purgatorio la purificazione, il Paradiso la beatitudine. Dante stesso, nell'Epistola a Cangrande, indica quattro livelli di lettura."
+            },
+            {
+              title: "Il signore delle mosche",
+              author: "William Golding · 1954",
+              literal: "Un gruppo di ragazzi inglesi naufraga su un'isola deserta. Organizzano una società, ma la violenza e la ferocia prendono presto il sopravvento, fino alla morte di due di loro.",
+              allegoric: "La natura umana quando viene meno la civiltà: il male non è un'eccezione, è una possibilità sempre latente. La civiltà è un fragile accordo, non una conquista definitiva."
+            },
+            {
+              title: "Matrix",
+              author: "Lana e Lilly Wachowski · 1999",
+              literal: "Thomas Anderson, programmatore di giorno e hacker di notte, scopre che il mondo in cui vive è una simulazione creata dalle macchine. Sceglie la pillola rossa e si risveglia nella realtà.",
+              allegoric: "La caverna di Platone, ma anche la società dello spettacolo, la manipolazione dei media, la liberazione come scelta dolorosa. La pillola rossa è la filosofia: vedere il mondo come è, non come ci viene raccontato."
+            },
+            {
+              title: "La metamorfosi",
+              author: "Franz Kafka · 1915",
+              literal: "Gregor Samsa si sveglia una mattina trasformato in un insetto mostruoso. La sua famiglia, dopo un iniziale orrore, lo reclude e lo lascia morire di fame e di solitudine.",
+              allegoric: "L'alienazione dell'uomo moderno, la diversità che diventa mostruosità, l'incomunicabilità, la famiglia come luogo di reclusione. Gregor è l'ebreo, l'inetto, il malato: chiunque sia diventato 'altro' agli occhi dei suoi cari."
+            },
+            {
+              title: "Il mito di Er",
+              author: "Platone · Repubblica, X",
+              literal: "Er, un soldato morto in battaglia, torna in vita dopo dodici giorni e racconta ciò che ha visto nell'aldilà: le anime vengono giudicate e scelgono la loro prossima vita.",
+              allegoric: "Il destino delle anime e il libero arbitrio: la vita che viviamo è frutto di una scelta compiuta prima della nascita, ma la scelta è condizionata dall'educazione e dall'abitudine. La responsabilità è di chi sceglie, non di Dio."
+            }
+          ];
+          const titleEl = document.getElementById('decoderTitle');
+          const authorEl = document.getElementById('decoderAuthor');
+          const literalEl = document.getElementById('decoderLiteral');
+          const allegoricEl = document.getElementById('decoderAllegoric');
+          const levelsEl = document.getElementById('decoderLevels');
+          const counterEl = document.getElementById('decoderCounter');
+          const btn = document.getElementById('decoderBtn');
+          if (!titleEl || !btn) return;
+          let index = 0;
+          btn.addEventListener('click', () => {
+            index = (index + 1) % cases.length;
+            const c = cases[index];
+            titleEl.classList.add('is-changing');
+            authorEl.classList.add('is-changing');
+            levelsEl.classList.add('is-changing');
+            setTimeout(() => {
+              titleEl.textContent = c.title;
+              authorEl.textContent = c.author;
+              literalEl.textContent = c.literal;
+              allegoricEl.textContent = c.allegoric;
+              counterEl.textContent = (index + 1) + " / " + cases.length;
+              titleEl.classList.remove('is-changing');
+              authorEl.classList.remove('is-changing');
+              levelsEl.classList.remove('is-changing');
+            }, 300);
+          });
+        })();
+      </script>
 
-/* =========================================
-   3. SCROLL REVEAL
-   ========================================= */
-(function () {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets = document.querySelectorAll('.pull-quote, .callout, .reveal, .stagger-list, .prose ol, .prose ul, .quattro-sensi');
-  if (reduce) {
-    targets.forEach(el => el.classList.add('is-visible'));
-    return;
-  }
-  targets.forEach(el => {
-    if (!el.classList.contains('pull-quote') && !el.classList.contains('reveal')) {
-      el.classList.add('reveal');
-    }
-    if (el.tagName === 'OL' || el.tagName === 'UL') {
-      el.classList.add('stagger-list');
-    }
-  });
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-  targets.forEach(el => obs.observe(el));
-})();
+  </body>
 
-/* =========================================
-   4. DECODIFICATORE
-   ========================================= */
-(function () {
-  const cases = [
-    {
-      title: "Il mito della caverna",
-      author: "Platone · Repubblica, VII",
-      literal: "Prigionieri incatenati in una caverna scambiano ombre proiettate su una parete per la realtà. Uno si libera, esce, vede il mondo vero, torna — e non viene creduto.",
-      allegoric: "La condizione umana rispetto alla conoscenza: i sensi ci ingannano, la filosofia è la via d'uscita, ma chi conosce il vero è spesso rifiutato dalla comunità."
-    },
-    {
-      title: "La fattoria degli animali",
-      author: "George Orwell · 1945",
-      literal: "Gli animali di una fattoria cacciano il padrone, instaurano un'autogestione egualitaria, ma i maiali prendono il potere e diventano peggiori degli uomini.",
-      allegoric: "La Rivoluzione russa del 1917 e il tradimento del comunismo da parte dello stalinismo. I maiali sono le élite rivoluzionarie che replicano l'oppressione che volevano abbattere."
-    },
-    {
-      title: "Il processo",
-      author: "Franz Kafka · 1925",
-      literal: "Joseph K. è accusato di un crimine che non conosce, in un processo che non capisce, davanti a un tribunale che non vede mai. Alla fine viene giustiziato senza sapere perché.",
-      allegoric: "La burocrazia moderna, il senso di colpa senza colpa, l'alienazione dell'individuo di fronte a un potere opaco e onnipresente. Ma l'allegoria è aperta: Kafka non dà la chiave."
-    },
-    {
-      title: "La Divina Commedia",
-      author: "Dante Alighieri · 1307-1321",
-      literal: "Dante attraversa Inferno, Purgatorio e Paradiso, guidato da Virgilio e poi da Beatrice, e incontra anime dannate, pentite e beate.",
-      allegoric: "L'itinerario dell'anima verso Dio: l'Inferno è il riconoscimento del peccato, il Purgatorio la purificazione, il Paradiso la beatitudine. Dante stesso, nell'Epistola a Cangrande, indica quattro livelli di lettura."
-    },
-    {
-      title: "Il signore delle mosche",
-      author: "William Golding · 1954",
-      literal: "Un gruppo di ragazzi inglesi naufraga su un'isola deserta. Organizzano una società, ma la violenza e la ferocia prendono presto il sopravvento, fino alla morte di due di loro.",
-      allegoric: "La natura umana quando viene meno la civiltà: il male non è un'eccezione, è una possibilità sempre latente. La civiltà è un fragile accordo, non una conquista definitiva."
-    },
-    {
-      title: "Matrix",
-      author: "Lana e Lilly Wachowski · 1999",
-      literal: "Thomas Anderson, programmatore di giorno e hacker di notte, scopre che il mondo in cui vive è una simulazione creata dalle macchine. Sceglie la pillola rossa e si risveglia nella realtà.",
-      allegoric: "La caverna di Platone, ma anche la società dello spettacolo, la manipolazione dei media, la liberazione come scelta dolorosa. La pillola rossa è la filosofia: vedere il mondo come è, non come ci viene raccontato."
-    },
-    {
-      title: "La metamorfosi",
-      author: "Franz Kafka · 1915",
-      literal: "Gregor Samsa si sveglia una mattina trasformato in un insetto mostruoso. La sua famiglia, dopo un iniziale orrore, lo reclude e lo lascia morire di fame e di solitudine.",
-      allegoric: "L'alienazione dell'uomo moderno, la diversità che diventa mostruosità, l'incomunicabilità, la famiglia come luogo di reclusione. Gregor è l'ebreo, l'inetto, il malato: chiunque sia diventato 'altro' agli occhi dei suoi cari."
-    },
-    {
-      title: "Il mito di Er",
-      author: "Platone · Repubblica, X",
-      literal: "Er, un soldato morto in battaglia, torna in vita dopo dodici giorni e racconta ciò che ha visto nell'aldilà: le anime vengono giudicate e scelgono la loro prossima vita.",
-      allegoric: "Il destino delle anime e il libero arbitrio: la vita che viviamo è frutto di una scelta compiuta prima della nascita, ma la scelta è condizionata dall'educazione e dall'abitudine. La responsabilità è di chi sceglie, non di Dio."
-    }
-  ];
-
-  const titleEl     = document.getElementById('decoderTitle');
-  const authorEl    = document.getElementById('decoderAuthor');
-  const literalEl   = document.getElementById('decoderLiteral');
-  const allegoricEl = document.getElementById('decoderAllegoric');
-  const levelsEl    = document.getElementById('decoderLevels');
-  const counterEl   = document.getElementById('decoderCounter');
-  const btn         = document.getElementById('decoderBtn');
-  if (!titleEl || !btn) return;
-
-  let index = 0;
-
-  btn.addEventListener('click', () => {
-    index = (index + 1) % cases.length;
-    const c = cases[index];
-
-    titleEl.classList.add('is-changing');
-    authorEl.classList.add('is-changing');
-    levelsEl.classList.add('is-changing');
-
-    setTimeout(() => {
-      titleEl.textContent     = c.title;
-      authorEl.textContent    = c.author;
-      literalEl.textContent   = c.literal;
-      allegoricEl.textContent = c.allegoric;
-      counterEl.textContent   = (index + 1) + " / " + cases.length;
-      titleEl.classList.remove('is-changing');
-      authorEl.classList.remove('is-changing');
-      levelsEl.classList.remove('is-changing');
-    }, 300);
-  });
-})();
-</script>
-
-</body>
 </html>
