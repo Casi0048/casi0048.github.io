@@ -296,95 +296,22 @@
       /* ============================================================
    SEARCH BAR
    ============================================================ */
-      .search-container {
-        display: flex;
-        max-width: 600px;
-        margin: 0 auto;
-        background: var(--search-bg);
-        border-radius: 60px;
-        box-shadow: var(--shadow);
-        border:
-          1px solid var(--search-border);
-        overflow: hidden;
-        transition:
-          border-color 0.3s,
-          box-shadow 0.3s,
-          background 0.4s;
-      }
-
-      .search-container:focus-within {
-        border-color: var(--gold);
-        box-shadow:
-          0 0 0 3px rgba(184, 134, 11, 0.15);
-      }
-
-      #searchInput {
-        flex: 1;
-        padding: 12px 20px;
-        border: none;
-        background: transparent;
-        font-size: 1rem;
-        font-family: var(--font-sans);
-        color: var(--search-text);
-        outline: none;
-        min-width: 0;
-      }
-
       #searchInput::placeholder {
-        color: var(--text-muted);
+        color: #8a8a8a;
         opacity: 0.7;
       }
 
-      .search-container button {
-        background: transparent;
-        border: none;
-        padding: 0 18px;
-        font-size: 1.1rem;
-        cursor: pointer;
-        color: var(--text-muted);
-        transition:
-          color 0.3s;
+      #searchWrapper:focus-within {
+        border-color: #d4af37;
       }
 
-      .search-container button:hover {
-        color: var(--accent);
+      #clearSearch:hover {
+        color: #d4af37 !important;
+        background: rgba(212, 175, 55, 0.12);
       }
 
-      .search-container .clear-search {
-        font-size: 1rem;
-        padding: 0 14px;
-        display: none;
-      }
-
-      .search-container .clear-search.visible {
-        display: block;
-      }
-
-      /* ============================================================
-   NO RESULTS
-   ============================================================ */
-      .no-results {
-        display: none;
-        text-align: center;
-        padding: 40px 20px;
-        color: var(--text-secondary);
-        background: var(--bg-card);
-        border-radius: 16px;
-        box-shadow: var(--shadow);
-        margin: 20px 0;
-        width: 100%;
-        transition:
-          background 0.4s;
-      }
-
-      .no-results i {
-        font-size: 2.5rem;
-        color: var(--gold);
-        margin-bottom: 10px;
-      }
-
-      .no-results p {
-        font-size: 1.1rem;
+      #searchButton:hover {
+        background: rgba(212, 175, 55, 0.12);
       }
 
       /* ============================================================
@@ -1284,22 +1211,76 @@
 
         <!-- SEARCH -->
 
-        <div class="search-container">
+        <!-- ============================================
+     BARRA DI RICERCA — versione blindata
+     Nessuna dipendenza esterna, stili inline
+     ============================================ -->
+        <div id="searchWrapper" style="
+  display: flex;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+  background: #1c1c1c;
+  border: 1px solid #2e2e2e;
+  border-radius: 60px;
+  padding: 4px 8px;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+">
+          <input type="text" id="searchInput" placeholder="Cerca filosofi o concetti..." aria-label="Cerca nella timeline" inputmode="search" style="
+      flex: 1;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      font-family: inherit;
+      color: #e6e6e6;
+      outline: none;
+      min-width: 0;
+      box-sizing: border-box;
+      -webkit-appearance: none;
+      appearance: none;
+    " />
 
-          <input type="search" id="searchInput" placeholder="Cerca filosofi, branche, concetti, periodi..." aria-label="Cerca nella mappa">
-
-          <button id="clearSearch" class="clear-search" aria-label="Cancella ricerca" title="Cancella ricerca">
-
-            <i class="fas fa-times"></i>
-
+          <button type="button" id="clearSearch" aria-label="Cancella ricerca" title="Cancella ricerca" style="
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+      color: #8a8a8a;
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s;
+    ">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
           </button>
 
-          <button id="searchButton" aria-label="Avvia ricerca">
-
-            <i class="fas fa-search"></i>
-
+          <button type="button" id="searchButton" aria-label="Avvia ricerca" style="
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+      color: #d4af37;
+      cursor: pointer;
+      transition: background 0.2s;
+    ">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
           </button>
-
         </div>
 
       </header>
@@ -2981,7 +2962,38 @@
         }, 100);
       })();
     </script>
-
+    <script>
+      (function() {
+        const input = document.getElementById('searchInput');
+        const clearBtn = document.getElementById('clearSearch');
+        if (!input || !clearBtn) return;
+        // Mostra/nasconde la X
+        function toggleClear() {
+          clearBtn.style.display = input.value.length > 0 ? 'flex' : 'none';
+        }
+        input.addEventListener('input', toggleClear);
+        toggleClear(); // stato iniziale
+        // Click sulla X
+        clearBtn.addEventListener('click', function() {
+          input.value = '';
+          toggleClear();
+          input.focus();
+          input.dispatchEvent(new Event('input', {
+            bubbles: true
+          }));
+        });
+        // Tasto ESC
+        input.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && input.value.length > 0) {
+            input.value = '';
+            toggleClear();
+            input.dispatchEvent(new Event('input', {
+              bubbles: true
+            }));
+          }
+        });
+      })();
+    </script>
   </body>
 
 </html>
