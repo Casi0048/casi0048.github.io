@@ -403,133 +403,69 @@
         letter-spacing: .04em;
       }
 
-      /* ========================================================
-   PALETTE E VARIABILI
-   ======================================================== */
-      :root {
-        --ink: #22201d;
-        --muted: #5f5a52;
-        --bronze: #a8823f;
-        --paper: #faf8f4;
-      }
-
-      /* ========================================================
+  /* ========================================================
    TESTATA
    ======================================================== */
-      .page-header {
-        max-width: 44rem;
-        margin: 0 auto;
-        padding: clamp(3rem, 8vw, 6rem) 1.5rem clamp(2rem, 5vw, 3rem);
-        text-align: center;
-        background: var(--paper);
-      }
 
-      /* --- Civetta --- */
-      .page-header__owl {
-        display: block;
-        width: clamp(56px, 8vw, 80px);
-        height: auto;
-        margin: 0 auto 1.5rem;
-        color: var(--bronze);
-        /* il tratto eredita questo colore */
-      }
+.page-header {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 7vw, 5rem) 1.5rem clamp(1.75rem, 4vw, 2.5rem);
+}
 
-      /* --- Titolo --- */
-      .page-header__title {
-        margin: 0 0 0.85rem;
-        font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif;
-        font-size: clamp(2.25rem, 6vw, 3.5rem);
-        font-weight: 500;
-        line-height: 1.1;
-        letter-spacing: 0.015em;
-        color: var(--ink);
-      }
+/* --- Topbar: titolo a sinistra, civetta a destra --- */
 
-      /* --- Sottotitolo --- */
-      .page-header__subtitle {
-        max-width: 34rem;
-        margin: 0 auto;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(1rem, 2.2vw, 1.125rem);
-        line-height: 1.7;
-        color: var(--muted);
-        text-wrap: balance;
-      }
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
 
-      /* --- Divider ornamentale --- */
-      .page-header__rule {
-        position: relative;
-        width: 96px;
-        height: 1px;
-        margin: 2rem auto 0;
-        background: linear-gradient(90deg,
-            transparent,
-            var(--bronze) 20%,
-            var(--bronze) 80%,
-            transparent);
-      }
+/* --- Civetta di Atena --- */
 
-      .page-header__rule::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 5px;
-        height: 5px;
-        background: var(--bronze);
-        transform: translate(-50%, -50%) rotate(45deg);
-      }
+.ancient-owl {
+    display: block;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 auto;
+    color: #a8823f;          /* tratto della civetta */
+    opacity: .88;
+    pointer-events: none;
+}
 
-      /* ========================================================
-   ENTRATA (rispetta prefers-reduced-motion)
-   ======================================================== */
-      @media (prefers-reduced-motion: no-preference) {
-        .page-header__owl {
-          animation: owl-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
+/* --- Titolo --- */
 
-        .page-header__title,
-        .page-header__subtitle,
-        .page-header__rule {
-          animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
+.page-title {
+    margin: 0;
+    font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+    font-size: clamp(2rem, 5.5vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0.015em;
+    color: #22201d;
+}
 
-        .page-header__title {
-          animation-delay: 0.15s;
-        }
+/* --- Sottotitolo --- */
 
-        .page-header__subtitle {
-          animation-delay: 0.30s;
-        }
+.page-subtitle {
+    margin: 0.9rem 0 0;
+    max-width: 36rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1rem, 2.2vw, 1.125rem);
+    line-height: 1.7;
+    color: #5f5a52;
+    text-wrap: balance;
+}
 
-        .page-header__rule {
-          animation-delay: 0.45s;
-        }
+/* --- Mobile --- */
 
-        @keyframes owl-in {
-          from {
-            opacity: 0;
-            transform: translateY(-8px) scale(0.94);
-          }
-
-          to {
-            opacity: 1;
-            transform: none;
-          }
-        }
-
-        @keyframes fade-up {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-
-          to {
-            opacity: 1;
-            transform: none;
-          }
-        }
-      }
+@media (max-width: 600px) {
+    .ancient-owl {
+        width: 36px;
+        height: 36px;
+    }
+}
     </style>
   </head>
 
@@ -545,78 +481,59 @@
 
       </nav>
 
-      <!-- ========================================================
+     <!-- ========================================================
      TESTATA
      ======================================================== -->
 
-      <header class="page-header">
+<header class="page-header">
 
-        <!-- Civetta di Atena — simbolo della philosophia -->
-        <svg class="page-header__owl" viewBox="0 0 64 64" role="img" aria-labelledby="owl-title">
-          <title id="owl-title">Civetta di Atena, simbolo della filosofia</title>
+    <div class="topbar">
 
-          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-
-            <!-- corpo -->
-            <path d="M32 7
-                     C22.6 7 15 14 15 22.8
-                     C15 25.8 15.9 28.6 17.4 31
-                     C14.7 33.7 13 37.2 13 41
-                     C13 49 21.5 54.5 32 54.5
-                     C42.5 54.5 51 49 51 41
-                     C51 37.2 49.3 33.7 46.6 31
-                     C48.1 28.6 49 25.8 49 22.8
-                     C49 14 41.4 7 32 7 Z" />
-
-            <!-- ciuffi auricolari -->
-            <path d="M22 11 19 3.5 27 7.5" />
-            <path d="M42 11 45 3.5 37 7.5" />
-
-            <!-- occhi -->
-            <circle cx="24.5" cy="24" r="6" />
-            <circle cx="39.5" cy="24" r="6" />
-
-            <!-- ali -->
-            <path d="M18 32 C16.5 37 17.5 42.5 22 47" />
-            <path d="M46 32 C47.5 37 46.5 42.5 42 47" />
-
-            <!-- piume del petto -->
-            <path d="M27 42 q5 4 10 0" />
-            <path d="M28.5 47.5 q3.5 3 7 0" />
-
-            <!-- artigli -->
-            <path d="M26.5 53 25.5 56.5" />
-            <path d="M32 54 32 57.5" />
-            <path d="M37.5 53 38.5 56.5" />
-
-            <!-- ramoscello d'ulivo -->
-            <path d="M54 29 C56 34 56 39 54 44" />
-            <path d="M55 33.5 58.5 32" />
-            <path d="M55.2 39.5 58.7 38" />
-          </g>
-
-          <!-- pupille e becco (pieni) -->
-          <g fill="currentColor">
-            <circle cx="24.5" cy="24" r="2.3" />
-            <circle cx="39.5" cy="24" r="2.3" />
-            <path d="M29.5 30.5 h5 L32 35.5 Z" />
-          </g>
-        </svg>
-
-        <h1 class="page-header__title">
-          Filosofia Classica
+        <h1 class="page-title">
+            Filosofia Classica
         </h1>
 
-        <p class="page-header__subtitle">
-          Dalla ricerca socratica della virtù alle grandi scuole
-          dell'età ellenistica e al neoplatonismo:
-          il pensiero antico diventa una molteplicità di vie
-          verso la verità e la vita buona.
-        </p>
+        <!-- Civetta di Atena — simbolo della philosophia -->
+        <svg class="ancient-owl" viewBox="0 0 64 64" role="img"
+             aria-labelledby="owl-title">
+            <title id="owl-title">Civetta di Atena, simbolo della filosofia</title>
 
-        <div class="page-header__rule" aria-hidden="true"></div>
+            <g fill="none" stroke="currentColor" stroke-width="2.4"
+               stroke-linecap="round" stroke-linejoin="round">
+                <path d="M32 7
+                         C22.6 7 15 14 15 22.8
+                         C15 25.8 15.9 28.6 17.4 31
+                         C14.7 33.7 13 37.2 13 41
+                         C13 49 21.5 54.5 32 54.5
+                         C42.5 54.5 51 49 51 41
+                         C51 37.2 49.3 33.7 46.6 31
+                         C48.1 28.6 49 25.8 49 22.8
+                         C49 14 41.4 7 32 7 Z"/>
+                <path d="M22 11 19 3.5 27 7.5"/>
+                <path d="M42 11 45 3.5 37 7.5"/>
+                <path d="M18 32 C16.5 37 17.5 42.5 22 47"/>
+                <path d="M46 32 C47.5 37 46.5 42.5 42 47"/>
+                <path d="M27 42 q5 4 10 0"/>
+                <path d="M28.5 47.5 q3.5 3 7 0"/>
+            </g>
 
-      </header>
+            <g fill="currentColor">
+                <circle cx="24.5" cy="24" r="2.6"/>
+                <circle cx="39.5" cy="24" r="2.6"/>
+                <path d="M29.5 30.5 h5 L32 35.5 Z"/>
+            </g>
+        </svg>
+
+    </div>
+
+    <p class="page-subtitle">
+        Dalla ricerca socratica della virtù alle grandi scuole
+        dell'età ellenistica e al neoplatonismo:
+        il pensiero antico diventa una molteplicità di vie
+        verso la verità e la vita buona.
+    </p>
+
+</header>
 
       <!-- ========================================================
          SCUOLE
