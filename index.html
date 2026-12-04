@@ -6456,6 +6456,22 @@
            content: none !important;
            display: none !important;
          }
+
+         .lang-switcher select {
+           font: inherit;
+           font-size: 0.875rem;
+           padding: 0.35rem 0.5rem;
+           border: 1px solid #a8823f;
+           border-radius: 4px;
+           background: transparent;
+           color: #22201d;
+           cursor: pointer;
+         }
+
+         .lang-switcher select:focus-visible {
+           outline: 2px solid #a8823f;
+           outline-offset: 2px;
+         }
        </style>
      </head>
 
@@ -6606,10 +6622,21 @@
                    <line x1=4.22 y1=19.78 x2=5.64 y2=18.36 />
                    <line x1=18.36 y1=5.64 x2=19.78 y2=4.22 />
                  </svg></span><span id=themeLabel>Scuro</span></button>
-             <!-- TRADUTTORE GTRANSLATE -->
-             <div class="gtranslate_wrapper"></div>
-           </nav>
-         </div>
+
+             <!-- Selettore di lingua accessibile (sostituisce gtranslate_wrapper) -->
+             <div class="lang-switcher">
+               <label for="site-language" class="sr-only">Seleziona la lingua del sito</label>
+               <select id="site-language" name="site_language" autocomplete="language">
+                 <option value="it" selected>Italiano</option>
+                 <option value="en">English</option>
+                 <option value="es">Español</option>
+                 <option value="de">Deutsch</option>
+                 <option value="fr">Français</option>
+                 <option value="pt">Português</option>
+                 <option value="zh-CN">中文</option>
+                 <option value="pl">Polski</option>
+               </select>
+             </div>
 
        </header>
        <div id=siteSearch class=site-search-panel hidden>
@@ -10685,60 +10712,22 @@
          }
        </script>
        <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
-      <script>
-(function () {
-  var tries = 0;
-  var maxTries = 100; // ~10 secondi a 100ms
-
-  function patch(selector) {
-    if (!selector) return false;
-    var changed = false;
-
-    if (!selector.id) {
-      selector.id = 'gt-language-selector';
-      changed = true;
-    }
-    if (!selector.name) {
-      selector.name = 'gt_language';
-      changed = true;
-    }
-    if (!selector.getAttribute('aria-label')) {
-      selector.setAttribute('aria-label', 'Seleziona la lingua del sito');
-      changed = true;
-    }
-    return changed;
-  }
-
-  function attempt() {
-    var el = document.querySelector('.gt_selector');
-    if (el && patch(el)) {
-      // Una volta corretto, smetti di cercare
-      return true;
-    }
-    return false;
-  }
-
-  // 1. Prova subito
-  if (attempt()) return;
-
-  // 2. Ascolta i cambiamenti del DOM finché l'elemento non appare
-  var observer = new MutationObserver(function () {
-    if (attempt()) {
-      observer.disconnect();
-    }
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
-
-  // 3. Fallback: riprova a intervalli se l'osservatore non scatta
-  var interval = setInterval(function () {
-    tries++;
-    if (attempt() || tries >= maxTries) {
-      clearInterval(interval);
-      observer.disconnect();
-    }
-  }, 100);
-})();
-</script>
+       <script>
+         document.getElementById('site-language').addEventListener('change', function(e) {
+           var lang = e.target.value;
+           var url = window.location.href.split('#')[0];
+           if (lang === 'it') {
+             // Torna alla versione originale (rimuove eventuali parametri di traduzione)
+             window.location.href = url;
+           } else {
+             // Traduzione tramite Google Translate
+             window.location.href =
+               'https://translate.google.com/translate?sl=it&tl=' +
+               encodeURIComponent(lang) +
+               '&u=' + encodeURIComponent(url);
+           }
+         });
+       </script>
      </body>
 
    </html>
