@@ -10685,33 +10685,59 @@
          }
        </script>
        <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
-        <script>
-  // Dopo il caricamento di dropdown.js, correggi il selettore generato
-  document.addEventListener('DOMContentLoaded', function () {
-    var tries = 0;
-    var maxTries = 20;
-    var interval = setInterval(function () {
-      var selector = document.querySelector('.gt_selector');
-      if (selector) {
-        // Aggiungi id se manca
-        if (!selector.id) {
-          selector.id = 'gt-language-selector';
-        }
-        // Aggiungi name se manca (utile se il widget è dentro un form)
-        if (!selector.name) {
-          selector.name = 'gt_language';
-        }
-        // Assicurati che ci sia un'etichetta accessibile
-        if (!selector.getAttribute('aria-label')) {
-          selector.setAttribute('aria-label', 'Seleziona la lingua del sito');
-        }
-        clearInterval(interval);
-      }
-      if (++tries >= maxTries) {
-        clearInterval(interval);
-      }
-    }, 300);
+      <script>
+(function () {
+  var tries = 0;
+  var maxTries = 100; // ~10 secondi a 100ms
+
+  function patch(selector) {
+    if (!selector) return false;
+    var changed = false;
+
+    if (!selector.id) {
+      selector.id = 'gt-language-selector';
+      changed = true;
+    }
+    if (!selector.name) {
+      selector.name = 'gt_language';
+      changed = true;
+    }
+    if (!selector.getAttribute('aria-label')) {
+      selector.setAttribute('aria-label', 'Seleziona la lingua del sito');
+      changed = true;
+    }
+    return changed;
+  }
+
+  function attempt() {
+    var el = document.querySelector('.gt_selector');
+    if (el && patch(el)) {
+      // Una volta corretto, smetti di cercare
+      return true;
+    }
+    return false;
+  }
+
+  // 1. Prova subito
+  if (attempt()) return;
+
+  // 2. Ascolta i cambiamenti del DOM finché l'elemento non appare
+  var observer = new MutationObserver(function () {
+    if (attempt()) {
+      observer.disconnect();
+    }
   });
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  // 3. Fallback: riprova a intervalli se l'osservatore non scatta
+  var interval = setInterval(function () {
+    tries++;
+    if (attempt() || tries >= maxTries) {
+      clearInterval(interval);
+      observer.disconnect();
+    }
+  }, 100);
+})();
 </script>
      </body>
 
