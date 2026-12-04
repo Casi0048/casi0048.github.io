@@ -6456,40 +6456,6 @@
            content: none !important;
            display: none !important;
          }
-
-         .lang-switcher select {
-           font: inherit;
-           font-size: 0.875rem;
-           padding: .2rem .9rem;
-           border: 1px solid var(--border);
-           border-radius: 12px;
-           /* 1. Rimuove il bianco e lo stile nativo del browser */
-           appearance: none;
-           -webkit-appearance: none;
-           -moz-appearance: none;
-           /* 2. Sfondo trasparente (prende il colore dell'header) o un blu notte */
-           background-color: transparent;
-           color: var(--text-soft);
-           /* 3. Spazio per la freccia e freccia personalizzata dorata */
-           padding-right: 1.75rem;
-           background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M0 0l5 6 5-6z' fill='%23cba052'/></svg>");
-           background-repeat: no-repeat;
-           background-position: right 0.55rem center;
-           background-size: 10px 6px;
-           cursor: pointer;
-         }
-
-         /* Colore del menu a tendina (le opzioni) */
-         .lang-switcher select option {
-           background-color: #0d152b;
-           /* Sostituisci con il colore esatto del tuo header */
-           color: var(--text-soft);
-
-           /* Stato Focus per accessibilità */
-           .lang-switcher select:focus-visible {
-             outline: 2px solid #cba052;
-             outline-offset: 2px;
-           }
        </style>
      </head>
 
@@ -6640,21 +6606,10 @@
                    <line x1=4.22 y1=19.78 x2=5.64 y2=18.36 />
                    <line x1=18.36 y1=5.64 x2=19.78 y2=4.22 />
                  </svg></span><span id=themeLabel>Scuro</span></button>
-
-             <!-- Selettore di lingua accessibile (sostituisce gtranslate_wrapper) -->
-             <div class="lang-switcher">
-               <label for="site-language" class="sr-only">Seleziona la lingua del sito</label>
-               <select id="site-language" name="site_language" autocomplete="language">
-                 <option value="it" selected>Italiano</option>
-                 <option value="en">English</option>
-                 <option value="es">Español</option>
-                 <option value="de">Deutsch</option>
-                 <option value="fr">Français</option>
-                 <option value="pt">Português</option>
-                 <option value="zh-CN">中文</option>
-                 <option value="pl">Polski</option>
-               </select>
-             </div>
+             <!-- TRADUTTORE GTRANSLATE -->
+             <div class="gtranslate_wrapper"></div>
+           </nav>
+         </div>
 
        </header>
        <div id=siteSearch class=site-search-panel hidden>
@@ -6866,7 +6821,7 @@
              <ul>
                <li><a href=articoli/cinismo.html data-i18n=cynicismTitle>Cinismo</a>
                <li><a href=articoli/epicureismo.html data-i18n=epicureanismTitle>Epicureismo</a>
-               <li><a href=articoli/stoicismo-scuola.html data-i18n=stoicismTitle>Stoicismo</a>
+               <li><a href=articoli/stoicismo.html data-i18n=stoicismTitle>Stoicismo</a>
                <li><a href=articoli/platonismo.html data-i18n=platonismTitle>Platonismo</a>
                <li><a href=articoli/scetticismo.html data-i18n=skepticismTitle>Scetticismo</a>
                <li><a href=articoli/filosofia-indiana.html data-i18n=indianTitle>Filosofia indiana</a>
@@ -7440,7 +7395,7 @@
              <div class=box>
                <h3 data-i18n=boxInEvidenza>In Evidenza</h3>
                <ul>
-                 <li><a href=articoli/mito-caverna.html data-i18n=boxEv1>La caverna di Platone</a>
+                 <li><a href=articoli/platonismo.html data-i18n=boxEv1>La caverna di Platone</a>
                  <li><a href=articoli/stoicismo.html data-i18n=boxEv2>Lo stoicismo oggi</a>
                  <li><a href=articoli/filosofia-indiana.html data-i18n=boxEv3>Le Upanishad</a>
                  <li><a href=articoli/epicureismo.html data-i18n=boxEv4>Epicuro e il piacere</a>
@@ -7491,37 +7446,9 @@
          <div class=modal-content role=dialog aria-modal=true aria-labelledby=newsletterModalTitle><button class=close-modal id=closeNewsletter type=button aria-label=Chiudi>×</button>
            <h3 id=newsletterModalTitle>Filosofia in posta</h3>
            <p>Pensieri, articoli e percorsi filosofici occasionalmente nella tua casella di posta.</p>
-           <form class="newsletter-form" id="newsletterForm" novalidate>
-
-             <label class="sr-only" for="newsletterEmail">Email</label>
-             <input type="email" id="newsletterEmail" name="email" placeholder="La tua email" autocomplete="email" required>
-
-             <label class="newsletter-consent">
-               <input type="checkbox" id="newsletterConsent" required>
-               <span>Ho letto e accetto la
-                 <a href="pagine/privacy-policy.html">Privacy Policy</a>.</span>
-             </label>
-
-             <button type="submit">Iscriviti</button>
-
-             <p class="privacy-note">Potrai cancellarti in qualsiasi momento.</p>
-
-           </form>
-           <form class="newsletter-form" id="newsletterForm" novalidate>
-
-             <label class="sr-only" for="newsletterEmail">Email</label>
-             <input type="email" id="newsletterEmail" name="email" placeholder="La tua email" autocomplete="email" required>
-
-             <label class="newsletter-consent">
-               <input type="checkbox" id="newsletterConsent" required>
-               <span>Ho letto e accetto la
-                 <a href="pagine/privacy-policy.html">Privacy Policy</a>.</span>
-             </label>
-
-             <button type="submit">Iscriviti</button>
-
-             <p class="privacy-note">Potrai cancellarti in qualsiasi momento.</p>
-
+           <form class=newsletter-form id=newsletterForm novalidate><label class=sr-only for=newsletterEmail>Email</label><input type=email id=newsletterEmail name=email placeholder="La tua email" required><label class=newsletter-consent><input type=checkbox id=newsletterConsent required><span>Ho letto e
+                 accetto la<a href=pagine/privacy-policy.html>Privacy Policy</a>.</span></label><button type=submit>Iscriviti</button>
+             <p class=privacy-note>Potrai cancellarti in qualsiasi momento.</p>
            </form>
          </div>
        </div>
@@ -8854,7 +8781,7 @@
                category: "Platonismo",
                date: "2025-01-15",
                excerpt: "La metafora più celebre della filosofia occidentale, letta come percorso di liberazione dalla superficie delle apparenze.",
-               url: "articoli/mito-caverna.html"
+               url: "articoli/platonismo.html"
              }, {
                title: "Lo stoicismo oggi",
                category: "Stoicismo",
@@ -10730,22 +10657,6 @@
          }
        </script>
        <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
-       <script>
-         document.getElementById('site-language').addEventListener('change', function(e) {
-           var lang = e.target.value;
-           var url = window.location.href.split('#')[0];
-           if (lang === 'it') {
-             // Torna alla versione originale (rimuove eventuali parametri di traduzione)
-             window.location.href = url;
-           } else {
-             // Traduzione tramite Google Translate
-             window.location.href =
-               'https://translate.google.com/translate?sl=it&tl=' +
-               encodeURIComponent(lang) +
-               '&u=' + encodeURIComponent(url);
-           }
-         });
-       </script>
      </body>
 
    </html>
