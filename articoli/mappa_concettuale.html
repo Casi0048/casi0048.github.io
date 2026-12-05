@@ -3044,14 +3044,22 @@
             }
           });
         }
-        const playerClose = document.getElementById('player-close');
+      /* ============================================================
+   CHIUSURA PLAYER CON LA X
+   ============================================================ */
+const playerClose = document.getElementById('player-close');
 
-playerClose.addEventListener('click', () => {
-  playerToggle.setAttribute('aria-expanded', 'false');
-  musicPlayer.classList.remove('open');
-  // opzionale: ferma la musica alla chiusura
-  // myAudio.pause();
-});
+if (playerClose && player && playerToggle) {
+  playerClose.addEventListener('click', function (event) {
+    event.stopPropagation();            // evita che il click risalga al document
+    player.classList.remove('open');
+    playerToggle.setAttribute('aria-expanded', 'false');
+    // opzionale: ferma la musica alla chiusura
+    // audio.pause();
+    // playButton.textContent = '▶';
+    // if (playerStatus) playerStatus.textContent = 'Pronto';
+  });
+}
         /* ============================================================
            INIZIALIZZAZIONE
            ============================================================ */
