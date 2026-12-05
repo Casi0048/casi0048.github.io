@@ -3,7 +3,7 @@
 
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Il Cinismo: Tra Filosofia Antica e Moderna</title>
     <meta name=google-site-verification content=PpwsR1To4InKAaDc4aFaUvzx9mNnUA34u98cfvCUrZk>
     <link rel=icon type=image/svg+xml href=/favicon_io/favicon.svg>
@@ -208,36 +208,46 @@
       }
 
       /* ===== CIVETTA DECORATIVA ===== */
-      .owl-emblem {
-        position: relative;
-        margin: 0 0 18px;
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        will-change: opacity, transform;
-      }
+     .owl-emblem {
+  position: relative;
+  display: flex;              /* ✅ centra l'immagine */
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 18px;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  will-change: opacity, transform;
+  isolation: isolate;         /* ✅ crea stacking context: il ::before non va più dietro al body */
+}
 
-      .owl-emblem::before {
-        content: "";
-        position: absolute;
-        inset: -25%;
-        background: radial-gradient(circle,
-            rgba(243, 198, 77, 0.35) 0%,
-            rgba(243, 198, 77, 0.08) 40%,
-            transparent 70%);
-        filter: blur(20px);
-        border-radius: 50%;
-        z-index: -1;
-        animation: owlPulse 4.5s ease-in-out infinite;
-      }
+.owl-emblem::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: radial-gradient(circle,
+    rgba(243, 198, 77, 0.35) 0%,
+    rgba(243, 198, 77, 0.08) 40%,
+    transparent 70%);
+  filter: blur(20px);
+  border-radius: 50%;
+  z-index: 0;                 /* ✅ 0 invece di -1 */
+  animation: owlPulse 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
 
-      .owl-emblem img {
-        width: 120px;
-        height: 120px;
-        display: block;
-        filter:
-          drop-shadow(0 0 10px rgba(243, 198, 77, 0.55)) drop-shadow(0 0 24px rgba(243, 198, 77, 0.25));
-        animation: owlFloat 6s ease-in-out infinite;
-      }
+.owl-emblem img {
+  position: relative;         /* ✅ sta sopra l'alone */
+  z-index: 1;
+  width: 120px;
+  height: 120px;
+  display: block;
+  filter:
+    drop-shadow(0 0 10px rgba(243, 198, 77, 0.55))
+    drop-shadow(0 0 24px rgba(243, 198, 77, 0.25));
+  animation: owlFloat 6s ease-in-out infinite;
+}
 
       @keyframes owlFloat {
 
@@ -269,62 +279,55 @@
   position: fixed;
   top: 15px;
   right: 20px;
-  left: auto;
-  width: auto;
-  margin: 0;
-  padding: 0;
   z-index: 99999;
+  /* niente left, niente width, niente !important inutili */
 }
 
 .gtranslate_wrapper {
   display: inline-flex;
+  align-items: center;
   width: auto;
   margin: 0;
+  padding: 0;
+}
+
+/* Stile del selettore GTranslate per intonarlo al tema */
+.gtranslate_wrapper .glink,
+.gtranslate_wrapper select {
+  background: rgba(12, 14, 23, 0.95) !important;
+  color: #f3c64d !important;
+  border: 1px solid rgba(243, 198, 77, 0.35) !important;
+  border-radius: 8px !important;
+  font-family: inherit !important;
+  padding: 6px 10px !important;
 }
 
 @media (max-width: 600px) {
-  .translate-top {
-    top: 10px;
-    right: 10px;
-  }
-}
-.translate-top {
-  position: fixed !important;
-  top: 15px !important;
-  right: 0 !important;
-  left: auto !important;
-  width: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  z-index: 99999 !important;
-}
-/* ===== TRADUTTORE ===== */
-.translate-top {
-  position: fixed;
-  top: 15px;
-  right: 20px;
-  left: auto;
-  width: auto;
-  margin: 0;
-  padding: 0;
-  z-index: 99999;
+  .translate-top { top: 10px; right: 10px; }
 }
 
-.gtranslate_wrapper {
-  display: inline-flex;
-  width: auto;
-  margin: 0;
+/* ============================================================
+   RESET — evita che il widget sposti la pagina
+   ============================================================ */
+body {
+  position: static !important;
+  top: 0 !important;
+  margin-top: 0 !important;
 }
-.translate-top {
-  position: fixed !important;
-  top: 15px !important;
-  right: 0 !important;
-  left: auto !important;
-  width: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  z-index: 99999 !important;
+html { margin-top: 0 !important; }
+
+.skiptranslate { display: none !important; }
+.goog-te-banner-frame { display: none !important; }
+#google_translate_element { display: none !important; }
+.goog-tooltip,
+.goog-tooltip:hover { display: none !important; }
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
 }
+
+/* Il widget GTranslate può iniettare un iframe/banner: nascondilo */
+.gtranslate_wrapper > iframe { display: none !important; }
 
     </style>
   </head>
