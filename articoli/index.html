@@ -9,6 +9,7 @@
 
     <meta name="description" content="Archivio degli articoli di filosofia di Echi di Sofia: filosofi, scuole, correnti e temi del pensiero occidentale e orientale.">
     <!-- ==================== FAVICONS & MANIFEST (PWA READY) ==================== -->
+    <meta name=google-site-verification content=PpwsR1To4InKAaDc4aFaUvzx9mNnUA34u98cfvCUrZk>
     <link rel="icon" type="image/svg+xml" href="/favicon_io/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png">
@@ -817,11 +818,160 @@
       input[type="search"]::-webkit-search-cancel-button {
         display: none;
       }
+
+      /* ===== CIVETTA DECORATIVA ===== */
+      .owl-emblem {
+        position: relative;
+        display: flex;
+        /* ✅ centra l'immagine */
+        align-items: center;
+        justify-content: center;
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 18px;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        will-change: opacity, transform;
+        isolation: isolate;
+        /* ✅ crea stacking context: il ::before non va più dietro al body */
+      }
+
+      .owl-emblem::before {
+        content: "";
+        position: absolute;
+        inset: -25%;
+        background: radial-gradient(circle,
+            rgba(243, 198, 77, 0.35) 0%,
+            rgba(243, 198, 77, 0.08) 40%,
+            transparent 70%);
+        filter: blur(20px);
+        border-radius: 50%;
+        z-index: 0;
+        /* ✅ 0 invece di -1 */
+        animation: owlPulse 4.5s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .owl-emblem img {
+        position: relative;
+        /* ✅ sta sopra l'alone */
+        z-index: 1;
+        width: 120px;
+        height: 120px;
+        display: block;
+        filter:
+          drop-shadow(0 0 10px rgba(243, 198, 77, 0.55)) drop-shadow(0 0 24px rgba(243, 198, 77, 0.25));
+        animation: owlFloat 6s ease-in-out infinite;
+      }
+
+      @keyframes owlFloat {
+
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      @keyframes owlPulse {
+
+        0%,
+        100% {
+          opacity: 0.65;
+          transform: scale(1);
+        }
+
+        50% {
+          opacity: 1;
+          transform: scale(1.08);
+        }
+      }
+
+      /* ===== TRADUTTORE ===== */
+      .translate-top {
+        position: fixed;
+        top: 15px;
+        right: 20px;
+        z-index: 99999;
+        /* niente left, niente width, niente !important inutili */
+      }
+
+      .gtranslate_wrapper {
+        display: inline-flex;
+        align-items: center;
+        width: auto;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Stile del selettore GTranslate per intonarlo al tema */
+      .gtranslate_wrapper .glink,
+      .gtranslate_wrapper select {
+        background: rgba(12, 14, 23, 0.95) !important;
+        color: #f3c64d !important;
+        border: 1px solid rgba(243, 198, 77, 0.35) !important;
+        border-radius: 8px !important;
+        font-family: inherit !important;
+        padding: 6px 10px !important;
+      }
+
+      @media (max-width: 600px) {
+        .translate-top {
+          top: 10px;
+          right: 10px;
+        }
+      }
+
+      /* ============================================================
+   RESET — evita che il widget sposti la pagina
+   ============================================================ */
+      body {
+        position: static !important;
+        top: 0 !important;
+        margin-top: 0 !important;
+      }
+
+      html {
+        margin-top: 0 !important;
+      }
+
+      .skiptranslate {
+        display: none !important;
+      }
+
+      .goog-te-banner-frame {
+        display: none !important;
+      }
+
+      #google_translate_element {
+        display: none !important;
+      }
+
+      .goog-tooltip,
+      .goog-tooltip:hover {
+        display: none !important;
+      }
+
+      .goog-text-highlight {
+        background: none !important;
+        box-shadow: none !important;
+      }
+
+      /* Il widget GTranslate può iniettare un iframe/banner: nascondilo */
+      .gtranslate_wrapper>iframe {
+        display: none !important;
+      }
     </style>
   </head>
 
   <body>
-
+    <!-- TRADUTTORE -->
+    <div class="translate-top">
+      <div class="gtranslate_wrapper"></div>
+    </div>
     <header class="site-header">
       <div class="header-inner">
 
@@ -846,6 +996,10 @@
     <main class="page">
 
       <section class="intro">
+        <!-- CIVETTA DI ATENA -->
+        <div class="owl-emblem" aria-hidden="true">
+          <img src="/immagini/civetta-atena.svg" alt="">
+        </div>
         <h1>Archivio degli <span>articoli</span></h1>
         <p>
           Un percorso attraverso filosofi, scuole, correnti e idee:
@@ -1770,7 +1924,8 @@
       loadTheme();
       renderArticles();
     </script>
-
+    <script src="/js/gtranslate-init.js"></script>
+    <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js"></script>
   </body>
 
 </html>
