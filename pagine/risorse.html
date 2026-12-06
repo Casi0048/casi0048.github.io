@@ -779,6 +779,57 @@
         transition: color 0.4s ease;
       }
 
+      /* ===== X DI CHIUSURA PLAYER ===== */
+      .player-close {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--text-secondary, #8a8a8a);
+        font-size: 0.9rem;
+        line-height: 1;
+        cursor: pointer;
+        transition: color 0.25s ease, background 0.25s ease;
+      }
+
+      .player-close:hover {
+        color: var(--gold, #f3c64d);
+        background: rgba(243, 198, 77, 0.14);
+      }
+
+      [data-theme="dark"] .player-close {
+        color: #d6d0c4;
+      }
+
+      [data-theme="dark"] .player-close:hover {
+        color: var(--gold, #f3c64d);
+        background: rgba(243, 198, 77, 0.18);
+      }
+
+      /* Spazio per la X accanto al titolo */
+      .player-title {
+        padding-right: 26px;
+      }
+
+      /* Stile riga titolo brano */
+      .music-info {
+        margin: -8px 0 12px;
+      }
+
+      .music-title {
+        font-size: 0.72rem;
+        font-style: italic;
+        color: var(--text-secondary, #8a8a8a);
+      }
+
       /* ============================================================
    PULSANTE TORNA SU
    ============================================================ */
@@ -1520,40 +1571,45 @@
     <div class="music-player" id="music-player">
 
       <button class="player-toggle" id="player-toggle" type="button" aria-label="Apri lettore musicale" aria-expanded="false">
-
         ♪
-
       </button>
 
-      <div class="player-panel">
+      <div class="player-panel" id="player-panel">
+
+        <!-- ✅ X DI CHIUSURA -->
+        <button class="player-close" id="player-close" type="button" aria-label="Chiudi lettore musicale">
+          ✕
+        </button>
 
         <div class="player-title">
           MUSICA PER IL PENSIERO
         </div>
-        <div>
 
-          <span class="music-title">-Strauss 'Sul bel Danubio blu'</span>
+        <div class="music-info">
+          <span class="music-title">- Strauss 'Sul bel Danubio blu'</span>
         </div>
+
         <div class="player-controls">
 
           <button id="player-play" type="button" aria-label="Riproduci o pausa">
-
             ▶
-
           </button>
-          <button class="music-volume" id="volumeToggle" aria-label="Attiva/disattiva audio">🔊</button>
+
+          <button class="music-volume" id="volumeToggle" type="button" aria-label="Attiva/disattiva audio">
+            🔊
+          </button>
+
           <input type="range" class="music-progress" id="musicProgress" min="0" max="100" value="0" aria-label="Avanzamento brano">
+
           <div class="player-status" id="player-status">
-
             Pronto
-
           </div>
 
-        </div>
+        </div><!-- /.player-controls -->
 
-      </div>
+      </div><!-- /.player-panel -->
 
-    </div>
+    </div><!-- /#music-player -->
 
     <!-- ============================================================
      PULSANTE TORNA SU
@@ -1704,6 +1760,21 @@
                 }
               }
             );
+          }
+          /* ============================================================
+             CHIUSURA PLAYER CON LA X
+             ============================================================ */
+          const playerClose = document.getElementById('player-close');
+          if (playerClose && player && playerToggle) {
+            playerClose.addEventListener('click', function(event) {
+              event.stopPropagation(); // evita click sul document
+              player.classList.remove('open');
+              playerToggle.setAttribute('aria-expanded', 'false');
+              // opzionale: ferma la musica
+              // audio.pause();
+              // playButton.textContent = '▶';
+              // if (playerStatus) playerStatus.textContent = 'Pronto';
+            });
           }
           /* ====================================================
              PULSANTE TORNA SU
