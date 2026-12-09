@@ -1,610 +1,437 @@
-
 <!DOCTYPE html>
 <html lang="it">
 
-<head>
+  <head>
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Filosofia Moderna — Echi di Sofia</title>
-<!-- ==================== FAVICONS & MANIFEST (PWA READY) ==================== -->
- <link rel="icon" type="image/svg+xml" href="/favicon_io/favicon.svg" />
-<link rel="icon" type="image/x-icon" href="/favicon_io/favicon.ico" />
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon_io/favicon-48x48.png" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />
-<link rel="manifest" href="/favicon_io/site.webmanifest" />
-<meta name="theme-color" content="#080a12" />
-<meta name="msapplication-TileColor" content="#080a12" />
+    <!-- ==================== FAVICONS & MANIFEST (PWA READY) ==================== -->
+    <link rel="icon" type="image/svg+xml" href="/favicon_io/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon_io/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon_io/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicon_io/site.webmanifest" />
+    <meta name="theme-color" content="#080a12" />
+    <meta name="msapplication-TileColor" content="#080a12" />
 
     <style>
-
-        /* ============================================================
+      /* ============================================================
            VARIABILI
            ============================================================ */
+      :root {
+        --bg-primary: #0a0a1a;
+        --bg-secondary: #12122a;
+        --bg-card: rgba(20, 20, 45, 0.85);
+        --bg-card-hover: rgba(30, 30, 60, 0.95);
+        --text-primary: #e9eef5;
+        --text-secondary: #a8b8d0;
+        --text-muted: #6a7a90;
+        --gold: #ffd86a;
+        --gold-dim:
+          rgba(255, 215, 0, 0.10);
+        --gold-border:
+          rgba(255, 215, 0, 0.18);
+        --gold-border-hover:
+          rgba(255, 215, 0, 0.45);
+        --shadow:
+          0 12px 40px rgba(0, 0, 0, 0.6);
+        --radius:
+          0.75rem;
+        --transition:
+          0.3s cubic-bezier(.22, 1, .36, 1);
+      }
 
-        :root {
-
-            --bg-primary: #0a0a1a;
-            --bg-secondary: #12122a;
-
-            --bg-card: rgba(20, 20, 45, 0.85);
-            --bg-card-hover: rgba(30, 30, 60, 0.95);
-
-            --text-primary: #e9eef5;
-            --text-secondary: #a8b8d0;
-            --text-muted: #6a7a90;
-
-            --gold: #ffd86a;
-
-            --gold-dim:
-                rgba(255, 215, 0, 0.10);
-
-            --gold-border:
-                rgba(255, 215, 0, 0.18);
-
-            --gold-border-hover:
-                rgba(255, 215, 0, 0.45);
-
-            --shadow:
-                0 12px 40px rgba(0, 0, 0, 0.6);
-
-            --radius:
-                0.75rem;
-
-            --transition:
-                0.3s cubic-bezier(.22, 1, .36, 1);
-        }
-
-
-        /* ============================================================
+      /* ============================================================
            RESET
            ============================================================ */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-        * {
+      html,
+      body {
+        background:
+          var(--bg-primary);
+        color:
+          var(--text-primary);
+        font-family:
+          'Inter',
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        font-size:
+          16px;
+        line-height:
+          1.6;
+        min-height:
+          100vh;
+        scroll-behavior:
+          smooth;
+      }
 
-            margin: 0;
-            padding: 0;
+      a {
+        color:
+          var(--gold);
+        text-decoration:
+          none;
+        transition:
+          color var(--transition);
+      }
 
-            box-sizing: border-box;
-        }
-
-
-        html,
-        body {
-
-            background:
-                var(--bg-primary);
-
-            color:
-                var(--text-primary);
-
-            font-family:
-                'Inter',
-                -apple-system,
-                BlinkMacSystemFont,
-                sans-serif;
-
-            font-size:
-                16px;
-
-            line-height:
-                1.6;
-
-            min-height:
-                100vh;
-
-            scroll-behavior:
-                smooth;
-        }
-
-
-        a {
-
-            color:
-                var(--gold);
-
-            text-decoration:
-                none;
-
-            transition:
-                color var(--transition);
-        }
-
-
-        /* ============================================================
+      /* ============================================================
            SCROLLBAR
            ============================================================ */
+      ::-webkit-scrollbar {
+        width:
+          5px;
+        height:
+          5px;
+      }
 
-        ::-webkit-scrollbar {
+      ::-webkit-scrollbar-track {
+        background:
+          var(--bg-primary);
+      }
 
-            width:
-                5px;
+      ::-webkit-scrollbar-thumb {
+        background:
+          var(--gold-border);
+        border-radius:
+          3px;
+      }
 
-            height:
-                5px;
-        }
+      ::-webkit-scrollbar-thumb:hover {
+        background:
+          var(--gold);
+      }
 
-
-        ::-webkit-scrollbar-track {
-
-            background:
-                var(--bg-primary);
-        }
-
-
-        ::-webkit-scrollbar-thumb {
-
-            background:
-                var(--gold-border);
-
-            border-radius:
-                3px;
-        }
-
-
-        ::-webkit-scrollbar-thumb:hover {
-
-            background:
-                var(--gold);
-        }
-
-
-        /* ============================================================
+      /* ============================================================
            CONTENITORE
            ============================================================ */
+      .page {
+        width:
+          min(1400px, 100%);
+        margin:
+          0 auto;
+        padding:
+          4rem 3rem 5rem;
+      }
 
-        .page {
-
-            width:
-                min(1400px, 100%);
-
-            margin:
-                0 auto;
-
-            padding:
-                4rem 3rem 5rem;
-        }
-
-
-        /* ============================================================
+      /* ============================================================
            TESTATA
            ============================================================ */
+      .page-header {
+        margin-bottom:
+          3rem;
+        padding-bottom:
+          1.8rem;
+        border-bottom:
+          1px solid var(--gold-border);
+      }
 
-        .page-header {
+      .site-name {
+        font-family:
+          'Cinzel',
+          serif;
+        font-size:
+          0.85rem;
+        font-weight:
+          600;
+        letter-spacing:
+          0.25em;
+        text-transform:
+          uppercase;
+        color:
+          var(--text-muted);
+        margin-bottom:
+          1rem;
+      }
 
-            margin-bottom:
-                3rem;
+      .page-title {
+        font-family:
+          'Cinzel',
+          serif;
+        font-size:
+          clamp(2rem, 4vw, 3.2rem);
+        font-weight:
+          700;
+        letter-spacing:
+          0.08em;
+        text-transform:
+          uppercase;
+        color:
+          var(--gold);
+        text-shadow:
+          0 0 40px rgba(255, 215, 0, 0.08);
+        margin-bottom:
+          0.7rem;
+      }
 
-            padding-bottom:
-                1.8rem;
+      .page-subtitle {
+        font-family:
+          'Cormorant Garamond',
+          serif;
+        font-size:
+          1.25rem;
+        font-style:
+          italic;
+        color:
+          var(--text-secondary);
+        max-width:
+          760px;
+        line-height:
+          1.55;
+        padding-left:
+          1.3rem;
+        border-left:
+          2px solid var(--gold);
+      }
 
-            border-bottom:
-                1px solid var(--gold-border);
-        }
-
-
-        .site-name {
-
-            font-family:
-                'Cinzel',
-                serif;
-
-            font-size:
-                0.85rem;
-
-            font-weight:
-                600;
-
-            letter-spacing:
-                0.25em;
-
-            text-transform:
-                uppercase;
-
-            color:
-                var(--text-muted);
-
-            margin-bottom:
-                1rem;
-        }
-
-
-        .page-title {
-
-            font-family:
-                'Cinzel',
-                serif;
-
-            font-size:
-                clamp(2rem, 4vw, 3.2rem);
-
-            font-weight:
-                700;
-
-            letter-spacing:
-                0.08em;
-
-            text-transform:
-                uppercase;
-
-            color:
-                var(--gold);
-
-            text-shadow:
-                0 0 40px
-                rgba(255, 215, 0, 0.08);
-
-            margin-bottom:
-                0.7rem;
-        }
-
-
-        .page-subtitle {
-
-            font-family:
-                'Cormorant Garamond',
-                serif;
-
-            font-size:
-                1.25rem;
-
-            font-style:
-                italic;
-
-            color:
-                var(--text-secondary);
-
-            max-width:
-                760px;
-
-            line-height:
-                1.55;
-
-            padding-left:
-                1.3rem;
-
-            border-left:
-                2px solid var(--gold);
-        }
-
-
-        /* ============================================================
+      /* ============================================================
            GRIGLIA
            ============================================================ */
+      .scuole-grid {
+        display:
+          grid;
+        grid-template-columns:
+          repeat(3, minmax(0, 1fr));
+        gap:
+          1.4rem;
+        align-items:
+          start;
+      }
 
-        .scuole-grid {
-
-            display:
-                grid;
-
-            grid-template-columns:
-                repeat(3, minmax(0, 1fr));
-
-            gap:
-                1.4rem;
-
-            align-items:
-                start;
-        }
-
-
-        /* ============================================================
+      /* ============================================================
            CARD
            ============================================================ */
+      .scuola-card {
+        position:
+          relative;
+        background:
+          var(--bg-card);
+        border:
+          1px solid var(--gold-border);
+        border-radius:
+          var(--radius);
+        padding:
+          1.45rem 1.45rem 1.3rem;
+        backdrop-filter:
+          blur(4px);
+        overflow:
+          hidden;
+        transition:
+          transform var(--transition),
+          background var(--transition),
+          border-color var(--transition),
+          box-shadow var(--transition);
+      }
 
-        .scuola-card {
+      .scuola-card::before {
+        content:
+          '';
+        position:
+          absolute;
+        top:
+          0;
+        left:
+          0;
+        width:
+          100%;
+        height:
+          2px;
+        background:
+          linear-gradient(90deg,
+            transparent,
+            var(--gold),
+            transparent);
+        opacity:
+          0;
+        transition:
+          opacity var(--transition);
+      }
 
-            position:
-                relative;
+      .scuola-card:hover {
+        transform:
+          translateY(-4px);
+        background:
+          var(--bg-card-hover);
+        border-color:
+          var(--gold-border-hover);
+        box-shadow:
+          var(--shadow);
+      }
 
-            background:
-                var(--bg-card);
+      .scuola-card:hover::before {
+        opacity:
+          1;
+      }
 
-            border:
-                1px solid var(--gold-border);
-
-            border-radius:
-                var(--radius);
-
-            padding:
-                1.45rem 1.45rem 1.3rem;
-
-            backdrop-filter:
-                blur(4px);
-
-            overflow:
-                hidden;
-
-            transition:
-                transform var(--transition),
-                background var(--transition),
-                border-color var(--transition),
-                box-shadow var(--transition);
-        }
-
-
-        .scuola-card::before {
-
-            content:
-                '';
-
-            position:
-                absolute;
-
-            top:
-                0;
-
-            left:
-                0;
-
-            width:
-                100%;
-
-            height:
-                2px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    transparent,
-                    var(--gold),
-                    transparent
-                );
-
-            opacity:
-                0;
-
-            transition:
-                opacity var(--transition);
-        }
-
-
-        .scuola-card:hover {
-
-            transform:
-                translateY(-4px);
-
-            background:
-                var(--bg-card-hover);
-
-            border-color:
-                var(--gold-border-hover);
-
-            box-shadow:
-                var(--shadow);
-        }
-
-
-        .scuola-card:hover::before {
-
-            opacity:
-                1;
-        }
-
-
-        /* ============================================================
+      /* ============================================================
            TITOLO CARD
            ============================================================ */
+      .scuola-name {
+        display:
+          flex;
+        align-items:
+          center;
+        gap:
+          0.6rem;
+        margin-bottom:
+          0.9rem;
+        font-family:
+          'Cinzel',
+          serif;
+        font-size:
+          1rem;
+        font-weight:
+          600;
+        letter-spacing:
+          0.03em;
+        color:
+          var(--gold);
+      }
 
-        .scuola-name {
+      .scuola-name .icon {
+        font-size:
+          1.15rem;
+        opacity:
+          0.85;
+        flex-shrink:
+          0;
+      }
 
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            gap:
-                0.6rem;
-
-            margin-bottom:
-                0.9rem;
-
-            font-family:
-                'Cinzel',
-                serif;
-
-            font-size:
-                1rem;
-
-            font-weight:
-                600;
-
-            letter-spacing:
-                0.03em;
-
-            color:
-                var(--gold);
-        }
-
-
-        .scuola-name .icon {
-
-            font-size:
-                1.15rem;
-
-            opacity:
-                0.85;
-
-            flex-shrink:
-                0;
-        }
-
-
-        /* ============================================================
+      /* ============================================================
            FILOSOFI
            ============================================================ */
+      .filosofi-list {
+        display:
+          flex;
+        flex-wrap:
+          wrap;
+        gap:
+          0.35rem;
+      }
 
-        .filosofi-list {
+      .filosofo {
+        display:
+          inline-block;
+        font-size:
+          0.84rem;
+        font-weight:
+          400;
+        color:
+          var(--text-secondary);
+        padding:
+          0.2rem 0.58rem;
+        border-radius:
+          1.5rem;
+        background:
+          rgba(255, 255, 255, 0.035);
+        border:
+          1px solid rgba(255, 255, 255, 0.045);
+        transition:
+          all var(--transition);
+      }
 
-            display:
-                flex;
+      .filosofo:hover {
+        color:
+          #fff;
+        background:
+          var(--gold-dim);
+        border-color:
+          var(--gold-border);
+        transform:
+          scale(1.03);
+      }
 
-            flex-wrap:
-                wrap;
-
-            gap:
-                0.35rem;
-        }
-
-
-        .filosofo {
-
-            display:
-                inline-block;
-
-            font-size:
-                0.84rem;
-
-            font-weight:
-                400;
-
-            color:
-                var(--text-secondary);
-
-            padding:
-                0.2rem 0.58rem;
-
-            border-radius:
-                1.5rem;
-
-            background:
-                rgba(255, 255, 255, 0.035);
-
-            border:
-                1px solid
-                rgba(255, 255, 255, 0.045);
-
-            transition:
-                all var(--transition);
-        }
-
-
-        .filosofo:hover {
-
-            color:
-                #fff;
-
-            background:
-                var(--gold-dim);
-
-            border-color:
-                var(--gold-border);
-
-            transform:
-                scale(1.03);
-        }
-
-
-        /* ============================================================
+      /* ============================================================
            RESPONSIVE
            ============================================================ */
-
-        @media (max-width: 1050px) {
-
-            .page {
-
-                padding:
-                    3rem 2rem 4rem;
-            }
-
-            .scuole-grid {
-
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
-            }
+      @media (max-width: 1050px) {
+        .page {
+          padding:
+            3rem 2rem 4rem;
         }
 
+        .scuole-grid {
+          grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        }
+      }
 
-        @media (max-width: 700px) {
-
-            .page {
-
-                padding:
-                    2rem 1rem 3rem;
-            }
-
-            .page-header {
-
-                margin-bottom:
-                    2rem;
-            }
-
-            .page-title {
-
-                font-size:
-                    1.8rem;
-
-                letter-spacing:
-                    0.05em;
-            }
-
-            .page-subtitle {
-
-                font-size:
-                    1.05rem;
-
-                padding-left:
-                    0.9rem;
-            }
-
-            .scuole-grid {
-
-                grid-template-columns:
-                    1fr;
-
-                gap:
-                    1rem;
-            }
+      @media (max-width: 700px) {
+        .page {
+          padding:
+            2rem 1rem 3rem;
         }
 
-
-        @media (max-width: 420px) {
-
-            .page-title {
-
-                font-size:
-                    1.5rem;
-            }
-
-            .scuola-card {
-
-                padding:
-                    1.1rem;
-            }
-
-            .filosofo {
-
-                font-size:
-                    0.8rem;
-            }
+        .page-header {
+          margin-bottom:
+            2rem;
         }
 
+        .page-title {
+          font-size:
+            1.8rem;
+          letter-spacing:
+            0.05em;
+        }
 
-        /* ============================================================
+        .page-subtitle {
+          font-size:
+            1.05rem;
+          padding-left:
+            0.9rem;
+        }
+
+        .scuole-grid {
+          grid-template-columns:
+            1fr;
+          gap:
+            1rem;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .page-title {
+          font-size:
+            1.5rem;
+        }
+
+        .scuola-card {
+          padding:
+            1.1rem;
+        }
+
+        .filosofo {
+          font-size:
+            0.8rem;
+        }
+      }
+
+      /* ============================================================
            ACCESSIBILITÀ
            ============================================================ */
+      @media (prefers-reduced-motion: reduce) {
 
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-
-                animation-duration:
-                    0.01ms !important;
-
-                transition-duration:
-                    0.01ms !important;
-            }
+        *,
+        *::before,
+        *::after {
+          animation-duration:
+            0.01ms !important;
+          transition-duration:
+            0.01ms !important;
         }
+      }
 
-       .topbar .back {
+      .topbar .back {
         color: var(--gold);
         font-size: 1rem;
         font-weight: 500;
@@ -612,691 +439,532 @@
         letter-spacing: .04em;
       }
 
-      /* ============================================================
-   HEADER
-   ============================================================ */
-      .page-header {
-        max-width: 44rem;
-        margin: 0 auto;
-        padding: clamp(2.5rem, 7vw, 5rem) 1.5rem clamp(1.75rem, 4vw, 2.5rem);
-      }
-
-      /* --- Riga del titolo: testo a sinistra, emblema a destra --- */
-      .title-row {
+      /* ===== TRADUTTORE ELEGANTE ===== */
+      .translate-top {
+        position: fixed;
+        top: 18px;
+        right: 22px;
+        z-index: 99999;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
+        justify-content: center;
+        padding: 5px 9px;
+        background: rgba(10, 15, 27, 0.78);
+        border: 1px solid rgba(212, 175, 85, 0.28);
+        border-radius: 8px;
+        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.16);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition: border-color .25s ease, box-shadow .25s ease;
       }
 
-      /* --- Compasso (classe condivisa con gli altri emblemi) --- */
-      .ancient-owl {
-        display: block;
-        width: 46px;
-        height: 46px;
-        flex: 0 0 auto;
-        color: #FFD900;
-        opacity: .88;
-        pointer-events: none;
+      .translate-top:hover {
+        border-color: rgba(212, 175, 85, 0.65);
+        box-shadow: 0 4px 18px rgba(212, 175, 85, 0.12);
       }
 
-      /* --- Titolo --- */
-      .page-title {
-        margin: 0;
-        font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif;
-        font-size: clamp(2rem, 5.5vw, 3.25rem);
-        font-weight: 500;
-        line-height: 1.1;
-        letter-spacing: 0.015em;
-        color: #FFD700;
+      .translate-top .gtranslate_wrapper {
+        display: inline-flex;
+        align-items: center;
       }
 
-      /* --- Sottotitolo --- */
-      .page-subtitle {
-        margin: 0.9rem 0 0;
-        max-width: 36rem;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(1rem, 2.2vw, 1.125rem);
-        line-height: 1.7;
-        color: #5f5a52;
-        text-wrap: balance;
-      }
-
-      /* --- Mobile --- */
       @media (max-width: 600px) {
-        .ancient-owl {
-          width: 36px;
-          height: 36px;
+        .translate-top {
+          top: 10px;
+          right: 10px;
+          padding: 4px 7px;
         }
       }
-      /* ===== TRADUTTORE ELEGANTE ===== */
-.translate-top {
-  position: fixed;
-  top: 18px;
-  right: 22px;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5px 9px;
-  background: rgba(10, 15, 27, 0.78);
-  border: 1px solid rgba(212, 175, 85, 0.28);
-  border-radius: 8px;
-  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.16);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: border-color .25s ease, box-shadow .25s ease;
-}
-
-.translate-top:hover {
-  border-color: rgba(212, 175, 85, 0.65);
-  box-shadow: 0 4px 18px rgba(212, 175, 85, 0.12);
-}
-
-.translate-top .gtranslate_wrapper {
-  display: inline-flex;
-  align-items: center;
-}
-
-@media (max-width: 600px) {
-  .translate-top {
-    top: 10px;
-    right: 10px;
-    padding: 4px 7px;
-  }
-}
     </style>
 
-</head>
+  </head>
 
-
-<body>
-<!-- TRADUTTORE GTRANSLATE (posizionato in alto, fuori dal flusso principale) -->
-    <div class="translate-top">
-        <div class="gtranslate_wrapper"></div>
+  <body>
+    <!-- TRADUTTORE GTRANSLATE -->
+    <div class="gtranslate_wrapper"></div>
+    </nav>
     </div>
 
-<div class="page">
+    <div class="page">
 
-<nav class="topbar">
+      <nav class="topbar">
 
-       <a class="back" href="/">
-    ← Echi di Sofia
-</a>
+        <a class="back" href="/">
+          ← Echi di Sofia
+        </a>
 
-
-    <!-- ============================================================
+        <!-- ============================================================
          HEADER
          ============================================================ -->
 
-    <header class="page-header">
+        <header class="page-header">
 
-        <div class="site-name">
-           <!-- Echi di Sofia-->
-        </div>
+          <div class="site-name">
+            <!-- Echi di Sofia-->
+          </div>
 
-        <h1 class="page-title">
+          <h1 class="page-title">
             Filosofia Moderna
-        </h1>
-<!-- Compasso — metodo, ragione, misura del mondo -->
-          <svg class="ancient-owl" viewBox="0 0 64 64" role="img" aria-labelledby="compass-title">
-            <title id="compass-title">Compasso da disegno, simbolo del pensiero moderno</title>
+          </h1>
 
-            <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-
-              <!-- perno superiore -->
-              <path d="M32 12 V7" />
-
-              <!-- gambe -->
-              <path d="M32 12 L18 52" />
-              <path d="M32 12 L46 52" />
-
-              <!-- traversa di regolazione -->
-              <path d="M24.5 33 Q32 28 39.5 33" />
-
-              <!-- arco tracciato -->
-              <path d="M18 52 Q32 62 46 52" />
-            </g>
-
-            <!-- snodo -->
-            <circle cx="32" cy="12" r="2.6" fill="currentColor" />
-          </svg>
-
-        </div>
-        <p class="page-subtitle">
+          <p class="page-subtitle">
             Dalla riscoperta dell'uomo e della ragione alla nascita
             della scienza moderna, dall'Illuminismo alle grandi
             correnti che hanno trasformato il pensiero occidentale.
-        </p>
+          </p>
 
-    </header>
+        </header>
 
-
-    <!-- ============================================================
+        <!-- ============================================================
          SCUOLE FILOSOFICHE
          ============================================================ -->
 
-    <main class="scuole-grid">
+        <main class="scuole-grid">
 
-
-        <!-- ========================================================
+          <!-- ========================================================
              RINASCIMENTO
              ======================================================== -->
 
-        <section class="scuola-card">
+          <section class="scuola-card">
 
             <div class="scuola-name">
 
-                <span class="icon">🌿</span>
+              <span class="icon">🌿</span>
 
-                Rinascimento
+              Rinascimento
 
             </div>
-
 
             <div class="filosofi-list">
 
-                <a class="filosofo"
-                   href="../articoli/erasmo.html">
-                    Erasmo da Rotterdam
-                </a>
+              <a class="filosofo" href="../articoli/erasmo.html">
+                Erasmo da Rotterdam
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/machiavelli.html">
-                    Niccolò Machiavelli
-                </a>
+              <a class="filosofo" href="../articoli/machiavelli.html">
+                Niccolò Machiavelli
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/moro.html">
-                    Tommaso Moro
-                </a>
+              <a class="filosofo" href="../articoli/moro.html">
+                Tommaso Moro
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/bruno.html">
-                    Giordano Bruno
-                </a>
-                 <a class="filosofo"
-                   href="../articoli/galileo.html">
-                    Galileo Galilei 
-                </a>
+              <a class="filosofo" href="../articoli/bruno.html">
+                Giordano Bruno
+              </a>
+              <a class="filosofo" href="../articoli/galileo.html">
+                Galileo Galilei
+              </a>
 
             </div>
 
-        </section>
+          </section>
 
-
-        <!-- ========================================================
+          <!-- ========================================================
              RAZIONALISMO
              ======================================================== -->
 
-        <section class="scuola-card">
+          <section class="scuola-card">
 
             <div class="scuola-name">
 
-                <span class="icon">🧠</span>
+              <span class="icon">🧠</span>
 
-                Razionalismo
+              Razionalismo
 
             </div>
-
 
             <div class="filosofi-list">
 
-                <a class="filosofo"
-                   href="../articoli/cartesio.html">
-                    Cartesio
-                </a>
+              <a class="filosofo" href="../articoli/cartesio.html">
+                Cartesio
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/spinoza.html">
-                    Spinoza
-                </a>
+              <a class="filosofo" href="../articoli/spinoza.html">
+                Spinoza
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/leibniz.html">
-                    Leibniz
-                </a>
+              <a class="filosofo" href="../articoli/leibniz.html">
+                Leibniz
+              </a>
 
             </div>
 
-        </section>
+          </section>
 
-
-        <!-- ========================================================
+          <!-- ========================================================
              EMPIRISMO
              ======================================================== -->
 
-        <section class="scuola-card">
+          <section class="scuola-card">
 
             <div class="scuola-name">
 
-                <span class="icon">🔎</span>
+              <span class="icon">🔎</span>
 
-                Empirismo
+              Empirismo
 
             </div>
-
 
             <div class="filosofi-list">
 
-                <a class="filosofo"
-                   href="../articoli/locke.html">
-                    Locke
-                </a>
+              <a class="filosofo" href="../articoli/locke.html">
+                Locke
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/hume.html">
-                    Hume
-                </a>
+              <a class="filosofo" href="../articoli/hume.html">
+                Hume
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/berkeley.html">
-                    Berkeley
-                </a>
+              <a class="filosofo" href="../articoli/berkeley.html">
+                Berkeley
+              </a>
 
             </div>
 
-        </section>
+          </section>
 
-
-        <!-- ========================================================
+          <!-- ========================================================
              ILLUMINISMO
              ======================================================== -->
 
-        <section class="scuola-card">
+          <section class="scuola-card">
 
             <div class="scuola-name">
 
-                <span class="icon">💡</span>
+              <span class="icon">💡</span>
 
-                Illuminismo
+              Illuminismo
 
             </div>
-
 
             <div class="filosofi-list">
 
-                <a class="filosofo"
-                   href="../articoli/rousseau.html">
-                    Rousseau
-                </a>
+              <a class="filosofo" href="../articoli/rousseau.html">
+                Rousseau
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/montesquieu.html">
-                    Montesquieu
-                </a>
+              <a class="filosofo" href="../articoli/montesquieu.html">
+                Montesquieu
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/voltaire.html">
-                    Voltaire
-                </a>
+              <a class="filosofo" href="../articoli/voltaire.html">
+                Voltaire
+              </a>
 
             </div>
 
-        </section>
+          </section>
 
-
-        <!-- ========================================================
+          <!-- ========================================================
              IDEALISMO
              ======================================================== -->
 
-        <section class="scuola-card">
+          <section class="scuola-card">
 
             <div class="scuola-name">
 
-                <span class="icon">✨</span>
+              <span class="icon">✨</span>
 
-                Idealismo
+              Idealismo
 
             </div>
-
 
             <div class="filosofi-list">
 
-                <a class="filosofo"
-                   href="../articoli/kant.html">
-                    Kant
-                </a>
+              <a class="filosofo" href="../articoli/kant.html">
+                Kant
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/hegel.html">
-                    Hegel
-                </a>
+              <a class="filosofo" href="../articoli/hegel.html">
+                Hegel
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/fichte.html">
-                    Fichte
-                </a>
+              <a class="filosofo" href="../articoli/fichte.html">
+                Fichte
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/schelling.html">
-                    Schelling
-                </a>
+              <a class="filosofo" href="../articoli/schelling.html">
+                Schelling
+              </a>
 
             </div>
 
-        </section>
+          </section>
 
-
-        <!-- ========================================================
+          <!-- ========================================================
              MATERIALISMO
              ======================================================== -->
 
-        <section class="scuola-card">
+          <section class="scuola-card">
 
             <div class="scuola-name">
 
-                <span class="icon">⚙️</span>
+              <span class="icon">⚙️</span>
 
-                Materialismo
+              Materialismo
 
             </div>
-
 
             <div class="filosofi-list">
 
-                <a class="filosofo"
-                   href="../articoli/marx.html">
-                    Karl Marx
-                </a>
+              <a class="filosofo" href="../articoli/marx.html">
+                Karl Marx
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/engels.html">
-                    Friedrich Engels
-                </a>
+              <a class="filosofo" href="../articoli/engels.html">
+                Friedrich Engels
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/feuerbach.html">
-                    Ludwig Andreas Feuerbach
-                </a>
+              <a class="filosofo" href="../articoli/feuerbach.html">
+                Ludwig Andreas Feuerbach
+              </a>
 
             </div>
 
-        </section>
+          </section>
 
-
-
-<!-- ========================================================
+          <!-- ========================================================
      ROMANTICISMO
      ======================================================== -->
 
-<section class="scuola-card">
+          <section class="scuola-card">
 
-    <div class="scuola-name">
+            <div class="scuola-name">
 
-        <span class="icon">🌙</span>
+              <span class="icon">🌙</span>
 
-        Romanticismo
+              Romanticismo
 
-    </div>
+            </div>
 
+            <div class="filosofi-list">
 
-    <div class="filosofi-list">
+              <a class="filosofo" href="../articoli/goethe.html">
+                Johann Wolfgang von Goethe
+              </a>
 
-        <a class="filosofo"
-           href="../articoli/goethe.html">
-            Johann Wolfgang von Goethe
-        </a>
+            </div>
 
-    </div>
+          </section>
 
-</section>
-
-
-<!-- ========================================================
+          <!-- ========================================================
      CRISI DELLA MODERNITÀ
      ======================================================== -->
 
-<section class="scuola-card">
+          <section class="scuola-card">
 
-    <div class="scuola-name">
+            <div class="scuola-name">
 
-        <span class="icon">⚡</span>
+              <span class="icon">⚡</span>
 
-        Crisi della modernità
+              Crisi della modernità
 
-    </div>
+            </div>
 
+            <div class="filosofi-list">
+              <a class="filosofo" href="../articoli/pascal.html">
+                Blaise Pascal
+              </a>
 
-    <div class="filosofi-list">
-        <a class="filosofo"
-           href="../articoli/pascal.html">
-            Blaise Pascal 
-        </a>
+              <a class="filosofo" href="../articoli/nietzsche.html">
+                Friedrich Nietzsche
+              </a>
+              <a class="filosofo" href="../articoli/nietzsche-approfondimento.html">
+                Friedrich Nietzsche - approfondimento
+              </a>
 
-        <a class="filosofo"
-           href="../articoli/nietzsche.html">
-            Friedrich Nietzsche
-        </a>
-        <a class="filosofo"
-           href="../articoli/nietzsche-approfondimento.html">
-            Friedrich Nietzsche - approfondimento
-        </a>
+              <a class="filosofo" href="../articoli/marx.html">
+                Karl Marx
+              </a>
 
-        <a class="filosofo"
-           href="../articoli/marx.html">
-            Karl Marx
-        </a>
+              <a class="filosofo" href="../articoli/kierkegaard.html">
+                Søren Kierkegaard
+              </a>
 
-        <a class="filosofo"
-           href="../articoli/kierkegaard.html">
-            Søren Kierkegaard
-        </a>
+              <a class="filosofo" href="../articoli/schopenhauer.html">
+                Arthur Schopenhauer
+              </a>
 
-        <a class="filosofo"
-           href="../articoli/schopenhauer.html">
-            Arthur Schopenhauer
-        </a>
+            </div>
 
-    </div>
+          </section>
 
-</section>
-
-        <!-- ========================================================
+          <!-- ========================================================
              POSITIVISMO
              ======================================================== -->
 
-        <section class="scuola-card">
+          <section class="scuola-card">
 
             <div class="scuola-name">
 
-                <span class="icon">🔬</span>
+              <span class="icon">🔬</span>
 
-                Positivismo
+              Positivismo
 
             </div>
-
 
             <div class="filosofi-list">
 
-                <a class="filosofo"
-                   href="../articoli/comte.html">
-                    Auguste Comte
-                </a>
+              <a class="filosofo" href="../articoli/comte.html">
+                Auguste Comte
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/mill.html">
-                    John Stuart Mill
-                </a>
+              <a class="filosofo" href="../articoli/mill.html">
+                John Stuart Mill
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/spencer.html">
-                    Herbert Spencer
-                </a>
+              <a class="filosofo" href="../articoli/spencer.html">
+                Herbert Spencer
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/mach.html">
-                    Ernst Mach
-                </a>
+              <a class="filosofo" href="../articoli/mach.html">
+                Ernst Mach
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/adrigo.html">
-                    Roberto Ardigò
-                </a>
+              <a class="filosofo" href="../articoli/adrigo.html">
+                Roberto Ardigò
+              </a>
 
             </div>
 
-        </section>
+          </section>
 
-
-        <!-- ========================================================
+          <!-- ========================================================
              GNOSEOLOGIA
              ======================================================== -->
 
-        <section class="scuola-card">
+          <section class="scuola-card">
 
             <div class="scuola-name">
 
-                <span class="icon">👁️</span>
+              <span class="icon">👁️</span>
 
-                Gnoseologia
+              Gnoseologia
 
             </div>
-
 
             <div class="filosofi-list">
 
-                <a class="filosofo"
-                   href="../articoli/bacon.html">
-                    Francis Bacon
-                </a>
+              <a class="filosofo" href="../articoli/bacon.html">
+                Francis Bacon
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/mill.html">
-                    John Stuart Mill
-                </a>
+              <a class="filosofo" href="../articoli/mill.html">
+                John Stuart Mill
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/spencer.html">
-                    Herbert Spencer
-                </a>
+              <a class="filosofo" href="../articoli/spencer.html">
+                Herbert Spencer
+              </a>
 
             </div>
 
-        </section>
+          </section>
 
-
-        <!-- ========================================================
+          <!-- ========================================================
              METAFISICA / ONTOLOGIA
              ======================================================== -->
 
-        <section class="scuola-card">
+          <section class="scuola-card">
 
             <div class="scuola-name">
 
-                <span class="icon">∞</span>
+              <span class="icon">∞</span>
 
-                Metafisica / Ontologia
+              Metafisica / Ontologia
 
             </div>
-
 
             <div class="filosofi-list">
 
-                <a class="filosofo"
-                   href="../articoli/spinoza.html">
-                    Spinoza
-                </a>
+              <a class="filosofo" href="../articoli/spinoza.html">
+                Spinoza
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/heidegger.html">
-                    Heidegger
-                </a>
+              <a class="filosofo" href="../articoli/heidegger.html">
+                Heidegger
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/severino.html">
-                    Emanuele Severino
-                </a>
+              <a class="filosofo" href="../articoli/severino.html">
+                Emanuele Severino
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/quine.html">
-                    Willard Van Orman Quine
-                </a>
+              <a class="filosofo" href="../articoli/quine.html">
+                Willard Van Orman Quine
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/lewis.html">
-                    David Lewis
-                </a>
+              <a class="filosofo" href="../articoli/lewis.html">
+                David Lewis
+              </a>
 
             </div>
 
-        </section>
+          </section>
 
-
-        <!-- ========================================================
+          <!-- ========================================================
              FILOSOFIA RUSSA
              ======================================================== -->
 
-        <section class="scuola-card">
+          <section class="scuola-card">
 
             <div class="scuola-name">
 
-                <span class="icon">❄️</span>
+              <span class="icon">❄️</span>
 
-                Filosofia russa
+              Filosofia russa
 
             </div>
-
 
             <div class="filosofi-list">
 
-                <a class="filosofo"
-                   href="../articoli/dostoevskij.html">
-                    Fëdor Dostoevskij
-                </a>
+              <a class="filosofo" href="../articoli/dostoevskij.html">
+                Fëdor Dostoevskij
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/solov'%C3%ABv.html">
-                    Vladimir Solov'ëv
-                </a>
+              <a class="filosofo" href="../articoli/solov'%C3%ABv.html">
+                Vladimir Solov'ëv
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/rozanov.html">
-                    Vasilij Rozanov
-                </a>
+              <a class="filosofo" href="../articoli/rozanov.html">
+                Vasilij Rozanov
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/sestov.html">
-                    Lev Šestov
-                </a>
+              <a class="filosofo" href="../articoli/sestov.html">
+                Lev Šestov
+              </a>
 
-                <a class="filosofo"
-                   href="../articoli/bulgakov.html">
-                    Sergej Bulgakov
-                </a>
+              <a class="filosofo" href="../articoli/bulgakov.html">
+                Sergej Bulgakov
+              </a>
 
             </div>
 
-        </section>
+          </section>
 
+        </main>
 
-    </main>
-
-
-    <!-- ============================================================
+        <!-- ============================================================
          CITAZIONE FINALE
          ============================================================ -->
 
-    <div class="page-footer-note">
+        <div class="page-footer-note">
 
-        «Sapere aude! Abbi il coraggio di servirti
-        della tua propria ragione.»
+          «Sapere aude! Abbi il coraggio di servirti
+          della tua propria ragione.»
 
-        <br>
+          <br>
 
-        <span>
+          <span>
             — Immanuel Kant
-        </span>
+          </span>
+
+        </div>
 
     </div>
+    <script src="/js/gtranslate-init.js"></script>
+    <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js"></script>
 
-
-</div>
-<script src="/js/gtranslate-init.js"></script>
-<script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js"></script>
-
-</body>
+  </body>
 
 </html>
-
-
