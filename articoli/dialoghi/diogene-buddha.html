@@ -58,6 +58,150 @@
     padding: 4px 7px;
   }
 }
+/* Fluttuamento leggero di tutta la civetta */
+      .civetta-animata {
+        display: inline-block;
+        vertical-align: middle;
+        /* la centra nel breadcrumb */
+        width: 90px;
+        height: auto;
+        transform-origin: center bottom;
+        animation: fluttua 3s ease-in-out infinite;
+      }
+
+      @keyframes fluttua {
+
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      /* Battito d'ali */
+      .ala {
+        transform-box: fill-box;
+        animation: 1.2s ease-in-out infinite;
+      }
+
+      .ala-sx {
+        transform-origin: 100% 0%;
+        animation-name: sbatti-sx;
+      }
+
+      .ala-dx {
+        transform-origin: 0% 0%;
+        animation-name: sbatti-dx;
+      }
+
+      @keyframes sbatti-sx {
+
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+
+        50% {
+          transform: rotate(-10deg);
+        }
+      }
+
+      @keyframes sbatti-dx {
+
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+
+        50% {
+          transform: rotate(10deg);
+        }
+      }
+
+      /* Battito delle palpebre (blink) */
+      .palpebra {
+        transform-box: fill-box;
+        transform-origin: top center;
+        transform: scaleY(0);
+        /* chiuse di default */
+        animation: blink 4s infinite;
+      }
+
+      @keyframes blink {
+
+        0%,
+        92%,
+        100% {
+          transform: scaleY(0);
+        }
+
+        95%,
+        97% {
+          transform: scaleY(1);
+        }
+      }
+
+      /* Scintillio delle pupille */
+      .scintilla {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: scintilla 2.5s ease-in-out infinite;
+      }
+
+      @keyframes scintilla {
+
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+
+        50% {
+          opacity: 0.35;
+          transform: scale(0.6);
+        }
+      }
+      /* Contenitore che centra l'SVG */
+.article-emblem {
+  display: flex;
+  justify-content: center;   /* Centra in orizzontale */
+  align-items: center;
+  width: 100%;
+  margin-top: 2rem;          /* Spazio sopra */
+  margin-bottom: 1.5rem;     /* Spazio sotto, prima del kicker */
+}
+
+/* Dimensioni e animazione della civetta */
+.civetta-animata {
+  display: block;
+  width: 100px;              /* Regola la grandezza come preferisci */
+  height: auto;
+  animation: fluttua 3s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes fluttua {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+      /* Accessibilità: rispetta "riduci movimento" del sistema */
+      @media (prefers-reduced-motion: reduce) {
+
+        .civetta-animata,
+        .ala-sx,
+        .ala-dx,
+        .palpebra,
+        .scintilla {
+          animation: none;
+        }
+
+        .palpebra {
+          transform: scaleY(0);
+        }
+      }
 </style>
 </head>
 <body>
@@ -68,6 +212,75 @@
 <header class="site-header"><div class="header-inner"><a href="/index.html" class="logo">ECHI DI SOFIA<span class="logo-sub">Dove il pensiero attraversa i secoli</span></a><nav class="main-nav" aria-label="Navigazione principale"><a href="/pagine/benvenuti.html">INCIPIT</a><a href="/filosofia/index.html">FILOSOFIA</a><a href="/pagine/risorse.html">RISORSE</a><a href="/articoli/#lista-articoli">ARTICOLI</a><a href="/pagine/pagina-contatti.html">CONTATTI</a></nav></div></header>
 <nav class="breadcrumb" aria-label="Percorso"><a href="/index.html">Home</a><span class="sep">/</span><a href="/articoli/">Articoli</a><span class="sep">/</span><a href="/articoli/dialoghi/">Dialoghi Impossibili</a><span class="sep">/</span><span>Diogene × Buddha</span></nav>
 <article class="article">
+   <article class="article">
+<!-- INIZIO CIVETTA CENTRATA -->
+  <div class="article-emblem">
+    <svg viewBox="0 0 200 200" class="civetta-animata" role="img" aria-label="Civetta di Atena">
+      <defs>
+        <linearGradient id="corpo" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b97a45"/>
+          <stop offset="1" stop-color="#6b4423"/>
+        </linearGradient>
+        <radialGradient id="iride" cx="50%" cy="45%" r="55%">
+          <stop offset="0"   stop-color="#ffe08a"/>
+          <stop offset="0.7" stop-color="#e0a122"/>
+          <stop offset="1"   stop-color="#a86e0d"/>
+        </radialGradient>
+      </defs>
+
+      <!-- ombra a terra -->
+      <ellipse cx="100" cy="188" rx="42" ry="5" fill="rgba(0,0,0,0.18)"/>
+
+      <!-- ali (dietro al corpo) -->
+      <path class="ala ala-sx" d="M62 112 Q34 138 46 172 Q60 162 66 148 Z" fill="#5a3818"/>
+      <path class="ala ala-dx" d="M138 112 Q166 138 154 172 Q140 162 134 148 Z" fill="#5a3818"/>
+
+      <!-- corpo -->
+      <ellipse cx="100" cy="132" rx="44" ry="52" fill="url(#corpo)"/>
+      <ellipse cx="100" cy="145" rx="30" ry="35" fill="#c99368" opacity="0.6"/>
+
+      <!-- ciuffi (orecchie) -->
+      <path d="M68 62 L56 36 L82 52 Z" fill="#6b4423"/>
+      <path d="M132 62 L144 36 L118 52 Z" fill="#6b4423"/>
+
+      <!-- testa -->
+      <ellipse cx="100" cy="80" rx="48" ry="42" fill="url(#corpo)"/>
+
+      <!-- dischi facciali -->
+      <ellipse cx="80" cy="82" rx="23" ry="25" fill="#d6a279"/>
+      <ellipse cx="120" cy="82" rx="23" ry="25" fill="#d6a279"/>
+
+      <!-- occhio sinistro -->
+      <g>
+        <circle cx="80" cy="82" r="15" fill="#ffffff"/>
+        <circle cx="80" cy="82" r="11" fill="url(#iride)"/>
+        <circle cx="80" cy="82" r="5.5" fill="#1a1a1a"/>
+        <circle class="scintilla" cx="77" cy="79" r="2.2" fill="#ffffff"/>
+      </g>
+
+      <!-- occhio destro -->
+      <g>
+        <circle cx="120" cy="82" r="15" fill="#ffffff"/>
+        <circle cx="120" cy="82" r="11" fill="url(#iride)"/>
+        <circle cx="120" cy="82" r="5.5" fill="#1a1a1a"/>
+        <circle class="scintilla" cx="117" cy="79" r="2.2" fill="#ffffff"/>
+      </g>
+
+      <!-- palpebre (partono "chiuse" e si aprono col blink) -->
+      <ellipse class="palpebra" cx="80" cy="82" rx="15" ry="15" fill="#d6a279"/>
+      <ellipse class="palpebra" cx="120" cy="82" rx="15" ry="15" fill="#d6a279"/>
+
+      <!-- becco -->
+      <path d="M100 90 L93 101 L100 110 L107 101 Z" fill="#e8a33d" stroke="#c98320" stroke-width="0.8"/>
+
+      <!-- zampe -->
+      <g stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round" fill="none">
+        <path d="M86 180 l-6 9 M86 180 l0 10 M86 180 l6 9"/>
+        <path d="M114 180 l-6 9 M114 180 l0 10 M114 180 l6 9"/>
+      </g>
+    </svg>
+  </div>
+  <!-- FINE CIVETTA CENTRATA -->
 <span class="article-kicker">Dialoghi Impossibili · № 8</span>
 <h1>Diogene <span class="vs">×</span> Buddha</h1>
 <p class="subtitle">Per essere liberi bisogna smettere di desiderare? Il cinico che provocava la società smascherandone le convenzioni incontra il maestro che cercò una via d'uscita dalla sofferenza attraverso la comprensione del desiderio.</p>
