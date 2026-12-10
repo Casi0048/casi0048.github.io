@@ -311,11 +311,13 @@
             }
         }
         /* ===== TRADUTTORE ELEGANTE ===== */
-.translate-top {
-  position: fixed;
-  top: 18px;
-  right: 22px;
-  z-index: 99999;
+.gtranslate_wrapper {
+  position: fixed !important;
+  top: 18px !important;
+  right: 22px !important;
+  left: auto !important; /* Forza l'annullamento dell'allineamento a sinistra */
+  z-index: 99999 !important;
+  
   display: flex;
   align-items: center;
   justify-content: center;
@@ -329,26 +331,49 @@
   transition: border-color .25s ease, box-shadow .25s ease;
 }
 
-.translate-top:hover {
+.gtranslate_wrapper:hover {
   border-color: rgba(212, 175, 85, 0.65);
   box-shadow: 0 4px 18px rgba(212, 175, 85, 0.12);
 }
 
-.translate-top .gtranslate_wrapper {
-  display: inline-flex;
-  align-items: center;
+/* Stile per la tendina interna di GTranslate */
+/* 1. Il testo del menu chiuso (es. "Italiano") */
+.gtranslate_wrapper select {
+  color: #d4af55 !important;      /* Colore Oro */
+  background-color: transparent !important;
+  border: none !important;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* 2. Il testo delle voci interne alla tendina (Italiano, Francese, ecc.) */
+.gtranslate_wrapper select option {
+  color: #d4af55 !important;      /* Colore Oro per il testo */
+  background-color: #eff2f9 !important; /* Sfondo scuro per far risaltare il testo */
+  font-family: inherit;
+}
+
+/* 3. TRUCCO FONDAMENTALE: Forza il browser a usare il tema scuro */
+/* Senza questo, alcuni browser mettono lo sfondo bianco e il testo oro diventa illeggibile */
+.gtranslate_wrapper select {
+  color-scheme: dark !important; 
 }
 
 @media (max-width: 600px) {
-  .translate-top {
-    top: 10px;
-    right: 10px;
+  .gtranslate_wrapper {
+    top: 10px !important;
+    right: 10px !important;
     padding: 4px 7px;
   }
 }
     </style>
 </head>
 <body>
+      <!-- TRADUTTORE GTRANSLATE -->
+        <div class="gtranslate_wrapper"></div>
+        </nav>
+      </div>
     <header>
         <h1>Ipparchia di Maronea</h1>
         <p style="text-align: center; font-style: italic; font-size: 1.2em;">La filosofa cinica che sfidò le convenzioni del suo tempo</p>
@@ -360,10 +385,7 @@
             <button class="mode-btn" onclick="setMode('femminista')">Femminista</button>
             <button class="mode-btn" onclick="setMode('antico')">Antico</button>
         </div>
-        <!-- TRADUTTORE GTRANSLATE -->
-        <div class="gtranslate_wrapper"></div>
-        </nav>
-      </div>
+      
     </header>
 
     <main>
