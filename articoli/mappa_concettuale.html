@@ -1244,17 +1244,72 @@
         gap: 16px;
       }
 
-      .gtranslate_wrapper {
-        margin-left: 20rem;
-        flex: 0 0 auto;
-        z-index: 10;
-      }
+    * ===== TRADUTTORE ELEGANTE ===== */
+.gtranslate_wrapper {
+  position: fixed !important;
+  top: 18px !important;
+  right: 22px !important;
+  left: auto !important; /* Forza l'annullamento dell'allineamento a sinistra */
+  z-index: 99999 !important;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 9px;
+  background: rgba(10, 15, 27, 0.78);
+  border: 1px solid rgba(212, 175, 85, 0.28);
+  border-radius: 8px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.gtranslate_wrapper:hover {
+  border-color: rgba(212, 175, 85, 0.65);
+  box-shadow: 0 4px 18px rgba(212, 175, 85, 0.12);
+}
+
+/* Stile per la tendina interna di GTranslate */
+/* 1. Il testo del menu chiuso (es. "Italiano") */
+.gtranslate_wrapper select {
+  color: #d4af55 !important;      /* Colore Oro */
+  background-color: transparent !important;
+  border: none !important;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* 2. Il testo delle voci interne alla tendina (Italiano, Francese, ecc.) */
+.gtranslate_wrapper select option {
+  color: #d4af55 !important;      /* Colore Oro per il testo */
+  background-color: #eff2f9 !important; /* Sfondo scuro per far risaltare il testo */
+  font-family: inherit;
+}
+
+/* 3. TRUCCO FONDAMENTALE: Forza il browser a usare il tema scuro */
+/* Senza questo, alcuni browser mettono lo sfondo bianco e il testo oro diventa illeggibile */
+.gtranslate_wrapper select {
+  color-scheme: dark !important; 
+}
+
+@media (max-width: 600px) {
+  .gtranslate_wrapper {
+    top: 10px !important;
+    right: 10px !important;
+    padding: 4px 7px;
+  }
+}
     </style>
 
   </head>
 
 <body class="theme-classic shape-round">
-
+<!-- TRADUTTORE GTRANSLATE (posizionato in alto, fuori dal flusso principale) -->
+    <div class="translate-top">
+        <div class="gtranslate_wrapper"></div>
+    </div>
   <div class="container">
 
     <!-- HEADER -->
@@ -1265,9 +1320,6 @@
           <i class="fas fa-arrow-left" aria-hidden="true"></i>
           Echi di Sofia
         </a>
-
-        <div class="gtranslate_wrapper"></div>
-
         <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema">
           <i class="fas fa-moon" aria-hidden="true"></i>
           <span id="themeLabel">Scuro</span>
