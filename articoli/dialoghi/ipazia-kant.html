@@ -576,18 +576,53 @@
         }
       }
 
-      /* Fluttuamento leggero di tutta la civetta */
-      .civetta-animata {
-        display: inline-block;
-        vertical-align: middle;
-        /* la centra nel breadcrumb */
-        width: 90px;
-        height: auto;
-        transform-origin: center bottom;
-        animation: fluttua 3s ease-in-out infinite;
+      /* Stile base della farfalla */
+      /* =========================================
+   CONTENITORE: Centra la farfalla da sola
+   ========================================= */
+      .contenitore-farfalla {
+        display: flex;
+        justify-content: center;
+        /* Centra in orizzontale */
+        align-items: center;
+        /* Centra in verticale */
+        width: 100%;
+        margin: 3rem 0;
+        /* Dà spazio sopra e sotto */
       }
 
-      @keyframes fluttua {
+      /* =========================================
+   FARFALLA: Dimensioni e Animazione
+   ========================================= */
+      .farfalla-animata {
+        width: 80px;
+        height: auto;
+        display: block;
+        cursor: pointer;
+        /* Mostra la manina quando ci passi sopra */
+        /* Animazione di fluttuamento */
+        transform-origin: center bottom;
+        animation: fluttuaFarfalla 3s ease-in-out infinite;
+        /* Transizione fluida per l'hover */
+        transition: filter 0.3s ease, transform 0.3s ease;
+      }
+
+      /* =========================================
+   EFFETTO HOVER (Il bagliore potenziato)
+   ========================================= */
+      .farfalla-animata:hover {
+        /* Forza il bagliore dorato e lo rende molto più intenso */
+        filter: drop-shadow(0 0 20px rgba(212, 175, 85, 1)) drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)) !important;
+        /* La farfalla si ingrandisce leggermente e si solleva */
+        transform: translateY(-5px) scale(1.15) !important;
+        /* Mettiamo in pausa l'animazione del fluttuamento per non far "tremare" l'hover */
+        animation-play-state: paused;
+      }
+
+      /* =========================================
+   KEYFRAMES (Animazioni)
+   ========================================= */
+      @keyframes fluttuaFarfalla {
 
         0%,
         100% {
@@ -595,132 +630,33 @@
         }
 
         50% {
-          transform: translateY(-6px);
+          transform: translateY(-8px);
         }
       }
 
-      /* Battito d'ali */
-      .ala {
+      .ala-farfalla {
         transform-box: fill-box;
-        animation: 1.2s ease-in-out infinite;
+        animation: battitoFarfalla 0.6s ease-in-out infinite alternate;
       }
 
-      .ala-sx {
-        transform-origin: 100% 0%;
-        animation-name: sbatti-sx;
+      .ala-farfalla-sx {
+        transform-origin: right center;
       }
 
-      .ala-dx {
-        transform-origin: 0% 0%;
-        animation-name: sbatti-dx;
+      .ala-farfalla-dx {
+        transform-origin: left center;
       }
 
-      @keyframes sbatti-sx {
-
-        0%,
-        100% {
-          transform: rotate(0deg);
+      @keyframes battitoFarfalla {
+        from {
+          transform: scaleX(1);
         }
 
-        50% {
-          transform: rotate(-10deg);
+        to {
+          transform: scaleX(0.3);
         }
       }
-
-      @keyframes sbatti-dx {
-
-        0%,
-        100% {
-          transform: rotate(0deg);
-        }
-
-        50% {
-          transform: rotate(10deg);
-        }
-      }
-
-      /* Battito delle palpebre (blink) */
-      .palpebra {
-        transform-box: fill-box;
-        transform-origin: top center;
-        transform: scaleY(0);
-        /* chiuse di default */
-        animation: blink 4s infinite;
-      }
-
-      @keyframes blink {
-
-        0%,
-        92%,
-        100% {
-          transform: scaleY(0);
-        }
-
-        95%,
-        97% {
-          transform: scaleY(1);
-        }
-      }
-
-      /* Scintillio delle pupille */
-      .scintilla {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: scintilla 2.5s ease-in-out infinite;
-      }
-
-      @keyframes scintilla {
-
-        0%,
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-
-        50% {
-          opacity: 0.35;
-          transform: scale(0.6);
-        }
-      }
-       /* Contenitore che centra l'SVG */
-.article-emblem {
-  display: flex;
-  justify-content: center;   /* Centra in orizzontale */
-  align-items: center;
-  width: 100%;
-  margin-top: 2rem;          /* Spazio sopra */
-  margin-bottom: 1.5rem;     /* Spazio sotto, prima del kicker */
-}
-
-/* Dimensioni e animazione della civetta */
-.civetta-animata {
-  display: block;
-  width: 100px;              /* Regola la grandezza come preferisci */
-  height: auto;
-  animation: fluttua 3s ease-in-out infinite;
-  transform-origin: center bottom;
-}
-
-@keyframes fluttua {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-6px); }
-}
-      /* Accessibilità: rispetta "riduci movimento" del sistema */
-      @media (prefers-reduced-motion: reduce) {
-
-        .civetta-animata,
-        .ala-sx,
-        .ala-dx,
-        .palpebra,
-        .scintilla {
-          animation: none;
-        }
-
-        .palpebra {
-          transform: scaleY(0);
-        }
-      }
-       </style>
+    </style>
   </head>
 
   <body>
@@ -749,74 +685,34 @@
     </nav>
 
     <article class="article">
-      <!-- INIZIO CIVETTA CENTRATA -->
-      <div class="article-emblem">
-        <svg viewBox="0 0 200 200" class="civetta-animata" role="img" aria-label="Civetta di Atena">
-          <defs>
-            <linearGradient id="corpo" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#b97a45" />
-              <stop offset="1" stop-color="#6b4423" />
-            </linearGradient>
-            <radialGradient id="iride" cx="50%" cy="45%" r="55%">
-              <stop offset="0" stop-color="#ffe08a" />
-              <stop offset="0.7" stop-color="#e0a122" />
-              <stop offset="1" stop-color="#a86e0d" />
-            </radialGradient>
-          </defs>
 
-          <!-- ombra a terra -->
-          <ellipse cx="100" cy="188" rx="42" ry="5" fill="rgba(0,0,0,0.18)" />
+      <!-- INIZIO FARFALLA ANIMATA -->
+      <!-- Contenitore dedicato solo alla farfalla -->
+      <div class="contenitore-farfalla">
+        <svg viewBox="0 0 100 100" class="farfalla-animata" role="img" aria-label="Farfalla">
 
-          <!-- ali (dietro al corpo) -->
-          <path class="ala ala-sx" d="M62 112 Q34 138 46 172 Q60 162 66 148 Z" fill="#5a3818" />
-          <path class="ala ala-dx" d="M138 112 Q166 138 154 172 Q140 162 134 148 Z" fill="#5a3818" />
-
-          <!-- corpo -->
-          <ellipse cx="100" cy="132" rx="44" ry="52" fill="url(#corpo)" />
-          <ellipse cx="100" cy="145" rx="30" ry="35" fill="#c99368" opacity="0.6" />
-
-          <!-- ciuffi (orecchie) -->
-          <path d="M68 62 L56 36 L82 52 Z" fill="#6b4423" />
-          <path d="M132 62 L144 36 L118 52 Z" fill="#6b4423" />
-
-          <!-- testa -->
-          <ellipse cx="100" cy="80" rx="48" ry="42" fill="url(#corpo)" />
-
-          <!-- dischi facciali -->
-          <ellipse cx="80" cy="82" rx="23" ry="25" fill="#d6a279" />
-          <ellipse cx="120" cy="82" rx="23" ry="25" fill="#d6a279" />
-
-          <!-- occhio sinistro -->
-          <g>
-            <circle cx="80" cy="82" r="15" fill="#ffffff" />
-            <circle cx="80" cy="82" r="11" fill="url(#iride)" />
-            <circle cx="80" cy="82" r="5.5" fill="#1a1a1a" />
-            <circle class="scintilla" cx="77" cy="79" r="2.2" fill="#ffffff" />
+          <!-- Ala Sinistra -->
+          <g class="ala-farfalla ala-farfalla-sx">
+            <path d="M 50 50 Q 20 20, 10 40 Q 20 60, 50 50" fill="none" stroke="#e2ebf3" stroke-width="1.5" />
+            <path d="M 50 50 Q 30 70, 20 80 Q 40 80, 50 50" fill="none" stroke="#e2ebf3" stroke-width="1.5" />
           </g>
 
-          <!-- occhio destro -->
-          <g>
-            <circle cx="120" cy="82" r="15" fill="#ffffff" />
-            <circle cx="120" cy="82" r="11" fill="url(#iride)" />
-            <circle cx="120" cy="82" r="5.5" fill="#1a1a1a" />
-            <circle class="scintilla" cx="117" cy="79" r="2.2" fill="#ffffff" />
+          <!-- Ala Destra -->
+          <g class="ala-farfalla ala-farfalla-dx">
+            <path d="M 50 50 Q 80 20, 90 40 Q 80 60, 50 50" fill="none" stroke="#e2ebf3" stroke-width="1.5" />
+            <path d="M 50 50 Q 70 70, 80 80 Q 60 80, 50 50" fill="none" stroke="#e2ebf3" stroke-width="1.5" />
           </g>
 
-          <!-- palpebre (partono "chiuse" e si aprono col blink) -->
-          <ellipse class="palpebra" cx="80" cy="82" rx="15" ry="15" fill="#d6a279" />
-          <ellipse class="palpebra" cx="120" cy="82" rx="15" ry="15" fill="#d6a279" />
+          <!-- Corpo in Oro -->
+          <ellipse cx="50" cy="50" rx="2" ry="10" fill="#d4af55" />
 
-          <!-- becco -->
-          <path d="M100 90 L93 101 L100 110 L107 101 Z" fill="#e8a33d" stroke="#c98320" stroke-width="0.8" />
-
-          <!-- zampe -->
-          <g stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round" fill="none">
-            <path d="M86 180 l-6 9 M86 180 l0 10 M86 180 l6 9" />
-            <path d="M114 180 l-6 9 M114 180 l0 10 M114 180 l6 9" />
-          </g>
+          <!-- Antenne -->
+          <path d="M 50 40 Q 45 30, 40 25" fill="none" stroke="#d4af55" stroke-width="1.5" />
+          <path d="M 50 40 Q 55 30, 60 25" fill="none" stroke="#d4af55" stroke-width="1.5" />
         </svg>
       </div>
-      <!-- FINE CIVETTA CENTRATA -->
+
+      <!-- FINE FARFALLA CENTRATA -->
       <span class="article-kicker">Dialoghi Impossibili · № 2</span>
       <h1>Ipazia <span class="vs">×</span> Kant</h1>
       <p class="subtitle">Lo spazio è dentro o fuori di noi? Un'astronoma alessandrina che leggeva il cielo come ordine divino e un professore di Königsberg che lo leggeva come forma della nostra sensibilità.</p>
