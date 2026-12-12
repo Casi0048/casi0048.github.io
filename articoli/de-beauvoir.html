@@ -365,6 +365,84 @@
     padding: 4px 7px;
   }
 }
+/* ===== INIZIO LABIRINTO  ===== */
+
+.labyrinth-emblem {
+  width: 96px;
+  height: 96px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 5px rgba(212, 175, 55, .22));
+}
+
+.labyrinth-emblem svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.labyrinth-lines {
+  fill: none;
+  stroke: #c9a64b;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.maze-path {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation:
+    mazeDraw 3.5s ease forwards,
+    mazeGlow 4s ease-in-out 3.5s infinite;
+}
+
+.p2 { animation-delay: .3s, 3.5s; }
+.p3 { animation-delay: .6s, 3.5s; }
+.p4 { animation-delay: .9s, 3.5s; }
+.p5 { animation-delay: 1.2s, 3.5s; }
+
+.maze-center {
+  fill: #d6b45c;
+  opacity: 0;
+  animation: centerAppear 1s ease 2.8s forwards;
+}
+
+@keyframes mazeDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mazeGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 1px rgba(212,175,55,.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 5px rgba(212,175,55,.65));
+  }
+}
+
+@keyframes centerAppear {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Rispetto delle preferenze di accessibilità */
+@media (prefers-reduced-motion: reduce) {
+  .maze-path,
+  .maze-center {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+
+/* ===== FINE LABIRINTO  ===== */
     </style>
 </head>
 <body>
@@ -378,6 +456,51 @@
     <header class="article-header">
         <h1>Simone de Beauvoir</h1>
         <div class="subtitle">Simone Lucie-Ernestine-Marie-Bertrand de Beauvoir · <span style="opacity:0.6;">1908 – 1986</span></div>
+<!-- INIZIO LABIRINTO -->
+
+<div class="labyrinth-emblem" aria-label="Labirinto della conoscenza">
+  <svg viewBox="0 0 120 120"
+       xmlns="http://www.w3.org/2000/svg"
+       role="img"
+       aria-hidden="true">
+
+    <g class="labyrinth-lines">
+
+      <!-- Contorno esterno -->
+      <path d="M60 5
+               A55 55 0 1 1 59.9 5"
+            class="maze-path p1"/>
+
+      <!-- Percorso esterno -->
+      <path d="M60 5 V25
+               M60 25 H95 V60
+               H75 V45 H60 V25"
+            class="maze-path p2"/>
+
+      <!-- Percorso superiore sinistro -->
+      <path d="M60 25 H25 V60
+               H45 V45 H60"
+            class="maze-path p3"/>
+
+      <!-- Percorso inferiore destro -->
+      <path d="M95 60 V95 H60 V75
+               H75 V60"
+            class="maze-path p4"/>
+
+      <!-- Percorso inferiore sinistro -->
+      <path d="M25 60 V95 H60 V75
+               H45 V60"
+            class="maze-path p5"/>
+
+      <!-- Centro -->
+      <circle cx="60" cy="60" r="9"
+              class="maze-center"/>
+
+    </g>
+  </svg>
+</div>
+
+<!-- FINE LABIRINTO -->
         <div class="epigraph">«Donna non si nasce, si diventa.»</div>
     </header>
 
