@@ -23,7 +23,7 @@
      <link rel=icon type=image/png sizes=16x16 href=/favicon_io/favicon-16x16.png>
      <link rel=apple-touch-icon sizes=180x180 href=/favicon_io/apple-touch-icon.png>
      <link rel=manifest href=/favicon_io/site.webmanifest>
-     <link rel=preload as=image href=/immagini/scuola-atene.webp type=image/webp fetchpriority=high>
+     <link rel=preload as=image href=/immagini/scuola-atene.avif type=image/webp fetchpriority=high>
      <meta name=theme-color content=#080a12>
      <meta name=msapplication-TileColor content=#080a12>
      <script>
@@ -1374,7 +1374,7 @@
 
        .hero {
          position: relative;
-         background-image: url("/immagini/scuola-atene.webp");
+         background-image: url("/immagini/scuola-atene.avif");
          background-repeat: no-repeat;
          background-position: center calc(30% - 20px);
          background-size: cover;
@@ -1388,9 +1388,7 @@
          inset: 0;
          z-index: 0;
          pointer-events: none;
-         background: radial-gradient(ellipse 55% 65% at 50% 42%, rgba(91, 104, 145, .25) 0, rgba(91, 104, 145, .12) 35%, transparent 75%), radial-gradient(ellipse at 50% 40%, rgba(10, 26, 46, .55) 0, rgba(10, 26, 46, .85) 60%, rgba(10, 26, 46, .98) 100%), linear-gradient(to bottom, to bottom,
-             rgba(10, 26, 46, .4),
-             #080a12);
+         background: radial-gradient(ellipse 55% 65% at 50% 42%, rgba(91, 104, 145, .25) 0, rgba(91, 104, 145, .12) 35%, transparent 75%), radial-gradient(ellipse at 50% 40%, rgba(10, 26, 46, .55) 0, rgba(10, 26, 46, .85) 60%, rgba(10, 26, 46, .98) 100%), linear-gradient(to bottom, rgba(10, 26, 46, .4), rgba(10, 26, 46, .95));
          animation: heroBreathe 8s ease-in-out infinite
        }
 
@@ -1408,11 +1406,6 @@
          color: var(--text-soft)
        }
 
-       .hero {
-         border-bottom: 0;
-         box-shadow: none;
-       }
-
        body.light-theme .hero {
          background-image: none
        }
@@ -1421,7 +1414,6 @@
          display: none
        }
 
-       /* CIVETTA */
        .home-owl-section {
          padding: .8rem 0;
          background-color: transparent !important
@@ -10574,10 +10566,14 @@
      </script>
      <script>
        /* ============================================================
-   1. PALETTE COSMICHE — temi "Echi di Sofia"
+   ECHI DI SOFIA — SFONDO COSMICO
+   - Desktop: stelle animate + braci + stelle cadenti
+   - Mobile : costellazione statica + elementi calmi
    ============================================================ */
+       /* ============================================================
+          1. PALETTE COSMICHE
+          ============================================================ */
        const palettes = {
-         // default del sito: oro caldo + bianco brillante → massimo contrasto
          sofia: {
            star: '255,244,214',
            ember: '255,178,84',
@@ -10630,37 +10626,141 @@
          canvas.style.width = window.innerWidth + 'px';
          canvas.style.height = window.innerHeight + 'px';
        }
-       /* ---------- particelle ---------- */
+       /* ---------- rilevamento device ---------- */
+       const isMobile =
+         window.matchMedia('(max-width: 720px)').matches ||
+         window.matchMedia('(pointer: coarse)').matches;
        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-       const STAR_COUNT = reduceMotion ? 80 : 260;
+       /* ============================================================
+          3. STELLE
+          - desktop: 260 stelle animate con twinkle
+          - mobile:  ~26 stelle fisse (costellazione statica)
+          ============================================================ */
+       const STAR_COUNT_DESKTOP = 150;
+       const CONSTELLATION_COUNT = 26;
+       const SHOW_CONSTELLATION_LINES = false; // true → collega le stelle con linee sottili
+       /* --- posizioni costellazione (deterministiche, adatte al brand) --- */
+       const constellationPositions = (() => {
+         const out = [];
+         const GOLDEN = 0.61803398875;
+         // due grappoli + qualche stella sparsa per non sembrare casuale
+         const clusters = [{
+             cx: 0.24,
+             cy: 0.28,
+             n: 9,
+             spread: 0.16
+           },
+           {
+             cx: 0.76,
+             cy: 0.58,
+             n: 8,
+             spread: 0.15
+           },
+           {
+             cx: 0.46,
+             cy: 0.82,
+             n: 5,
+             spread: 0.11
+           }
+         ];
+         for (const c of clusters) {
+           for (let i = 0; i < c.n; i++) {
+             const a = (i * GOLDEN) * Math.PI * 2 * 4;
+             const r = c.spread * (0.35 + ((i * GOLDEN) % 1) * 0.65);
+             out.push({
+               x: Math.min(0.96, Math.max(0.04, c.cx + Math.cos(a) * r)),
+               y: Math.min(0.94, Math.max(0.06, c.cy + Math.sin(a) * r * 0.9))
+             });
+           }
+         }
+         // sparse in alto e in basso per riempire
+         const sparse = [
+           [0.10, 0.12],
+           [0.90, 0.10],
+           [0.55, 0.08],
+           [0.88, 0.90],
+           [0.06, 0.72],
+           [0.50, 0.55]
+         ];
+         for (const [x, y] of sparse) out.push({
+           x,
+           y
+         });
+         return out.slice(0, CONSTELLATION_COUNT);
+       })();
+       /* --- costruzione stelle --- */
+       const stars = [];
+       if (!isMobile) {
+         // desktop: stelle animate
+         for (let i = 0; i < STAR_COUNT_DESKTOP; i++) {
+           stars.push({
+             x: Math.random(),
+             y: Math.random(),
+             r: Math.random() * 1.3 + 0.3,
+             phase: Math.random() * Math.PI * 2,
+             speed: 0.0006 + Math.random() * 0.0018,
+             drift: (Math.random() - 0.5) * 0.00005
+           });
+         }
+       } else {
+         // mobile: costellazione statica (nessun twinkle, nessun drift)
+         for (let i = 0; i < constellationPositions.length; i++) {
+           const p = constellationPositions[i];
+           stars.push({
+             x: p.x,
+             y: p.y,
+             r: 0.9 + Math.random() * 0.8, // leggermente più grandi per leggibilità
+             brightness: 0.55 + Math.random() * 0.4,
+             isHero: i % 5 === 0 // 1 su 5 ha un alone morbido
+           });
+         }
+       }
+       /* --- linee costellazione (opzionali) --- */
+       const constellationLines = [];
+       if (isMobile && SHOW_CONSTELLATION_LINES) {
+         const seen = new Set();
+         stars.forEach((a, i) => {
+           const nearest = stars
+             .map((b, j) => ({
+               j,
+               d: Math.hypot(a.x - b.x, a.y - b.y)
+             }))
+             .filter(x => x.j !== i)
+             .sort((x, y) => x.d - y.d)
+             .slice(0, 2);
+           for (const {
+               j
+             }
+             of nearest) {
+             const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+             if (!seen.has(key)) {
+               seen.add(key);
+               constellationLines.push([i, j]);
+             }
+           }
+         });
+       }
+       /* ---------- stelle volanti (solo desktop) ---------- */
        const EMBER_COUNT = reduceMotion ? 18 : 80;
-       const stars = Array.from({
-         length: STAR_COUNT
-       }, () => ({
-         x: Math.random(),
-         y: Math.random(),
-         r: Math.random() * 1.3 + 0.3,
-         phase: Math.random() * Math.PI * 2,
-         speed: 0.0006 + Math.random() * 0.0018,
-         drift: (Math.random() - 0.5) * 0.00005
-       }));
-       // "stelle volanti": salgono con leggera scia direzionale
-       const embers = Array.from({
-         length: EMBER_COUNT
-       }, () => ({
-         x: Math.random(),
-         y: Math.random(),
-         r: Math.random() * 1.6 + 0.6,
-         vy: 0.00032 + Math.random() * 0.0008,
-         vx: (Math.random() - 0.5) * 0.0004,
-         phase: Math.random() * Math.PI * 2,
-         amp: 0.010 + Math.random() * 0.028,
-         speed: 0.0005 + Math.random() * 0.0012
-       }));
+       const embers = [];
+       if (!isMobile) {
+         for (let i = 0; i < EMBER_COUNT; i++) {
+           embers.push({
+             x: Math.random(),
+             y: Math.random(),
+             r: Math.random() * 1.6 + 0.6,
+             vy: 0.00032 + Math.random() * 0.0008,
+             vx: (Math.random() - 0.5) * 0.0004,
+             phase: Math.random() * Math.PI * 2,
+             amp: 0.010 + Math.random() * 0.028,
+             speed: 0.0005 + Math.random() * 0.0012
+           });
+         }
+       }
        /* ---------- echi concentrici ---------- */
        const ripples = [];
        let nextRipple = 800;
-       /* ---------- stelle cadenti ---------- */
+       /* ---------- stella cadente (solo desktop) ---------- */
        let shootingStar = null;
        let nextShooting = 3200;
        /* ---------- nebulose ---------- */
@@ -10693,20 +10793,58 @@
            const cy = (n.y + Math.cos(t * n.sp * 1.3 + n.ph) * 0.055) * H;
            const rad = n.r * Math.max(W, H);
            const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
-           g.addColorStop(0, `rgba(${currentPalette.nebula}, 0.11)`);
-           g.addColorStop(0.45, `rgba(${currentPalette.nebula}, 0.05)`);
+           g.addColorStop(0, `rgba(${currentPalette.nebula}, ${isMobile ? 0.08 : 0.11})`);
+           g.addColorStop(0.45, `rgba(${currentPalette.nebula}, ${isMobile ? 0.04 : 0.05})`);
            g.addColorStop(1, `rgba(${currentPalette.nebula}, 0)`);
            ctx.fillStyle = g;
            ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
          }
        }
-       /* ---------- stelle fisse ---------- */
+       /* ---------- stelle ---------- */
        function drawStars(t) {
+         if (isMobile) {
+           /* ---- COSTELLAZIONE STATICA ---- */
+           // linee (se attive)
+           if (constellationLines.length) {
+             ctx.strokeStyle = `rgba(${currentPalette.star}, 0.08)`;
+             ctx.lineWidth = 0.7 * DPR;
+             for (const [i, j] of constellationLines) {
+               const a = stars[i],
+                 b = stars[j];
+               ctx.beginPath();
+               ctx.moveTo(a.x * W, a.y * H);
+               ctx.lineTo(b.x * W, b.y * H);
+               ctx.stroke();
+             }
+           }
+           // stelle
+           for (const s of stars) {
+             const r = (s.isHero ? s.r * 1.7 : s.r) * DPR;
+             const px = s.x * W,
+               py = s.y * H;
+             // alone morbido solo per le hero
+             if (s.isHero) {
+               const g = ctx.createRadialGradient(px, py, 0, px, py, r * 6);
+               g.addColorStop(0, `rgba(${currentPalette.star}, 0.22)`);
+               g.addColorStop(1, `rgba(${currentPalette.star}, 0)`);
+               ctx.fillStyle = g;
+               ctx.beginPath();
+               ctx.arc(px, py, r * 6, 0, Math.PI * 2);
+               ctx.fill();
+             }
+             // nucleo
+             ctx.beginPath();
+             ctx.arc(px, py, r, 0, Math.PI * 2);
+             ctx.fillStyle = `rgba(${currentPalette.star}, ${s.brightness})`;
+             ctx.fill();
+           }
+           return;
+         }
+         /* ---- DESKTOP: stelle animate ---- */
          for (const s of stars) {
            s.x += s.drift;
            if (s.x > 1) s.x -= 1;
            if (s.x < 0) s.x += 1;
-           // min alpha più alto → stelle sempre visibili, ma pulsano
            const a = 0.22 + Math.sin(t * s.speed + s.phase) * 0.42;
            ctx.beginPath();
            ctx.arc(s.x * W, s.y * H, s.r * DPR, 0, Math.PI * 2);
@@ -10714,8 +10852,9 @@
            ctx.fill();
          }
        }
-       /* ---------- stelle volanti con scia ---------- */
+       /* ---------- stelle volanti (solo desktop) ---------- */
        function drawEmbers(t) {
+         if (isMobile) return;
          for (const e of embers) {
            e.y -= e.vy;
            e.x += e.vx;
@@ -10729,7 +10868,6 @@
            const y = e.y * H;
            const a = 0.32 + Math.sin(t * e.speed * 3.1 + e.phase) * 0.42;
            const alpha = Math.max(0.14, Math.min(0.98, a));
-           // scia: piccolo segmento verticale
            const tailY = y + e.r * 4 * DPR;
            const grad = ctx.createLinearGradient(x, y, x, tailY);
            grad.addColorStop(0, `rgba(${currentPalette.ember}, ${alpha})`);
@@ -10740,27 +10878,30 @@
            ctx.moveTo(x, y);
            ctx.lineTo(x, tailY);
            ctx.stroke();
-           // nucleo luminoso
            ctx.beginPath();
            ctx.arc(x, y, e.r * DPR, 0, Math.PI * 2);
            ctx.fillStyle = `rgba(${currentPalette.star}, ${alpha})`;
            ctx.fill();
          }
        }
-       /* ---------- echi concentrici (tema "Echi di Sofia") ---------- */
+       /* ---------- echi concentrici ---------- */
        function drawRipples(t) {
-         if (!reduceMotion && t > nextRipple) {
+         if (reduceMotion) return;
+         const interval = isMobile ? 5000 : 2400;
+         const jitter = isMobile ? 3000 : 2200;
+         if (t > nextRipple) {
            ripples.push({
              r: 0,
              life: 1,
              x: 0.5 + (Math.random() - 0.5) * 0.3,
              y: 0.5 + (Math.random() - 0.5) * 0.25
            });
-           nextRipple = t + 2400 + Math.random() * 2200;
+           nextRipple = t + interval + Math.random() * jitter;
          }
+         const speed = isMobile ? 0.4 : 0.6;
          for (let i = ripples.length - 1; i >= 0; i--) {
            const rp = ripples[i];
-           rp.r += (Math.max(W, H) * 0.006) * 0.6;
+           rp.r += (Math.max(W, H) * 0.006) * speed;
            rp.life -= 0.006;
            if (rp.life <= 0) {
              ripples.splice(i, 1);
@@ -10768,7 +10909,7 @@
            }
            ctx.beginPath();
            ctx.arc(rp.x * W, rp.y * H, rp.r, 0, Math.PI * 2);
-           ctx.strokeStyle = `rgba(${currentPalette.star}, ${0.18 * rp.life})`;
+           ctx.strokeStyle = `rgba(${currentPalette.star}, ${(isMobile ? 0.13 : 0.18) * rp.life})`;
            ctx.lineWidth = 1.1 * DPR;
            ctx.stroke();
          }
@@ -10776,8 +10917,8 @@
        /* ---------- fiume di luce ---------- */
        function drawRiver(t) {
          const baseY = H * 0.9;
-         const step = 14 * DPR;
-         const useShadow = DPR >= 1.5;
+         const step = (isMobile ? 22 : 14) * DPR;
+         const useShadow = DPR >= 1.5 && !isMobile;
          for (let i = 0; i < 3; i++) {
            ctx.beginPath();
            const amp = H * (0.012 + i * 0.007);
@@ -10800,9 +10941,10 @@
          }
          ctx.shadowBlur = 0;
        }
-       /* ---------- stella cadente ---------- */
+       /* ---------- stella cadente (solo desktop) ---------- */
        function drawShooting(t) {
-         if (!shootingStar && t > nextShooting && !reduceMotion) {
+         if (isMobile || reduceMotion) return;
+         if (!shootingStar && t > nextShooting) {
            shootingStar = {
              x: Math.random() * 0.6 * W,
              y: Math.random() * 0.4 * H,
@@ -10842,15 +10984,17 @@
          ctx.fillStyle = `rgba(255,255,255, ${0.95 * s.life})`;
          ctx.fill();
        }
-       /* ---------- loop ---------- */
+       /* ============================================================
+          4. LOOP
+          ============================================================ */
        function animate(t) {
          ctx.clearRect(0, 0, W, H);
          drawNebulae(t);
          drawRipples(t); // echi sotto le stelle
-         drawStars(t);
-         drawEmbers(t);
+         drawStars(t); // costellazione statica su mobile
+         drawEmbers(t); // attivo solo desktop
          drawRiver(t);
-         drawShooting(t);
+         drawShooting(t); // attivo solo desktop
          requestAnimationFrame(animate);
        }
        resizeCanvas();
