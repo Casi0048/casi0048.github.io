@@ -10654,7 +10654,9 @@
        const isMobile =
          window.matchMedia('(max-width: 720px)').matches ||
          window.matchMedia('(pointer: coarse)').matches;
-       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+       const reduceMotion = window.matchMedia(
+         '(prefers-reduced-motion: reduce)'
+       ).matches;
        /* ============================================================
           3. STELLE
           - desktop: 260 stelle animate con twinkle
@@ -10817,8 +10819,14 @@
            const cy = (n.y + Math.cos(t * n.sp * 1.3 + n.ph) * 0.055) * H;
            const rad = n.r * Math.max(W, H);
            const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
-           g.addColorStop(0, `rgba(${currentPalette.nebula}, ${isMobile ? 0.08 : 0.11})`);
-           g.addColorStop(0.45, `rgba(${currentPalette.nebula}, ${isMobile ? 0.04 : 0.05})`);
+           g.addColorStop(
+             0,
+             `rgba(${currentPalette.nebula}, ${isMobile ? 0.10 : 0.14})`
+           );
+           g.addColorStop(
+             0.45,
+             `rgba(${currentPalette.nebula}, ${isMobile ? 0.045 : 0.065})`
+           );
            g.addColorStop(1, `rgba(${currentPalette.nebula}, 0)`);
            ctx.fillStyle = g;
            ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
@@ -10955,7 +10963,7 @@
                Math.sin(u * 3.1 + phase * 0.8) * amp * 0.25;
              x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
            }
-           ctx.strokeStyle = `rgba(${currentPalette.river}, ${0.26 - i * 0.065})`;
+           ctx.strokeStyle = `rgba(${currentPalette.river}, ${0.30 - i * 0.07})`;
            ctx.lineWidth = Math.max(0.6, (2.2 - i * 0.55) * DPR);
            if (useShadow) {
              ctx.shadowBlur = 12;
@@ -11009,9 +11017,11 @@
          ctx.fill();
        }
        /* ============================================================
-          4. LOOP
+          4. LOOP — GESTIONE OTTIMIZZATA
           ============================================================ */
-       function animate(t) {
+       let animationId = 0;
+
+       function renderFrame(t) {
          ctx.clearRect(0, 0, W, H);
          drawNebulae(t);
          drawRipples(t); // echi sotto le stelle
@@ -11019,20 +11029,62 @@
          drawEmbers(t); // attivo solo desktop
          drawRiver(t);
          drawShooting(t); // attivo solo desktop
-         requestAnimationFrame(animate);
        }
+
+       function animate(t) {
+         animationId = 0;
+         if (document.hidden) return;
+         renderFrame(t);
+         if (!reduceMotion) {
+           animationId = requestAnimationFrame(animate);
+         }
+       }
+
+       function startAnimation() {
+         if (document.hidden || animationId) return;
+         if (reduceMotion) {
+           renderFrame(0);
+           return;
+         }
+         animationId = requestAnimationFrame(animate);
+       }
+
+       function stopAnimation() {
+         if (animationId) {
+           cancelAnimationFrame(animationId);
+           animationId = 0;
+         }
+       }
+       /* Inizializzazione */
        resizeCanvas();
-       requestAnimationFrame(animate);
+       startAnimation();
+       /* Sospensione quando la pagina non è visibile */
+       document.addEventListener('visibilitychange', () => {
+         if (document.hidden) {
+           stopAnimation();
+         } else {
+           startAnimation();
+         }
+       });
+       /* Ridimensionamento */
        let resizeTimer;
        window.addEventListener('resize', () => {
          clearTimeout(resizeTimer);
-         resizeTimer = setTimeout(resizeCanvas, 140);
+         resizeTimer = setTimeout(() => {
+           resizeCanvas();
+           if (reduceMotion) {
+             renderFrame(0);
+           }
+         }, 140);
        });
        /* ---------- API pubblica per cambiare palette ---------- */
        window.setCosmicMode = function(mode) {
          if (palettes[mode]) {
            currentPalette = palettes[mode];
            document.body.dataset.mode = mode;
+           if (reduceMotion && !document.hidden) {
+             renderFrame(0);
+           }
          }
        };
      </script>
