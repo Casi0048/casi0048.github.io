@@ -2069,9 +2069,23 @@
          margin: 0 auto 48px;
          align-items: start;
          position: relative;
-         z-index: 1
+         z-index: 1;
        }
 
+       /* ============================================================
+   OPACITÀ UNIFORME DELLE 3 COLONNE
+   (per rendere visibile il watermark dietro)
+   ============================================================ */
+       .col-sinistra,
+       .col-centrale,
+       .col-destra {
+         opacity: var(--focus-op, 1);
+         transition: opacity .6s var(--ease-expo, ease);
+       }
+
+       /* ============================================================
+   COLONNA SINISTRA
+   ============================================================ */
        .col-sinistra {
          position: sticky;
          top: 20px;
@@ -2079,7 +2093,7 @@
          background: var(--surface);
          border: 1px solid var(--border);
          border-radius: var(--radius);
-         backdrop-filter: blur(12px)
+         backdrop-filter: blur(12px);
        }
 
        .col-sinistra h2 {
@@ -2091,41 +2105,47 @@
          letter-spacing: 2px;
          text-transform: uppercase;
          color: var(--gold);
-         border-bottom: 1px solid var(--gold-line)
+         border-bottom: 1px solid var(--gold-line);
        }
 
        .col-sinistra h2:first-child {
-         margin-top: 0
+         margin-top: 0;
        }
 
        .box li a,
        .col-sinistra li a {
          display: block;
-         font-family: var(--serif)
+         font-family: var(--serif);
        }
 
        .col-sinistra li a {
          padding: 7px 2px;
          font-size: .93rem;
          color: var(--text-soft);
-         transition: color .25s ease, padding-left .25s ease
+         transition: color .25s ease, padding-left .25s ease;
        }
 
        .col-sinistra li a:hover {
          color: var(--gold);
-         padding-left: 6px
+         padding-left: 6px;
        }
 
+       /* ============================================================
+   COLONNA CENTRALE
+   ============================================================ */
        .col-centrale {
-         min-width: 0
+         min-width: 0;
        }
 
+       /* ============================================================
+   COLONNA DESTRA
+   ============================================================ */
        .col-destra {
          position: sticky;
          top: 20px;
          display: flex;
          flex-direction: column;
-         gap: 16px
+         gap: 16px;
        }
 
        .box {
@@ -2245,9 +2265,14 @@
        .giardino.is-visible,
        .quiz-filosofia.is-visible,
        .ua.is-visible {
-         opacity: calc(1 * var(--focus-op, 1));
+         opacity: var(--focus-op, 1);
          transform: translateY(0) scale(var(--focus-scale, 1));
-         transition: opacity .6s var(--ease-expo), transform .6s var(--ease-expo), border-color .3s ease, background .3s ease
+         transition:
+           opacity .6s var(--ease-expo),
+           transform .6s var(--ease-expo),
+           border-color .3s ease,
+           background-color .3s ease;
+         /* ← shorthand → proprietà singola */
        }
 
        .atlante {
@@ -6788,53 +6813,55 @@
        body[data-mode="notturno"] .vignette {
          background: radial-gradient(ellipse at 50% 45%, transparent 28%, rgba(0, 0, 0, .88) 100%);
        }
-         /* ===== CSS INIZIO WATERMARK ===== */
-   .sofia-watermark {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-}
 
-.watermark-name {
-    display: block;
-    font-family: serif;
-    font-size: 24px;
-    letter-spacing: .3em;
-    color: #c9ad70;
-    opacity: .20;
-    margin-bottom: 15px;
-}
+       /* ===== CSS INIZIO WATERMARK ===== */
+       .sofia-watermark {
+         position: fixed;
+         inset: 0;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         justify-content: center;
+         pointer-events: none;
+         user-select: none;
+         z-index: 0;
+       }
 
-.watermark-greek {
-    display: block;
-    font-family: serif;
-    font-size: clamp(100px, 22vw, 340px);
-    letter-spacing: .12em;
-    color: #c9ad70;
-    opacity: .075;
-}
-     /* Nasconde il watermark sui dispositivi mobili */
-@media (max-width: 768px) {
-    .sofia-watermark {
-        display: none;
-    }
-} 
-  /* ===== CSS FINE WATERMARK ===== */
-      
+       .watermark-name {
+         display: block;
+         font-family: serif;
+         font-size: 24px;
+         letter-spacing: .3em;
+         color: #c9ad70;
+         opacity: .20;
+         margin-bottom: 15px;
+       }
+
+       .watermark-greek {
+         display: block;
+         font-family: serif;
+         font-size: clamp(100px, 22vw, 340px);
+         letter-spacing: .12em;
+         color: #c9ad70;
+         opacity: .075;
+       }
+
+       /* Nasconde il watermark sui dispositivi mobili */
+       @media (max-width: 768px) {
+         .sofia-watermark {
+           display: none;
+         }
+       }
+
+       /* ===== CSS FINE WATERMARK ===== */
      </style>
    </head>
 
    <BODY>
-   <div class="sofia-watermark" aria-hidden="true">
-    <div class="watermark-name">ECHI DI SOFIA</div>
-    <div class="watermark-greek">ΣΟΦΙΑ</div>
-</div>
+     <div class="sofia-watermark" aria-hidden="true">
+       <div class="watermark-name">ECHI DI SOFIA</div>
+       <div class="watermark-greek">ΣΟΦΙΑ</div>
+     </div>
      <!-- ============ SFONDO COSMICO ============ -->
      <canvas id="cosmos" aria-hidden="true"></canvas>
      <div class="vignette" aria-hidden="true"></div>
