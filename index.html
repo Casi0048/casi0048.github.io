@@ -802,7 +802,8 @@
          --dur-slow: 560ms;
          --torna-su-bg: var(--gold);
          --torna-su-color: var(--bg);
-         --torna-su-shadow: rgba(239, 191, 4, .3)
+         --torna-su-shadow: rgba(239, 191, 4, .3);
+         --hero-theme-op: 1;
        }
 
        body.light-theme {
@@ -821,7 +822,9 @@
          --torna-su-bg: #008a56;
          --torna-su-color: #ffffff;
          --torna-su-shadow: rgba(0, 138, 86, 0.25);
+        --hero-theme-op: .35;
          background: radial-gradient(circle at 50% -10%, rgba(0, 138, 86, .06), transparent 50%), var(--bg)
+       
        }
 
        html {
@@ -1399,7 +1402,7 @@ html.light-theme body .hero::before {
       rgba(242, 247, 244, .40),
       #e4eee8) !important;
 }
-       .hero::after {
+     .hero::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1411,13 +1414,10 @@ html.light-theme body .hero::before {
   background-position: center calc(30% - 20px);
   background-size: cover;
 
-  opacity: var(--hero-op, 1);
+  opacity: calc(var(--hero-op, 1) * var(--hero-theme-op, 1));
   transition: opacity .12s linear;
 }
-body.light-theme .hero,
-html.light-theme body .hero {
-  --hero-op: .35;
-}
+
        .hero>.container {
          position: relative;
          z-index: 2
