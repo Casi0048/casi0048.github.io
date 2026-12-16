@@ -1399,7 +1399,28 @@
   background-size: cover;
   opacity: var(--hero-op, 1);
 }
+/* --hero-op: colpisce .hero direttamente, vince su qualsiasi dichiarazione su .hero */
+body.light-theme .hero,
+html.light-theme body .hero {
+  --hero-op: .35;
+}
 
+/* ::before chiaro in tema chiaro, con !important per sicurezza */
+body.light-theme .hero::before,
+html.light-theme body .hero::before {
+  background:
+    radial-gradient(ellipse 55% 65% at 50% 42%,
+      rgba(140, 170, 220, .18) 0,
+      rgba(140, 170, 220, .08) 35%,
+      transparent 75%),
+    radial-gradient(ellipse at 50% 40%,
+      rgba(242, 247, 244, .55) 0,
+      rgba(242, 247, 244, .82) 60%,
+      #e4eee8 100%),
+    linear-gradient(to bottom,
+      rgba(242, 247, 244, .40),
+      #e4eee8) !important;
+}
        .hero>.container {
          position: relative;
          z-index: 2
