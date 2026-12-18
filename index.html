@@ -894,28 +894,113 @@
          margin: 0 auto;
        }
 
-       /* ---------------------------------------------------------------
-   SFONDO COSMICO
-   --------------------------------------------------------------- */
-       .cosmic-sky {
-         position: fixed;
-         inset: 0;
-         z-index: -1;
-         display: block;
-         pointer-events: none;
-         will-change: transform;
-         transform: translateZ(0);
-         opacity: 0;
-         transition: opacity 1s ease-in-out;
-       }
 
-       .cosmic-sky.loaded {
-         opacity: 1;
-       }
 
-       body.light-theme .cosmic-sky {
-         display: none;
-       }
+/* ===== CIELO COSMICO BLU – TEMA SCURO ===== */
+
+html[data-theme="dark"] .cosmic-canvas {
+  background-color: #5a8fc4;
+
+  background-image:
+    radial-gradient(
+      ellipse at 18% 20%,
+      rgba(180, 215, 245, 0.55) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 82% 72%,
+      rgba(165, 205, 240, 0.50) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(150, 195, 235, 0.35) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      #6aa0d0 0%,
+      #4d84b5 50%,
+      #6ba2d2 100%
+    );
+}
+
+html[data-theme="dark"] .cosmic-canvas .star {
+  --star-opacity: .45;
+  mix-blend-mode: soft-light;   /* si fondono col fondo chiaro */
+}
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      opacity: var(--star-opacity);
+      animation: twinkle var(--dur, 4s) ease-in-out infinite alternate;
+      will-change: transform, opacity;
+      transition: transform 0.15s ease-out;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.05; transform: scale(0.7); }
+      100% { opacity: var(--star-opacity); transform: scale(1.3); }
+    }
+
+    .nebula {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.13;
+      animation: drift 30s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      100% { transform: translate(40px, -30px) scale(1.15) rotate(5deg); }
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border: 1px solid var(--accent-glow);
+      border-radius: 50%;
+      opacity: 0.18;
+      animation: orbit-spin 45s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes orbit-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Polvere cosmica / particelle fluttuanti */
+    .dust {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0;
+      animation: float-dust var(--dust-dur, 12s) linear infinite;
+      animation-delay: var(--dust-delay, 0s);
+      will-change: transform, opacity;
+    }
+
+    @keyframes float-dust {
+      0% { opacity: 0; transform: translateY(0) translateX(0); }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-120px) translateX(var(--dust-x, 30px)); }
+    }
+
+    /* ===== LAYOUT ===== */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1920px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+
 
        /* ---------------------------------------------------------------
    ACCESSIBILITÀ
@@ -5679,10 +5764,6 @@
          }
        }
 
-       @media (max-width:768px) {
-         .cosmic-sky {
-           display: none
-         }
 
          .heraclitus-clock,
          .knowledge-tree {
@@ -7065,23 +7146,73 @@
            height: 50px
          }
        }
+
+
+
+
+
+       /* Anelli orbitanti attorno al centro */
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  animation: orbitSpin linear infinite;
+}
+
+@keyframes orbitSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Polvere cosmica */
+.dust {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: dustDrift var(--dust-dur, 12s) ease-in-out var(--dust-delay, 0s) infinite;
+}
+
+@keyframes dustDrift {
+  0%   { opacity: 0;   transform: translate(0, 0); }
+  20%  { opacity: .55; }
+  80%  { opacity: .25; }
+  100% { opacity: 0;   transform: translate(var(--dust-x, 30px), -40px); }
+}
+
+/* Fade-in del canvas (opzionale ma consigliato) */
+html, body {
+  position: relative;       /* containing block per l'absolute */
+  min-height: 100%;
+}
+
+.cosmic-canvas {
+  position: absolute;       /* non più fixed */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;             /* = 100% dell'altezza del body */
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.cosmic-canvas.loaded { opacity: 1; }
      </style>
    </head>
 
    <BODY>
-     <template id="cosmic-sky-template">
-       <svg class="cosmic-sky" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-         <defs>
-           <linearGradient id="skyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-             <stop offset="0%" stop-color="#0a1a2e" />
-             <stop offset="38%" stop-color="#0f2540" />
-             <stop offset="72%" stop-color="#152e50" />
-             <stop offset="100%" stop-color="#0a1628" />
-           </linearGradient>
-         </defs>
-         <rect x="0" y="0" width="1920" height="1080" fill="url(#skyGradient)" />
-       </svg>
-     </template>
+      <!-- Sfondo cosmico animato -->
+  <div class="cosmic-canvas" id="cosmicCanvas" aria-hidden="true"></div>
+
+
+  <div class="page-wrapper">
      <div class=sofia-watermark aria-hidden=true>
        <div class=watermark-name>ECHI DI SOFIA</div>
        <div class=watermark-greek>ΣΟΦΙΑ</div>
@@ -10889,16 +11020,7 @@
          }) : o())
        }(), setTimeout(ensureParadoxVisible, 2500), window.openParadox = openParadox, window.toggleSolution = toggleSolution, window.ensureParadoxVisible = ensureParadoxVisible
      </script>
-     <script>
-       document.addEventListener("DOMContentLoaded", (function() {
-         var e = document.getElementById("cosmic-sky-template");
-         if (e) {
-           var t = e.content.cloneNode(!0),
-             d = t.querySelector(".cosmic-sky");
-           d && (document.body.prepend(t), d.classList.add("loaded"))
-         }
-       }))
-     </script>
+     
      <script>
        window.gtranslateSettings = {
          default_language: "it",
@@ -10926,367 +11048,247 @@
        }))
      </script>
      <script>
-       const palettes = {
-         sofia: {
-           star: "255,244,214",
-           ember: "255,178,84",
-           river: "255,150,72",
-           nebula: "128,74,200"
-         }
-       };
-       let currentPalette = palettes.sofia;
-       const canvas = document.getElementById("cosmos"),
-         ctx = canvas.getContext("2d", {
-           alpha: !0
-         });
-       let W = 0,
-         H = 0,
-         DPR = 1;
+(function() {
+  'use strict';
 
-       function resizeCanvas() {
-         DPR = Math.min(window.devicePixelRatio || 1, 1.5);
-         W = Math.floor(window.innerWidth * DPR);
-         H = Math.floor(window.innerHeight * DPR);
-         canvas.width = W;
-         canvas.height = H;
-         canvas.style.width = window.innerWidth + "px";
-         canvas.style.height = window.innerHeight + "px";
-       }
-       const isMobile = window.matchMedia("(max-width: 720px)").matches || window.matchMedia("(pointer: coarse)").matches,
-         reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-         STAR_COUNT_DESKTOP = 60,
-         CONSTELLATION_COUNT = 26,
-         constellationPositions = (() => {
-           const t = [];
-           const e = .61803398875;
-           const clusters = [{
-               cx: .24,
-               cy: .28,
-               n: 9,
-               spread: .16
-             },
-             {
-               cx: .76,
-               cy: .58,
-               n: 8,
-               spread: .15
-             },
-             {
-               cx: .46,
-               cy: .82,
-               n: 5,
-               spread: .11
-             }
-           ];
-           for (const r of clusters)
-             for (let a = 0; a < r.n; a++) {
-               const n = a * e * Math.PI * 2 * 4,
-                 o = r.spread * (.35 + a * e % 1 * .65);
-               t.push({
-                 x: Math.min(.96, Math.max(.04, r.cx + Math.cos(n) * o)),
-                 y: Math.min(.94, Math.max(.06, r.cy + Math.sin(n) * o * .9))
-               });
-             }
-           const extra = [
-             [.1, .12],
-             [.9, .1],
-             [.55, .08],
-             [.88, .9],
-             [.06, .72],
-             [.5, .55]
-           ];
-           for (const [x, y] of extra) t.push({
-             x,
-             y
-           });
-           return t.slice(0, CONSTELLATION_COUNT);
-         })(),
-         stars = [];
-       if (isMobile) {
-         for (let t = 0; t < constellationPositions.length; t++) {
-           const e = constellationPositions[t];
-           stars.push({
-             x: e.x,
-             y: e.y,
-             r: .9 + .8 * Math.random(),
-             brightness: .55 + .4 * Math.random(),
-             isHero: t % 5 == 0
-           });
-         }
-       } else {
-         for (let t = 0; t < STAR_COUNT_DESKTOP; t++) {
-           stars.push({
-             x: Math.random(),
-             y: Math.random(),
-             r: 1.3 * Math.random() + .3,
-             phase: Math.random() * Math.PI * 2,
-             speed: 6e-4 + .0018 * Math.random(),
-             drift: 5e-5 * (Math.random() - .5)
-           });
-         }
-       }
-       const EMBER_COUNT = reduceMotion ? 18 : 80,
-         embers = [];
-       if (!isMobile)
-         for (let t = 0; t < EMBER_COUNT; t++)
-           embers.push({
-             x: Math.random(),
-             y: Math.random(),
-             r: 1.6 * Math.random() + .6,
-             vy: 32e-5 + 8e-4 * Math.random(),
-             vx: 4e-4 * (Math.random() - .5),
-             phase: Math.random() * Math.PI * 2,
-             amp: .01 + .028 * Math.random(),
-             speed: 5e-4 + .0012 * Math.random()
-           });
-       const ripples = [];
-       let nextRipple = 800,
-         shootingStar = null,
-         nextShooting = 3200;
-       const NEBULAE = [{
-           x: .24,
-           y: .28,
-           r: .52,
-           sp: 75e-6,
-           ph: 0
-         },
-         {
-           x: .78,
-           y: .62,
-           r: .58,
-           sp: 55e-6,
-           ph: 2.1
-         },
-         {
-           x: .5,
-           y: .95,
-           r: .46,
-           sp: 95e-6,
-           ph: 4.2
-         }
-       ];
+  /* ================================================================
+     1. SEZIONI ESPANDIBILI
+     ================================================================ */
+  document.querySelectorAll('.section-header').forEach(function(header) {
+    header.addEventListener('click', function() {
+      const section = this.closest('.section');
+      const isOpen = section.classList.contains('open');
+      section.classList.toggle('open');
+      this.setAttribute('aria-expanded', String(!isOpen));
+    });
+    header.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        this.click();
+      }
+    });
+  });
 
-       function drawNebulae(t) {
-         for (const e of NEBULAE) {
-           const a = (e.x + .075 * Math.sin(t * e.sp + e.ph)) * W,
-             r = (e.y + .055 * Math.cos(t * e.sp * 1.3 + e.ph)) * H,
-             n = e.r * Math.max(W, H),
-             o = ctx.createRadialGradient(a, r, 0, a, r, n);
-           o.addColorStop(0, `rgba(${currentPalette.nebula}, ${isMobile ? .1 : .14})`);
-           o.addColorStop(.45, `rgba(${currentPalette.nebula}, ${isMobile ? .045 : .065})`);
-           o.addColorStop(1, `rgba(${currentPalette.nebula}, 0)`);
-           ctx.fillStyle = o;
-           ctx.fillRect(a - n, r - n, 2 * n, 2 * n);
-         }
-       }
+  /* ================================================================
+     2. SELETTORE TEMI
+     Il CSS usa body.light-theme (non [data-theme]).
+     Per compatibilità scrivo anche data-theme su <html>.
+     ================================================================ */
+  const themeButtons = document.querySelectorAll('.theme-btn');
+  const bodyEl = document.body;
 
-       function drawStars(t) {
-         if (isMobile) {
-           for (const s of stars) {
-             const e = (s.isHero ? 1.7 * s.r : s.r) * DPR,
-               a = s.x * W,
-               r = s.y * H;
-             if (s.isHero) {
-               const g = ctx.createRadialGradient(a, r, 0, a, r, 6 * e);
-               g.addColorStop(0, `rgba(${currentPalette.star}, 0.22)`);
-               g.addColorStop(1, `rgba(${currentPalette.star}, 0)`);
-               ctx.fillStyle = g;
-               ctx.beginPath();
-               ctx.arc(a, r, 6 * e, 0, 2 * Math.PI);
-               ctx.fill();
-             }
-             ctx.beginPath();
-             ctx.arc(a, r, e, 0, 2 * Math.PI);
-             ctx.fillStyle = `rgba(${currentPalette.star}, ${s.brightness})`;
-             ctx.fill();
-           }
-         } else {
-           for (const e of stars) {
-             e.x += e.drift;
-             if (e.x > 1) e.x -= 1;
-             if (e.x < 0) e.x += 1;
-             const a = .22 + .42 * Math.sin(t * e.speed + e.phase);
-             ctx.beginPath();
-             ctx.arc(e.x * W, e.y * H, e.r * DPR, 0, 2 * Math.PI);
-             ctx.fillStyle = `rgba(${currentPalette.star}, ${Math.max(.18, Math.min(.96, a))})`;
-             ctx.fill();
-           }
-         }
-       }
+  function setTheme(isLight) {
+    bodyEl.classList.toggle('light-theme', isLight);
+    document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+  }
 
-       function drawEmbers(t) {
-         if (!isMobile)
-           for (const e of embers) {
-             e.y -= e.vy;
-             e.x += e.vx;
-             if (e.y < -.06) {
-               e.y = 1.06;
-               e.x = Math.random();
-             }
-             if (e.x < -.02) e.x = 1.02;
-             if (e.x > 1.02) e.x = -.02;
-             const a = (e.x + Math.sin(t * e.speed + e.phase) * e.amp) * W,
-               r = e.y * H,
-               n = .32 + .42 * Math.sin(t * e.speed * 3.1 + e.phase),
-               o = Math.max(.14, Math.min(.98, n)),
-               i = r + 4 * e.r * DPR,
-               s = ctx.createLinearGradient(a, r, a, i);
-             s.addColorStop(0, `rgba(${currentPalette.ember}, ${o})`);
-             s.addColorStop(1, `rgba(${currentPalette.ember}, 0)`);
-             ctx.strokeStyle = s;
-             ctx.lineWidth = .9 * e.r * DPR;
-             ctx.beginPath();
-             ctx.moveTo(a, r);
-             ctx.lineTo(a, i);
-             ctx.stroke();
-             ctx.beginPath();
-             ctx.arc(a, r, e.r * DPR, 0, 2 * Math.PI);
-             ctx.fillStyle = `rgba(${currentPalette.star}, ${o})`;
-             ctx.fill();
-           }
-       }
+  function isDarkTheme() {
+    return !bodyEl.classList.contains('light-theme');
+  }
 
-       function drawRipples(t) {
-         if (reduceMotion) return;
-         const e = isMobile ? 5e3 : 2400,
-           a = isMobile ? 3e3 : 2200;
-         if (t > nextRipple) {
-           ripples.push({
-             r: 0,
-             life: 1,
-             x: .5 + .3 * (Math.random() - .5),
-             y: .5 + .25 * (Math.random() - .5)
-           });
-           nextRipple = t + e + Math.random() * a;
-         }
-         const r = isMobile ? .4 : .6;
-         for (let t2 = ripples.length - 1; t2 >= 0; t2--) {
-           const e2 = ripples[t2];
-           e2.r += .006 * Math.max(W, H) * r;
-           e2.life -= .006;
-           if (e2.life <= 0) {
-             ripples.splice(t2, 1);
-           } else {
-             ctx.beginPath();
-             ctx.arc(e2.x * W, e2.y * H, e2.r, 0, 2 * Math.PI);
-             ctx.strokeStyle = `rgba(${currentPalette.star}, ${(isMobile ? .13 : .18) * e2.life})`;
-             ctx.lineWidth = 1.1 * DPR;
-             ctx.stroke();
-           }
-         }
-       }
+  themeButtons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const theme = this.getAttribute('data-theme');
+      setTheme(theme === 'light');
+      themeButtons.forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      generateCosmos();
+    });
+    btn.addEventListener('mousemove', function(e) {
+      const r = this.getBoundingClientRect();
+      this.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      this.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
 
-       function drawRiver(t) {
-         const e = .9 * H,
-           a = (isMobile ? 22 : 14) * DPR,
-           r = DPR >= 1.5 && !isMobile;
-         for (let n = 0; n < 3; n++) {
-           ctx.beginPath();
-           const o = H * (.012 + .007 * n),
-             i = t * (42e-5 + 21e-5 * n) + 1.7 * n;
-           for (let t2 = 0; t2 <= W + a; t2 += a) {
-             const a2 = t2 / W,
-               r2 = e + Math.sin(6.2 * a2 + i) * o + Math.sin(13.4 * a2 + 1.7 * i) * o * .42 + Math.sin(3.1 * a2 + .8 * i) * o * .25;
-             if (t2 === 0) ctx.moveTo(t2, r2);
-             else ctx.lineTo(t2, r2);
-           }
-           ctx.strokeStyle = `rgba(${currentPalette.river}, ${.3 - .07 * n})`;
-           ctx.lineWidth = Math.max(.6, (2.2 - .55 * n) * DPR);
-           if (r) {
-             ctx.shadowBlur = 12;
-             ctx.shadowColor = `rgba(${currentPalette.river}, 0.55)`;
-           }
-           ctx.stroke();
-         }
-         ctx.shadowBlur = 0;
-       }
+  /* ================================================================
+     3. SFONDO COSMICO
+     `cosmicCanvas` è un <div> (innerHTML con bambini funziona solo lì).
+     Se nel tuo HTML è un <canvas>, va cambiato in <div>.
+     ================================================================ */
+  const canvas = document.getElementById('cosmicCanvas');
 
-       function drawShooting(t) {
-         if (isMobile || reduceMotion) return;
-         if (!shootingStar && t > nextShooting) {
-           shootingStar = {
-             x: .6 * Math.random() * W,
-             y: .4 * Math.random() * H,
-             len: 150 + 130 * Math.random(),
-             vx: (3.4 + 2.4 * Math.random()) * DPR,
-             vy: (1.5 + 1.4 * Math.random()) * DPR,
-             life: 1
-           };
-           nextShooting = t + 6e3 + 9e3 * Math.random();
-         }
-         if (!shootingStar) return;
-         const e = shootingStar;
-         e.x += e.vx;
-         e.y += e.vy;
-         e.life -= .012;
-         if (e.life <= 0 || e.x > W + 100 || e.y > H + 100) {
-           shootingStar = null;
-           return;
-         }
-         const a = Math.hypot(e.vx, e.vy),
-           r = e.x - e.vx / a * e.len,
-           n = e.y - e.vy / a * e.len,
-           o = ctx.createLinearGradient(r, n, e.x, e.y);
-         o.addColorStop(0, `rgba(${currentPalette.star}, 0)`);
-         o.addColorStop(1, `rgba(${currentPalette.star}, ${.9 * e.life})`);
-         ctx.beginPath();
-         ctx.moveTo(r, n);
-         ctx.lineTo(e.x, e.y);
-         ctx.strokeStyle = o;
-         ctx.lineWidth = 1.8 * DPR;
-         ctx.shadowBlur = 18;
-         ctx.shadowColor = `rgba(${currentPalette.star}, 0.85)`;
-         ctx.stroke();
-         ctx.shadowBlur = 0;
-         ctx.beginPath();
-         ctx.arc(e.x, e.y, 1.9 * DPR, 0, 2 * Math.PI);
-         ctx.fillStyle = `rgba(255,255,255, ${.95 * e.life})`;
-         ctx.fill();
-       }
-       let resizeTimer, animationId = 0;
+  function generateCosmos() {
+    if (!canvas) return;
+    canvas.innerHTML = '';
 
-       function renderFrame(t) {
-         ctx.clearRect(0, 0, W, H);
-         drawNebulae(t);
-         drawRipples(t);
-         drawStars(t);
-         drawEmbers(t);
-         drawRiver(t);
-         drawShooting(t);
-       }
+    const dark = isDarkTheme();
+    const fragment = document.createDocumentFragment();
 
-       function animate(t) {
-         animationId = 0;
-         if (document.hidden) return;
-         renderFrame(t);
-         if (!reduceMotion) animationId = requestAnimationFrame(animate);
-       }
+    /* Stelle */
+    for (let i = 0; i < 200; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.4 + 0.4;
+      star.style.width  = size + 'px';
+      star.style.height = size + 'px';
+      star.style.left   = Math.random() * 100 + '%';
+      star.style.top    = Math.random() * 100 + '%';
+      star.style.setProperty('--dur', (Math.random() * 5 + 2) + 's');
+      star.style.animationDelay = (Math.random() * 5) + 's';
 
-       function startAnimation() {
-         if (document.hidden || animationId) return;
-         if (reduceMotion) renderFrame(0);
-         else animationId = requestAnimationFrame(animate);
-       }
+      // Soglie decrescenti: i colori rari ora compaiono davvero
+      const r = Math.random();
+      if      (r > 0.95) star.style.background = '#ffcc88';
+      else if (r > 0.92) star.style.background = '#ffddaa';
+      else if (r > 0.86) star.style.background = '#aaccff';
 
-       function stopAnimation() {
-         if (animationId) {
-           cancelAnimationFrame(animationId);
-           animationId = 0;
-         }
-       }
-       resizeCanvas();
-       startAnimation();
-       document.addEventListener("visibilitychange", () => {
-         document.hidden ? stopAnimation() : startAnimation();
-       });
-       window.addEventListener("resize", () => {
-         clearTimeout(resizeTimer);
-         resizeTimer = setTimeout(() => {
-           resizeCanvas();
-           if (reduceMotion) renderFrame(0);
-         }, 140);
-       });
-     </script>
+      fragment.appendChild(star);
+    }
+
+    /* Nebulose */
+    const nebulaColors = dark
+      ? ['#3678bd', '#477fc2', '#5369b5', '#368fa9', '#788bd0']
+      : ['#b8860b', '#5ba8b8', '#c9a84c', '#9b8bd6', '#8b5e3c'];
+
+    for (let i = 0; i < 4; i++) {
+      const neb = document.createElement('div');
+      neb.className = 'nebula';
+      const s = Math.random() * 350 + 180;
+      neb.style.width  = s + 'px';
+      neb.style.height = s + 'px';
+      neb.style.left   = (Math.random() * 80 + 10) + '%';
+      neb.style.top    = (Math.random() * 80 + 10) + '%';
+      neb.style.background = nebulaColors[Math.floor(Math.random() * nebulaColors.length)];
+      neb.style.animationDelay    = (Math.random() * 12) + 's';
+      neb.style.animationDuration = (Math.random() * 20 + 20) + 's';
+      fragment.appendChild(neb);
+    }
+
+    /* Anelli orbitanti */
+    for (let i = 0; i < 3; i++) {
+      const ring = document.createElement('div');
+      ring.className = 'orbit-ring';
+      const s = Math.random() * 450 + 200;
+      ring.style.width  = s + 'px';
+      ring.style.height = s + 'px';
+      ring.style.left = '50%';
+      ring.style.top  = '50%';
+      ring.style.transform = 'translate(-50%, -50%)';
+      ring.style.animationDuration = (Math.random() * 35 + 35) + 's';
+      ring.style.animationDirection = Math.random() > 0.5 ? 'normal' : 'reverse';
+      fragment.appendChild(ring);
+    }
+
+    /* Polvere */
+    for (let i = 0; i < 35; i++) {
+      const d = document.createElement('div');
+      d.className = 'dust';
+      d.style.left = Math.random() * 100 + '%';
+      d.style.top  = (Math.random() * 60 + 20) + '%';
+      d.style.setProperty('--dust-dur',   (Math.random() * 12 + 8) + 's');
+      d.style.setProperty('--dust-delay', (Math.random() * 10) + 's');
+      d.style.setProperty('--dust-x',     (Math.random() * 80 - 40) + 'px');
+      d.style.width  = (Math.random() * 2 + 1) + 'px';
+      d.style.height = d.style.width;
+      fragment.appendChild(d);
+    }
+
+    canvas.appendChild(fragment);
+    canvas.classList.add('loaded');   // attiva opacity: 1 nel CSS
+  }
+
+  generateCosmos();
+
+  let resizeTimer;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(generateCosmos, 450);
+  });
+
+  /* ================================================================
+     4. PARALLASSE AL MOUSE
+     ================================================================ */
+  let mouseX = 0, mouseY = 0, rafId = null;
+
+  document.addEventListener('mousemove', function(e) {
+    mouseX = (e.clientX / window.innerWidth  - 0.5) * 2;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    if (!rafId) rafId = requestAnimationFrame(applyParallax);
+  });
+
+  function applyParallax() {
+    if (canvas) {
+      canvas.querySelectorAll('.star').forEach(function(star, i) {
+        const d = (i % 4) + 1;
+        star.style.transform =
+          'translate(' + (mouseX * d * 2.5) + 'px,' + (mouseY * d * 2.5) + 'px)';
+      });
+      canvas.querySelectorAll('.orbit-ring').forEach(function(ring, i) {
+        const d = (i % 2) + 1;
+        ring.style.transform =
+          'translate(-50%, -50%) translate(' +
+          (mouseX * d * 6) + 'px,' + (mouseY * d * 6) + 'px)';
+      });
+    }
+    rafId = null;
+  }
+
+  /* ================================================================
+     5. ECHI DI SOFIA — RIPPLE SU CLICK
+     Crea .echo-origin + .echo-ripple (SVG 3 cerchi) al click su
+     qualsiasi elemento con [data-echo-trigger].
+     ================================================================ */
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const ECHO_LIFETIME = 5000;   // ms (animazione = 4s + 0.44s delay)
+  // Cerchio r=50 centrato in (60,60) dentro viewBox 0 0 120 120
+  const CIRCLE_D = 'M 60,10 A 50,50 0 1,1 60,110 A 50,50 0 1,1 60,10 Z';
+
+  function createEcho(x, y) {
+    // Punto luminoso centrale
+    const origin = document.createElement('div');
+    origin.className = 'echo-origin';
+    origin.style.left = x + 'px';
+    origin.style.top  = y + 'px';
+
+    // Onda (SVG con 3 cerchi concentrici)
+    const ripple = document.createElement('div');
+    ripple.className = 'echo-ripple';
+    ripple.style.left = x + 'px';
+    ripple.style.top  = y + 'px';
+
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 120 120');
+    svg.setAttribute('aria-hidden', 'true');
+
+    ['ripple-1', 'ripple-2', 'ripple-3'].forEach(function(cls) {
+      const path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('class', cls);
+      path.setAttribute('d', CIRCLE_D);
+      svg.appendChild(path);
+    });
+
+    ripple.appendChild(svg);
+    document.body.appendChild(origin);
+    document.body.appendChild(ripple);
+
+    // Forza il reflow: senza di esso il browser potrebbe “saltare”
+    // lo stato iniziale (scale .02, opacity 0) e l’animazione non parte.
+    void ripple.offsetWidth;
+
+    // .start va aggiunto DOPO l’inserimento nel DOM (richiesto dal CSS)
+    const first = ripple.querySelector('.ripple-1');
+    if (first) first.classList.add('start');
+
+    setTimeout(function() {
+      origin.remove();
+      ripple.remove();
+    }, ECHO_LIFETIME);
+  }
+
+  document.addEventListener('click', function(e) {
+    const trigger = e.target.closest('[data-echo-trigger]');
+    if (!trigger) return;
+
+    // Ripple al punto cliccato (più “eco” di un ripple centrato sull’elemento).
+    // Se preferisci il centro dell’elemento, sostituisci con:
+    //   const r = trigger.getBoundingClientRect();
+    //   createEcho(r.left + r.width / 2, r.top + r.height / 2);
+    createEcho(e.clientX, e.clientY);
+  });
+
+})();
+</script>
    </body>
 
  </html>
