@@ -1457,7 +1457,7 @@
          inset: 0;
          z-index: -1;
          pointer-events: none;
-         background-image: url("/immagini/scuola-atene.webp");
+         background-image: url("/immagini/scuola-atene.avif");
          background-repeat: no-repeat;
          background-position: center calc(30% - 20px);
          background-size: cover;
@@ -7065,10 +7065,125 @@
            height: 50px
          }
        }
+
+       .progress-bar {
+         position: fixed;
+         top: 0;
+         left: 0;
+         width: 100%;
+         /* ← era 0% */
+         height: 3px;
+         background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+         z-index: 999;
+         box-shadow: 0 0 12px var(--accent-glow);
+         transform-origin: left center;
+         /* ← senza, scala dal centro */
+         transform: scaleX(0);
+         will-change: transform;
+       }
+
+       .hero .kicker {
+         animation: fadeInUp 0.6s ease-out;
+       }
+
+       .hero .subtitle {
+         animation: fadeInUp 0.9s ease-out;
+       }
+
+       .hero .epigraph {
+         animation: slideUp 0.8s ease-out;
+       }
+
+       @keyframes slideUp {
+         from {
+           transform: translateY(24px);
+         }
+
+         to {
+           transform: translateY(0);
+         }
+       }
+
+       .stars {
+         position: fixed;
+         top: -600px;
+         right: -600px;
+         bottom: -600px;
+         left: -600px;
+         z-index: -2;
+         pointer-events: none;
+         background-image:
+           url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><g fill='%23ffffff'><circle cx='20' cy='30' r='1.5' opacity='0.95'/><circle cx='80' cy='15' r='1.2' opacity='0.85'/><circle cx='150' cy='40' r='1.7' opacity='1'/><circle cx='220' cy='25' r='1.3' opacity='0.9'/><circle cx='280' cy='50' r='1.5' opacity='0.95'/><circle cx='45' cy='100' r='1.5' opacity='0.9'/><circle cx='120' cy='130' r='1.3' opacity='0.8'/><circle cx='200' cy='110' r='1.8' opacity='1'/><circle cx='265' cy='140' r='1.4' opacity='0.85'/><circle cx='30' cy='180' r='1.5' opacity='0.9'/><circle cx='100' cy='200' r='1.7' opacity='0.95'/><circle cx='175' cy='190' r='1.3' opacity='0.8'/><circle cx='240' cy='210' r='1.6' opacity='0.95'/><circle cx='290' cy='230' r='1.4' opacity='0.85'/></g></svg>"),
+           url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><g fill='%23fff2c0'><circle cx='50' cy='60' r='2' opacity='0.95'/><circle cx='160' cy='100' r='1.8' opacity='0.85'/><circle cx='290' cy='80' r='2.3' opacity='1'/><circle cx='100' cy='220' r='2' opacity='0.9'/><circle cx='240' cy='240' r='2.5' opacity='1'/><circle cx='350' cy='180' r='1.9' opacity='0.85'/><circle cx='140' cy='340' r='2.2' opacity='0.95'/><circle cx='300' cy='320' r='1.8' opacity='0.8'/></g></svg>"),
+           url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><g fill='%23c8e0ff'><circle cx='100' cy='120' r='2.8' opacity='0.9'/><circle cx='280' cy='80' r='2.5' opacity='0.8'/><circle cx='450' cy='150' r='3.1' opacity='0.95'/><circle cx='150' cy='350' r='2.6' opacity='0.85'/><circle cx='380' cy='380' r='3.3' opacity='1'/><circle cx='520' cy='280' r='2.7' opacity='0.9'/></g></svg>");
+         background-size: 500px 500px, 650px 650px, 900px 900px;
+         background-repeat: repeat;
+         animation: starDrift 240s linear infinite;
+       }
+
+       @keyframes starDrift {
+         from {
+           transform: translate3d(0, 0, 0);
+         }
+
+         to {
+           transform: translate3d(-600px, -600px, 0);
+         }
+       }
+
+       @media (prefers-reduced-motion: reduce) {
+         .stars {
+           animation: none;
+         }
+       }
+
+       .seno-stars {
+         position: fixed;
+         top: -600px;
+         right: -600px;
+         bottom: -600px;
+         left: -600px;
+         z-index: -1;
+         pointer-events: none;
+         background-image:
+           /* Layer 1: 7 stelle bianche piccole (era 14) */
+           url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><g fill='%23ffffff'><circle cx='40' cy='45' r='1.5' opacity='0.95'/><circle cx='160' cy='30' r='1.7' opacity='1'/><circle cx='250' cy='90' r='1.3' opacity='0.85'/><circle cx='90' cy='150' r='1.5' opacity='0.9'/><circle cx='220' cy='190' r='1.8' opacity='1'/><circle cx='60' cy='240' r='1.4' opacity='0.85'/><circle cx='180' cy='270' r='1.6' opacity='0.95'/></g></svg>"),
+           /* Layer 2: 4 stelle gialle medie (era 8) */
+           url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><g fill='%23fff2c0'><circle cx='80' cy='90' r='2.2' opacity='0.95'/><circle cx='310' cy='120' r='2.5' opacity='1'/><circle cx='150' cy='280' r='2.3' opacity='0.9'/><circle cx='340' cy='330' r='2' opacity='0.85'/></g></svg>"),
+           /* Layer 3: 3 stelle azzurre grandi (era 6) */
+           url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><g fill='%23c8e0ff'><circle cx='140' cy='150' r='3' opacity='0.95'/><circle cx='420' cy='260' r='3.3' opacity='1'/><circle cx='250' cy='480' r='2.7' opacity='0.85'/></g></svg>");
+         background-size: 300px 300px, 400px 400px, 600px 600px;
+         background-repeat: repeat;
+         animation: senoStarDrift 240s linear infinite;
+       }
+
+       @keyframes senoStarDrift {
+         from {
+           transform: translate3d(0, 0, 0);
+         }
+
+         to {
+           transform: translate3d(-900px, -900px, 0);
+         }
+       }
+
+       to {
+         transform: translate3d(-600px, -600px, 0);
+       }
+       }
+
+       @media (prefers-reduced-motion: reduce) {
+         .seno-stars {
+           animation: none;
+         }
+       }
      </style>
    </head>
 
    <BODY>
+
+     <!-- CIELO SPAZIALE -->
+     <div class="seno-stars" aria-hidden="true"></div>
      <template id="cosmic-sky-template">
        <svg class="cosmic-sky" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
          <defs>
@@ -10925,368 +11040,7 @@
          })
        }))
      </script>
-     <script>
-       const palettes = {
-         sofia: {
-           star: "255,244,214",
-           ember: "255,178,84",
-           river: "255,150,72",
-           nebula: "128,74,200"
-         }
-       };
-       let currentPalette = palettes.sofia;
-       const canvas = document.getElementById("cosmos"),
-         ctx = canvas.getContext("2d", {
-           alpha: !0
-         });
-       let W = 0,
-         H = 0,
-         DPR = 1;
 
-       function resizeCanvas() {
-         DPR = Math.min(window.devicePixelRatio || 1, 1.5);
-         W = Math.floor(window.innerWidth * DPR);
-         H = Math.floor(window.innerHeight * DPR);
-         canvas.width = W;
-         canvas.height = H;
-         canvas.style.width = window.innerWidth + "px";
-         canvas.style.height = window.innerHeight + "px";
-       }
-       const isMobile = window.matchMedia("(max-width: 720px)").matches || window.matchMedia("(pointer: coarse)").matches,
-         reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-         STAR_COUNT_DESKTOP = 60,
-         CONSTELLATION_COUNT = 26,
-         constellationPositions = (() => {
-           const t = [];
-           const e = .61803398875;
-           const clusters = [{
-               cx: .24,
-               cy: .28,
-               n: 9,
-               spread: .16
-             },
-             {
-               cx: .76,
-               cy: .58,
-               n: 8,
-               spread: .15
-             },
-             {
-               cx: .46,
-               cy: .82,
-               n: 5,
-               spread: .11
-             }
-           ];
-           for (const r of clusters)
-             for (let a = 0; a < r.n; a++) {
-               const n = a * e * Math.PI * 2 * 4,
-                 o = r.spread * (.35 + a * e % 1 * .65);
-               t.push({
-                 x: Math.min(.96, Math.max(.04, r.cx + Math.cos(n) * o)),
-                 y: Math.min(.94, Math.max(.06, r.cy + Math.sin(n) * o * .9))
-               });
-             }
-           const extra = [
-             [.1, .12],
-             [.9, .1],
-             [.55, .08],
-             [.88, .9],
-             [.06, .72],
-             [.5, .55]
-           ];
-           for (const [x, y] of extra) t.push({
-             x,
-             y
-           });
-           return t.slice(0, CONSTELLATION_COUNT);
-         })(),
-         stars = [];
-       if (isMobile) {
-         for (let t = 0; t < constellationPositions.length; t++) {
-           const e = constellationPositions[t];
-           stars.push({
-             x: e.x,
-             y: e.y,
-             r: .9 + .8 * Math.random(),
-             brightness: .55 + .4 * Math.random(),
-             isHero: t % 5 == 0
-           });
-         }
-       } else {
-         for (let t = 0; t < STAR_COUNT_DESKTOP; t++) {
-           stars.push({
-             x: Math.random(),
-             y: Math.random(),
-             r: 1.3 * Math.random() + .3,
-             phase: Math.random() * Math.PI * 2,
-             speed: 6e-4 + .0018 * Math.random(),
-             drift: 5e-5 * (Math.random() - .5)
-           });
-         }
-       }
-       const EMBER_COUNT = reduceMotion ? 18 : 80,
-         embers = [];
-       if (!isMobile)
-         for (let t = 0; t < EMBER_COUNT; t++)
-           embers.push({
-             x: Math.random(),
-             y: Math.random(),
-             r: 1.6 * Math.random() + .6,
-             vy: 32e-5 + 8e-4 * Math.random(),
-             vx: 4e-4 * (Math.random() - .5),
-             phase: Math.random() * Math.PI * 2,
-             amp: .01 + .028 * Math.random(),
-             speed: 5e-4 + .0012 * Math.random()
-           });
-       const ripples = [];
-       let nextRipple = 800,
-         shootingStar = null,
-         nextShooting = 3200;
-       const NEBULAE = [{
-           x: .24,
-           y: .28,
-           r: .52,
-           sp: 75e-6,
-           ph: 0
-         },
-         {
-           x: .78,
-           y: .62,
-           r: .58,
-           sp: 55e-6,
-           ph: 2.1
-         },
-         {
-           x: .5,
-           y: .95,
-           r: .46,
-           sp: 95e-6,
-           ph: 4.2
-         }
-       ];
-
-       function drawNebulae(t) {
-         for (const e of NEBULAE) {
-           const a = (e.x + .075 * Math.sin(t * e.sp + e.ph)) * W,
-             r = (e.y + .055 * Math.cos(t * e.sp * 1.3 + e.ph)) * H,
-             n = e.r * Math.max(W, H),
-             o = ctx.createRadialGradient(a, r, 0, a, r, n);
-           o.addColorStop(0, `rgba(${currentPalette.nebula}, ${isMobile ? .1 : .14})`);
-           o.addColorStop(.45, `rgba(${currentPalette.nebula}, ${isMobile ? .045 : .065})`);
-           o.addColorStop(1, `rgba(${currentPalette.nebula}, 0)`);
-           ctx.fillStyle = o;
-           ctx.fillRect(a - n, r - n, 2 * n, 2 * n);
-         }
-       }
-
-       function drawStars(t) {
-         if (isMobile) {
-           for (const s of stars) {
-             const e = (s.isHero ? 1.7 * s.r : s.r) * DPR,
-               a = s.x * W,
-               r = s.y * H;
-             if (s.isHero) {
-               const g = ctx.createRadialGradient(a, r, 0, a, r, 6 * e);
-               g.addColorStop(0, `rgba(${currentPalette.star}, 0.22)`);
-               g.addColorStop(1, `rgba(${currentPalette.star}, 0)`);
-               ctx.fillStyle = g;
-               ctx.beginPath();
-               ctx.arc(a, r, 6 * e, 0, 2 * Math.PI);
-               ctx.fill();
-             }
-             ctx.beginPath();
-             ctx.arc(a, r, e, 0, 2 * Math.PI);
-             ctx.fillStyle = `rgba(${currentPalette.star}, ${s.brightness})`;
-             ctx.fill();
-           }
-         } else {
-           for (const e of stars) {
-             e.x += e.drift;
-             if (e.x > 1) e.x -= 1;
-             if (e.x < 0) e.x += 1;
-             const a = .22 + .42 * Math.sin(t * e.speed + e.phase);
-             ctx.beginPath();
-             ctx.arc(e.x * W, e.y * H, e.r * DPR, 0, 2 * Math.PI);
-             ctx.fillStyle = `rgba(${currentPalette.star}, ${Math.max(.18, Math.min(.96, a))})`;
-             ctx.fill();
-           }
-         }
-       }
-
-       function drawEmbers(t) {
-         if (!isMobile)
-           for (const e of embers) {
-             e.y -= e.vy;
-             e.x += e.vx;
-             if (e.y < -.06) {
-               e.y = 1.06;
-               e.x = Math.random();
-             }
-             if (e.x < -.02) e.x = 1.02;
-             if (e.x > 1.02) e.x = -.02;
-             const a = (e.x + Math.sin(t * e.speed + e.phase) * e.amp) * W,
-               r = e.y * H,
-               n = .32 + .42 * Math.sin(t * e.speed * 3.1 + e.phase),
-               o = Math.max(.14, Math.min(.98, n)),
-               i = r + 4 * e.r * DPR,
-               s = ctx.createLinearGradient(a, r, a, i);
-             s.addColorStop(0, `rgba(${currentPalette.ember}, ${o})`);
-             s.addColorStop(1, `rgba(${currentPalette.ember}, 0)`);
-             ctx.strokeStyle = s;
-             ctx.lineWidth = .9 * e.r * DPR;
-             ctx.beginPath();
-             ctx.moveTo(a, r);
-             ctx.lineTo(a, i);
-             ctx.stroke();
-             ctx.beginPath();
-             ctx.arc(a, r, e.r * DPR, 0, 2 * Math.PI);
-             ctx.fillStyle = `rgba(${currentPalette.star}, ${o})`;
-             ctx.fill();
-           }
-       }
-
-       function drawRipples(t) {
-         if (reduceMotion) return;
-         const e = isMobile ? 5e3 : 2400,
-           a = isMobile ? 3e3 : 2200;
-         if (t > nextRipple) {
-           ripples.push({
-             r: 0,
-             life: 1,
-             x: .5 + .3 * (Math.random() - .5),
-             y: .5 + .25 * (Math.random() - .5)
-           });
-           nextRipple = t + e + Math.random() * a;
-         }
-         const r = isMobile ? .4 : .6;
-         for (let t2 = ripples.length - 1; t2 >= 0; t2--) {
-           const e2 = ripples[t2];
-           e2.r += .006 * Math.max(W, H) * r;
-           e2.life -= .006;
-           if (e2.life <= 0) {
-             ripples.splice(t2, 1);
-           } else {
-             ctx.beginPath();
-             ctx.arc(e2.x * W, e2.y * H, e2.r, 0, 2 * Math.PI);
-             ctx.strokeStyle = `rgba(${currentPalette.star}, ${(isMobile ? .13 : .18) * e2.life})`;
-             ctx.lineWidth = 1.1 * DPR;
-             ctx.stroke();
-           }
-         }
-       }
-
-       function drawRiver(t) {
-         const e = .9 * H,
-           a = (isMobile ? 22 : 14) * DPR,
-           r = DPR >= 1.5 && !isMobile;
-         for (let n = 0; n < 3; n++) {
-           ctx.beginPath();
-           const o = H * (.012 + .007 * n),
-             i = t * (42e-5 + 21e-5 * n) + 1.7 * n;
-           for (let t2 = 0; t2 <= W + a; t2 += a) {
-             const a2 = t2 / W,
-               r2 = e + Math.sin(6.2 * a2 + i) * o + Math.sin(13.4 * a2 + 1.7 * i) * o * .42 + Math.sin(3.1 * a2 + .8 * i) * o * .25;
-             if (t2 === 0) ctx.moveTo(t2, r2);
-             else ctx.lineTo(t2, r2);
-           }
-           ctx.strokeStyle = `rgba(${currentPalette.river}, ${.3 - .07 * n})`;
-           ctx.lineWidth = Math.max(.6, (2.2 - .55 * n) * DPR);
-           if (r) {
-             ctx.shadowBlur = 12;
-             ctx.shadowColor = `rgba(${currentPalette.river}, 0.55)`;
-           }
-           ctx.stroke();
-         }
-         ctx.shadowBlur = 0;
-       }
-
-       function drawShooting(t) {
-         if (isMobile || reduceMotion) return;
-         if (!shootingStar && t > nextShooting) {
-           shootingStar = {
-             x: .6 * Math.random() * W,
-             y: .4 * Math.random() * H,
-             len: 150 + 130 * Math.random(),
-             vx: (3.4 + 2.4 * Math.random()) * DPR,
-             vy: (1.5 + 1.4 * Math.random()) * DPR,
-             life: 1
-           };
-           nextShooting = t + 6e3 + 9e3 * Math.random();
-         }
-         if (!shootingStar) return;
-         const e = shootingStar;
-         e.x += e.vx;
-         e.y += e.vy;
-         e.life -= .012;
-         if (e.life <= 0 || e.x > W + 100 || e.y > H + 100) {
-           shootingStar = null;
-           return;
-         }
-         const a = Math.hypot(e.vx, e.vy),
-           r = e.x - e.vx / a * e.len,
-           n = e.y - e.vy / a * e.len,
-           o = ctx.createLinearGradient(r, n, e.x, e.y);
-         o.addColorStop(0, `rgba(${currentPalette.star}, 0)`);
-         o.addColorStop(1, `rgba(${currentPalette.star}, ${.9 * e.life})`);
-         ctx.beginPath();
-         ctx.moveTo(r, n);
-         ctx.lineTo(e.x, e.y);
-         ctx.strokeStyle = o;
-         ctx.lineWidth = 1.8 * DPR;
-         ctx.shadowBlur = 18;
-         ctx.shadowColor = `rgba(${currentPalette.star}, 0.85)`;
-         ctx.stroke();
-         ctx.shadowBlur = 0;
-         ctx.beginPath();
-         ctx.arc(e.x, e.y, 1.9 * DPR, 0, 2 * Math.PI);
-         ctx.fillStyle = `rgba(255,255,255, ${.95 * e.life})`;
-         ctx.fill();
-       }
-       let resizeTimer, animationId = 0;
-
-       function renderFrame(t) {
-         ctx.clearRect(0, 0, W, H);
-         drawNebulae(t);
-         drawRipples(t);
-         drawStars(t);
-         drawEmbers(t);
-         drawRiver(t);
-         drawShooting(t);
-       }
-
-       function animate(t) {
-         animationId = 0;
-         if (document.hidden) return;
-         renderFrame(t);
-         if (!reduceMotion) animationId = requestAnimationFrame(animate);
-       }
-
-       function startAnimation() {
-         if (document.hidden || animationId) return;
-         if (reduceMotion) renderFrame(0);
-         else animationId = requestAnimationFrame(animate);
-       }
-
-       function stopAnimation() {
-         if (animationId) {
-           cancelAnimationFrame(animationId);
-           animationId = 0;
-         }
-       }
-       resizeCanvas();
-       startAnimation();
-       document.addEventListener("visibilitychange", () => {
-         document.hidden ? stopAnimation() : startAnimation();
-       });
-       window.addEventListener("resize", () => {
-         clearTimeout(resizeTimer);
-         resizeTimer = setTimeout(() => {
-           resizeCanvas();
-           if (reduceMotion) renderFrame(0);
-         }, 140);
-       });
-     </script>
    </body>
 
  </html>
