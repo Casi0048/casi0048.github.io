@@ -7177,6 +7177,121 @@
            animation: none;
          }
        }
+       /* ================================================================
+   INVERNO — Neve leggera + stelle cadenti + Stella di Betlemme
+   ----------------------------------------------------------------
+   Livello separato sopra .seno-stars (stesso z-index, DOM dopo).
+   Nessun conflitto con l'animazione esistente delle stelle.
+   ================================================================ */
+
+.seno-winter {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+
+  /* Neve — due layer sovrapposti per profondità */
+  background-image:
+    /* fiocchi piccoli (più lontani) */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><g fill='%23ffffff'><circle cx='15' cy='10' r='0.8' opacity='0.85'/><circle cx='50' cy='30' r='0.6' opacity='0.7'/><circle cx='75' cy='60' r='0.9' opacity='0.8'/><circle cx='30' cy='75' r='0.7' opacity='0.75'/><circle cx='65' cy='20' r='0.5' opacity='0.6'/></g></svg>"),
+    /* fiocchi medi (più vicini) */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='%23ffffff'><circle cx='40' cy='50' r='1.2' opacity='0.7'/><circle cx='130' cy='100' r='1.5' opacity='0.8'/><circle cx='90' cy='155' r='1' opacity='0.65'/></g></svg>");
+  background-size: 90px 90px, 180px 180px;
+  background-repeat: repeat;
+  opacity: 0.55;
+  animation: senoSnow 30s linear infinite;
+}
+
+@keyframes senoSnow {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 90px, 0 180px; }
+}
+
+/* --- Stella cadente 1 (da sinistra a destra, in alto) --- */
+.seno-winter::before {
+  content: '';
+  position: absolute;
+  top: 18%;
+  left: -10%;
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.85) 85%, #fff 100%);
+  border-radius: 2px;
+  transform-origin: right center;
+  transform: rotate(32deg);
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,0.7));
+  animation: senoShoot1 18s linear infinite;
+}
+
+@keyframes senoShoot1 {
+  0%, 88%  { opacity: 0; transform: translate(0, 0) rotate(32deg); }
+  89%      { opacity: 1; }
+  93%      { opacity: 1; transform: translate(75vw, 50vh) rotate(32deg); }
+  94%, 100% { opacity: 0; transform: translate(75vw, 50vh) rotate(32deg); }
+}
+
+/* --- Stella cadente 2 (da destra a sinistra, più bassa) --- */
+.seno-winter::after {
+  content: '';
+  position: absolute;
+  top: 45%;
+  left: 110%;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(to left, transparent 0%, rgba(255,255,255,0.8) 85%, #fff 100%);
+  border-radius: 2px;
+  transform-origin: left center;
+  transform: rotate(-28deg);
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,0.7));
+  animation: senoShoot2 22s linear infinite 7s;
+}
+
+@keyframes senoShoot2 {
+  0%, 90%   { opacity: 0; transform: translate(0, 0) rotate(-28deg); }
+  91%       { opacity: 1; }
+  95%       { opacity: 1; transform: translate(-65vw, 40vh) rotate(-28deg); }
+  96%, 100% { opacity: 0; transform: translate(-65vw, 40vh) rotate(-28deg); }
+}
+
+/* --- Stella di Betlemme (dorata, pulsante, fissa in alto a destra) --- */
+.seno-bethlehem {
+  position: absolute;
+  top: 14%;
+  right: 18%;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle,
+    #fff8dc 0%,
+    #ffd966 40%,
+    rgba(255, 215, 100, 0.5) 70%,
+    transparent 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px 3px rgba(255, 215, 100, 0.85),
+    0 0 25px 6px rgba(255, 215, 100, 0.5),
+    0 0 50px 10px rgba(255, 215, 100, 0.25),
+    0 0 100px 18px rgba(255, 215, 100, 0.1);
+  animation: senoBethlehem 5s ease-in-out infinite;
+}
+
+@keyframes senoBethlehem {
+  0%, 100% { transform: scale(1);    opacity: 0.9; }
+  50%      { transform: scale(1.15); opacity: 1; }
+}
+
+/* Accessibilità: rispetta prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .seno-winter,
+  .seno-winter::before,
+  .seno-winter::after,
+  .seno-bethlehem {
+    animation: none;
+  }
+  .seno-winter { display: none; }
+}
      </style>
    </head>
 
@@ -7184,6 +7299,9 @@
 
      <!-- CIELO SPAZIALE -->
      <div class="seno-stars" aria-hidden="true"></div>
+     <div class="seno-winter" aria-hidden="true">
+  <div class="seno-bethlehem"></div>
+</div>
      <template id="cosmic-sky-template">
        <svg class="cosmic-sky" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
          <defs>
