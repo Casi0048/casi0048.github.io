@@ -7206,22 +7206,29 @@
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
+  /* niente animazione: qui stanno solo le stelle cadenti */
+}
 
-  /* Neve — due layer sovrapposti per profondità */
+.seno-snow {
+  position: absolute;
+  inset: -180px 0 0 0;          /* 180px extra in alto per il loop */
+  opacity: 0.55;
   background-image:
-    /* fiocchi piccoli (più lontani) */
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><g fill='%23ffffff'><circle cx='15' cy='10' r='0.8' opacity='0.85'/><circle cx='50' cy='30' r='0.6' opacity='0.7'/><circle cx='75' cy='60' r='0.9' opacity='0.8'/><circle cx='30' cy='75' r='0.7' opacity='0.75'/><circle cx='65' cy='20' r='0.5' opacity='0.6'/></g></svg>"),
-    /* fiocchi medi (più vicini) */
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='%23ffffff'><circle cx='40' cy='50' r='1.2' opacity='0.7'/><circle cx='130' cy='100' r='1.5' opacity='0.8'/><circle cx='90' cy='155' r='1' opacity='0.65'/></g></svg>");
   background-size: 90px 90px, 180px 180px;
   background-repeat: repeat;
-  opacity: 0.55;
+  will-change: transform;
   animation: senoSnow 30s linear infinite;
 }
 
 @keyframes senoSnow {
-  from { background-position: 0 0, 0 0; }
-  to   { background-position: 0 90px, 0 180px; }
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, 180px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seno-snow { animation: none; }
 }
 
 /* --- Stella cadente 1 (da sinistra a destra, in alto) --- */
@@ -7382,8 +7389,10 @@
    <BODY>
 
      <!-- CIELO SPAZIALE -->
-     <div class="seno-stars" aria-hidden="true"></div>
-   <div class="seno-winter" aria-hidden="true"></div>
+    <div class="seno-stars" aria-hidden="true"></div>
+<div class="seno-winter" aria-hidden="true">
+  <div class="seno-snow"></div>
+</div>
 <div class="seno-bethlehem" aria-hidden="true"></div>
      <template id="cosmic-sky-template">
        <svg class="cosmic-sky" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
