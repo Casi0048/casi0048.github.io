@@ -1494,6 +1494,74 @@
          }
        }
 
+       /* -------------------------------------------------------
+   ORBITE COSMICHE - HERO
+   ------------------------------------------------------- */
+       .hero-orbits {
+         position: absolute;
+         inset: 0;
+         z-index: 1;
+         overflow: hidden;
+         pointer-events: none;
+         opacity: .48;
+       }
+
+       .hero-orbits svg {
+         position: absolute;
+         width: 112%;
+         height: 112%;
+         left: -6%;
+         top: -6%;
+         overflow: visible;
+       }
+
+       /* Rotazione delle orbite */
+       .hero-orbits .orbit {
+         transform-box: view-box;
+         transform-origin: 500px 250px;
+         will-change: transform;
+       }
+
+       .hero-orbits .orbit-one {
+         animation: orbitClockwise 70s linear infinite;
+       }
+
+       .hero-orbits .orbit-two {
+         animation: orbitCounter 100s linear infinite;
+       }
+
+       @keyframes orbitClockwise {
+         from {
+           transform: rotate(0deg);
+         }
+
+         to {
+           transform: rotate(360deg);
+         }
+       }
+
+       @keyframes orbitCounter {
+         from {
+           transform: rotate(0deg);
+         }
+
+         to {
+           transform: rotate(-360deg);
+         }
+       }
+
+       /* Tema chiaro: orbite più delicate */
+       .light-theme .hero-orbits {
+         opacity: .25;
+       }
+
+       /* Rispetto delle preferenze di movimento */
+       @media (prefers-reduced-motion: reduce) {
+         .hero-orbits .orbit {
+           animation: none;
+         }
+       }
+
        /* ---------------------------------------------------------------
    HERO — TEMA CHIARO
    --------------------------------------------------------------- */
@@ -7481,6 +7549,36 @@
      <div class=vignette aria-hidden=true></div>
      <div class=progress id=progress aria-hidden=true></div>
      <header class=site-header>
+
+       <!-- ORBITE COSMICHE HERO -->
+       <div class="hero-orbits" aria-hidden="true">
+         <svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet">
+
+           <defs>
+             <linearGradient id="orbitGold" x1="0%" y1="0%" x2="100%" y2="100%">
+               <stop offset="0%" stop-color="#d6ae52" stop-opacity=".12" />
+               <stop offset="50%" stop-color="#f2d58a" stop-opacity=".8" />
+               <stop offset="100%" stop-color="#d6ae52" stop-opacity=".12" />
+             </linearGradient>
+           </defs>
+
+           <!-- Prima orbita -->
+           <g class="orbit orbit-one">
+             <ellipse cx="500" cy="250" rx="455" ry="175" fill="none" stroke="url(#orbitGold)" stroke-width="1.2" />
+
+             <circle cx="955" cy="250" r="3" fill="#e8ca80" />
+           </g>
+
+           <!-- Seconda orbita -->
+           <g class="orbit orbit-two">
+             <ellipse cx="500" cy="250" rx="425" ry="205" fill="none" stroke="#d6ae52" stroke-width="1" stroke-opacity=".38" />
+
+             <circle cx="925" cy="250" r="2.5" fill="#d6ae52" />
+           </g>
+
+         </svg>
+       </div>
+
        <div class="container header-inner"><a href=/ class=logo>ECHI DI SOFIA<span class=logo-sub>Dove il pensiero attraversa i secoli</span></a>
          <nav class=main-nav aria-label="Navigazione principale"> <a href=https://casi0048.github.io/pagine/benvenuti.html>INCIPIT</a> <a href=filosofia/index.html>FILOSOFIA</a> <a href=/atlante/index.html>ATLANTE</a> <a href=pagine/risorse.html>RISORSE</a> <a href=/articoli/#lista-articoli>ARTICOLI</a> <button type=button class=search-toggle-btn id=searchToggleBtn aria-label="Apri la ricerca" aria-expanded=false aria-controls=siteSearch><svg width=19 height=19 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.7 stroke-linecap=round stroke-linejoin=round aria-hidden=true>
                <circle cx=11 cy=11 r=7></circle>
