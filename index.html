@@ -1545,35 +1545,6 @@
          }
        }
 
-       .wave-glow {
-         fill: none;
-         stroke: url(#waveGlow);
-         stroke-width: 2.5;
-         stroke-linecap: round;
-         opacity: .8;
-         transform-box: fill-box;
-         transform-origin: center;
-         animation: waveSinusoidal 7s ease-in-out infinite
-       }
-
-       .hero-line,
-       .wave-svg {
-         width: 100%;
-         overflow: visible
-       }
-
-       .hero-line {
-         max-width: 220px;
-         margin: 6px auto 0;
-         height: 18px;
-         position: relative
-       }
-
-       .wave-svg {
-         height: 100%;
-         display: block
-       }
-
        /* ---------------------------------------------------------------
    PHILOSOPHY QUOTES
    --------------------------------------------------------------- */
@@ -4930,44 +4901,44 @@
        }
 
        .echi-cookie-image {
-  width: 141px;
-  height: 79px;
-  flex-shrink: 0;
-  display: block;
-  object-fit: contain;
-  border-radius: 6px;
-  border: 1px solid rgba(214, 174, 82, .55);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, .28);
-  pointer-events: auto;
-  cursor: pointer;
-  transition:
-    transform var(--dur-slow) var(--ease-expo),
-    border-color var(--dur-base) var(--ease-smooth),
-    box-shadow var(--dur-base) var(--ease-smooth);
-}
+         width: 141px;
+         height: 79px;
+         flex-shrink: 0;
+         display: block;
+         object-fit: contain;
+         border-radius: 6px;
+         border: 1px solid rgba(214, 174, 82, .55);
+         box-shadow: 0 8px 25px rgba(0, 0, 0, .28);
+         pointer-events: auto;
+         cursor: pointer;
+         transition:
+           transform var(--dur-slow) var(--ease-expo),
+           border-color var(--dur-base) var(--ease-smooth),
+           box-shadow var(--dur-base) var(--ease-smooth);
+       }
 
-.echi-cookie-image:hover {
-  transform: scale(1.04);
-  border-color: rgba(214, 174, 82, .9);
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, .35),
-    0 0 20px rgba(214, 174, 82, .25);
-}
+       .echi-cookie-image:hover {
+         transform: scale(1.04);
+         border-color: rgba(214, 174, 82, .9);
+         box-shadow:
+           0 10px 30px rgba(0, 0, 0, .35),
+           0 0 20px rgba(214, 174, 82, .25);
+       }
 
-.echi-cookie-image:focus-visible {
-  outline: 2px solid rgba(214, 174, 82, .8);
-  outline-offset: 3px;
-}
+       .echi-cookie-image:focus-visible {
+         outline: 2px solid rgba(214, 174, 82, .8);
+         outline-offset: 3px;
+       }
 
-@media (prefers-reduced-motion: reduce) {
-  .echi-cookie-image {
-    transition: none;
-  }
+       @media (prefers-reduced-motion: reduce) {
+         .echi-cookie-image {
+           transition: none;
+         }
 
-  .echi-cookie-image:hover {
-    transform: none;
-  }
-}
+         .echi-cookie-image:hover {
+           transform: none;
+         }
+       }
 
        .echi-music-info {
          display: flex;
@@ -7193,207 +7164,274 @@
            animation: none;
          }
        }
+
        /* ================================================================
    INVERNO — Neve leggera + stelle cadenti + Stella di Betlemme
    ----------------------------------------------------------------
    Livello separato sopra .seno-stars (stesso z-index, DOM dopo).
    Nessun conflitto con l'animazione esistente delle stelle.
    ================================================================ */
+       .seno-winter {
+         position: fixed;
+         inset: 0;
+         z-index: -1;
+         pointer-events: none;
+         overflow: hidden;
+         /* niente animazione: qui stanno solo le stelle cadenti */
+       }
 
-.seno-winter {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-  /* niente animazione: qui stanno solo le stelle cadenti */
-}
+       .seno-snow {
+         position: absolute;
+         inset: -180px 0 0 0;
+         /* 180px extra in alto per il loop */
+         opacity: 0.55;
+         background-image:
+           url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><g fill='%23ffffff'><circle cx='15' cy='10' r='0.8' opacity='0.85'/><circle cx='50' cy='30' r='0.6' opacity='0.7'/><circle cx='75' cy='60' r='0.9' opacity='0.8'/><circle cx='30' cy='75' r='0.7' opacity='0.75'/><circle cx='65' cy='20' r='0.5' opacity='0.6'/></g></svg>"),
+           url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='%23ffffff'><circle cx='40' cy='50' r='1.2' opacity='0.7'/><circle cx='130' cy='100' r='1.5' opacity='0.8'/><circle cx='90' cy='155' r='1' opacity='0.65'/></g></svg>");
+         background-size: 90px 90px, 180px 180px;
+         background-repeat: repeat;
+         will-change: transform;
+         animation: senoSnow 30s linear infinite;
+       }
 
-.seno-snow {
-  position: absolute;
-  inset: -180px 0 0 0;          /* 180px extra in alto per il loop */
-  opacity: 0.55;
-  background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><g fill='%23ffffff'><circle cx='15' cy='10' r='0.8' opacity='0.85'/><circle cx='50' cy='30' r='0.6' opacity='0.7'/><circle cx='75' cy='60' r='0.9' opacity='0.8'/><circle cx='30' cy='75' r='0.7' opacity='0.75'/><circle cx='65' cy='20' r='0.5' opacity='0.6'/></g></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='%23ffffff'><circle cx='40' cy='50' r='1.2' opacity='0.7'/><circle cx='130' cy='100' r='1.5' opacity='0.8'/><circle cx='90' cy='155' r='1' opacity='0.65'/></g></svg>");
-  background-size: 90px 90px, 180px 180px;
-  background-repeat: repeat;
-  will-change: transform;
-  animation: senoSnow 30s linear infinite;
-}
+       @keyframes senoSnow {
+         from {
+           transform: translate3d(0, 0, 0);
+         }
 
-@keyframes senoSnow {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(0, 180px, 0); }
-}
+         to {
+           transform: translate3d(0, 180px, 0);
+         }
+       }
 
-@media (prefers-reduced-motion: reduce) {
-  .seno-snow { animation: none; }
-}
+       @media (prefers-reduced-motion: reduce) {
+         .seno-snow {
+           animation: none;
+         }
+       }
 
-/* --- Stella cadente 1 (da sinistra a destra, in alto) --- */
-.seno-winter::before {
-  content: '';
-  position: absolute;
-  top: 18%;
-  left: -10%;
-  width: 70px;
-  height: 2px;
-  background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.85) 85%, #fff 100%);
-  border-radius: 2px;
-  transform-origin: right center;
-  transform: rotate(32deg);
-  opacity: 0;
-  filter: drop-shadow(0 0 4px rgba(255,255,255,0.7));
-  animation: senoShoot1 18s linear infinite;
-}
+       /* --- Stella cadente 1 (da sinistra a destra, in alto) --- */
+       .seno-winter::before {
+         content: '';
+         position: absolute;
+         top: 18%;
+         left: -10%;
+         width: 70px;
+         height: 2px;
+         background: linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.85) 85%, #fff 100%);
+         border-radius: 2px;
+         transform-origin: right center;
+         transform: rotate(32deg);
+         opacity: 0;
+         filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7));
+         animation: senoShoot1 18s linear infinite;
+       }
 
-@keyframes senoShoot1 {
-  0%, 88%  { opacity: 0; transform: translate(0, 0) rotate(32deg); }
-  89%      { opacity: 1; }
-  93%      { opacity: 1; transform: translate(75vw, 50vh) rotate(32deg); }
-  94%, 100% { opacity: 0; transform: translate(75vw, 50vh) rotate(32deg); }
-}
+       @keyframes senoShoot1 {
 
-/* --- Stella cadente 2 (da destra a sinistra, più bassa) --- */
-.seno-winter::after {
-  content: '';
-  position: absolute;
-  top: 45%;
-  left: 110%;
-  width: 60px;
-  height: 2px;
-  background: linear-gradient(to left, transparent 0%, rgba(255,255,255,0.8) 85%, #fff 100%);
-  border-radius: 2px;
-  transform-origin: left center;
-  transform: rotate(-28deg);
-  opacity: 0;
-  filter: drop-shadow(0 0 4px rgba(255,255,255,0.7));
-  animation: senoShoot2 22s linear infinite 7s;
-}
+         0%,
+         88% {
+           opacity: 0;
+           transform: translate(0, 0) rotate(32deg);
+         }
 
-@keyframes senoShoot2 {
-  0%, 90%   { opacity: 0; transform: translate(0, 0) rotate(-28deg); }
-  91%       { opacity: 1; }
-  95%       { opacity: 1; transform: translate(-65vw, 40vh) rotate(-28deg); }
-  96%, 100% { opacity: 0; transform: translate(-65vw, 40vh) rotate(-28deg); }
-}
+         89% {
+           opacity: 1;
+         }
 
-/* --- Stella di Betlemme (dorata, pulsante, fissa in alto a destra) --- */
-.seno-bethlehem {
-  position: fixed;
-  top: 43%;
-  right: 33%;
-  z-index: 2;                /* sopra .hero (auto/0) e .layout (1) */
-  width: 6px;
-  height: 6px;
-  background: radial-gradient(circle,
-    #fff8dc 0%,
-    #ffd966 40%,
-    rgba(255, 215, 100, 0.5) 70%,
-    transparent 100%);
-  border-radius: 50%;
-  box-shadow:
-    0 0 12px 3px rgba(255, 215, 100, 0.85),
-    0 0 25px 6px rgba(255, 215, 100, 0.5),
-    0 0 50px 10px rgba(255, 215, 100, 0.25),
-    0 0 100px 18px rgba(255, 215, 100, 0.1);
-  pointer-events: none;
-  animation: senoBethlehem 5s ease-in-out infinite;
-}
+         93% {
+           opacity: 1;
+           transform: translate(75vw, 50vh) rotate(32deg);
+         }
 
-@keyframes senoBethlehem {
-  0%, 100% { transform: scale(1);    opacity: 0.9; }
-  50%      { transform: scale(1.15); opacity: 1; }
-}
+         94%,
+         100% {
+           opacity: 0;
+           transform: translate(75vw, 50vh) rotate(32deg);
+         }
+       }
 
-/* Accessibilità: rispetta prefers-reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-  .seno-winter,
-  .seno-winter::before,
-  .seno-winter::after,
-  .seno-bethlehem {
-    animation: none;
-  }
-  .seno-winter { display: none; }
-}
+       /* --- Stella cadente 2 (da destra a sinistra, più bassa) --- */
+       .seno-winter::after {
+         content: '';
+         position: absolute;
+         top: 45%;
+         left: 110%;
+         width: 60px;
+         height: 2px;
+         background: linear-gradient(to left, transparent 0%, rgba(255, 255, 255, 0.8) 85%, #fff 100%);
+         border-radius: 2px;
+         transform-origin: left center;
+         transform: rotate(-28deg);
+         opacity: 0;
+         filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7));
+         animation: senoShoot2 22s linear infinite 7s;
+       }
 
-/* =========================================
+       @keyframes senoShoot2 {
+
+         0%,
+         90% {
+           opacity: 0;
+           transform: translate(0, 0) rotate(-28deg);
+         }
+
+         91% {
+           opacity: 1;
+         }
+
+         95% {
+           opacity: 1;
+           transform: translate(-65vw, 40vh) rotate(-28deg);
+         }
+
+         96%,
+         100% {
+           opacity: 0;
+           transform: translate(-65vw, 40vh) rotate(-28deg);
+         }
+       }
+
+       /* --- Stella di Betlemme (dorata, pulsante, fissa in alto a destra) --- */
+       .seno-bethlehem {
+         position: fixed;
+         top: 43%;
+         right: 33%;
+         z-index: 2;
+         /* sopra .hero (auto/0) e .layout (1) */
+         width: 6px;
+         height: 6px;
+         background: radial-gradient(circle,
+             #fff8dc 0%,
+             #ffd966 40%,
+             rgba(255, 215, 100, 0.5) 70%,
+             transparent 100%);
+         border-radius: 50%;
+         box-shadow:
+           0 0 12px 3px rgba(255, 215, 100, 0.85),
+           0 0 25px 6px rgba(255, 215, 100, 0.5),
+           0 0 50px 10px rgba(255, 215, 100, 0.25),
+           0 0 100px 18px rgba(255, 215, 100, 0.1);
+         pointer-events: none;
+         animation: senoBethlehem 5s ease-in-out infinite;
+       }
+
+       @keyframes senoBethlehem {
+
+         0%,
+         100% {
+           transform: scale(1);
+           opacity: 0.9;
+         }
+
+         50% {
+           transform: scale(1.15);
+           opacity: 1;
+         }
+       }
+
+       /* Accessibilità: rispetta prefers-reduced-motion */
+       @media (prefers-reduced-motion: reduce) {
+
+         .seno-winter,
+         .seno-winter::before,
+         .seno-winter::after,
+         .seno-bethlehem {
+           animation: none;
+         }
+
+         .seno-winter {
+           display: none;
+         }
+       }
+
+       /* =========================================
    HERO FILOSOFICO
    ========================================= */
+       .stelle {
+         animation: stelleBrillano 6s ease-in-out infinite alternate;
+       }
 
-.stelle {
-  animation: stelleBrillano 6s ease-in-out infinite alternate;
-}
+       .luce-filosofica {
+         transform-box: fill-box;
+         transform-origin: center;
+         animation: luceContemplativa 9s ease-in-out infinite alternate;
+       }
 
-.luce-filosofica {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: luceContemplativa 9s ease-in-out infinite alternate;
-}
+       .aura-filosofo {
+         transform-box: fill-box;
+         transform-origin: center;
+         animation: auraRespira 7s ease-in-out infinite alternate;
+       }
 
-.aura-filosofo {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: auraRespira 7s ease-in-out infinite alternate;
-}
+       .tempio-luce {
+         animation: tempioRisplende 11s ease-in-out infinite alternate;
+       }
 
-.tempio-luce {
-  animation: tempioRisplende 11s ease-in-out infinite alternate;
-}
+       @keyframes stelleBrillano {
+         from {
+           opacity: .55;
+         }
 
-@keyframes stelleBrillano {
-  from { opacity: .55; }
-  to   { opacity: 1; }
-}
+         to {
+           opacity: 1;
+         }
+       }
 
-@keyframes luceContemplativa {
-  from {
-    opacity: .7;
-    transform: scale(.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.04);
-  }
-}
+       @keyframes luceContemplativa {
+         from {
+           opacity: .7;
+           transform: scale(.96);
+         }
 
-@keyframes auraRespira {
-  from {
-    opacity: .05;
-    transform: scale(.92);
-  }
-  to {
-    opacity: .18;
-    transform: scale(1.1);
-  }
-}
+         to {
+           opacity: 1;
+           transform: scale(1.04);
+         }
+       }
 
-@keyframes tempioRisplende {
-  from { opacity: .88; }
-  to   { opacity: 1; }
-}
+       @keyframes auraRespira {
+         from {
+           opacity: .05;
+           transform: scale(.92);
+         }
 
-@media (prefers-reduced-motion: reduce) {
-  .stelle,
-  .luce-filosofica,
-  .aura-filosofo,
-  .tempio-luce {
-    animation: none !important;
-  }
-}
+         to {
+           opacity: .18;
+           transform: scale(1.1);
+         }
+       }
 
+       @keyframes tempioRisplende {
+         from {
+           opacity: .88;
+         }
+
+         to {
+           opacity: 1;
+         }
+       }
+
+       @media (prefers-reduced-motion: reduce) {
+
+         .stelle,
+         .luce-filosofica,
+         .aura-filosofo,
+         .tempio-luce {
+           animation: none !important;
+         }
+       }
      </style>
    </head>
 
    <BODY>
 
      <!-- CIELO SPAZIALE -->
-    <div class="seno-stars" aria-hidden="true"></div>
-<div class="seno-winter" aria-hidden="true">
-  <div class="seno-snow"></div>
-</div>
-<div class="seno-bethlehem" aria-hidden="true"></div>
+     <div class="seno-stars" aria-hidden="true"></div>
+     <div class="seno-winter" aria-hidden="true">
+       <div class="seno-snow"></div>
+     </div>
+     <div class="seno-bethlehem" aria-hidden="true"></div>
      <template id="cosmic-sky-template">
        <svg class="cosmic-sky" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
          <defs>
@@ -7447,17 +7485,6 @@
            <div class=hero-kicker data-i18n=heroKicker>Filosofia · Pensiero · Cultura</div>
            <h1>Echi di <span>Sofia</span></h1>
            <p class=hero-lead data-i18n=heroLead>Un viaggio attraverso le domande che l'uomo continua a porre a se stesso, al mondo e alla verità.</p>
-           <div class=hero-line> <svg class=wave-svg viewBox="0 0 120 30" preserveAspectRatio=none aria-hidden=true>
-               <defs>
-                 <linearGradient id=waveGlow x1=0% y1=0% x2=100% y2=0%>
-                   <stop offset=0% stop-color=transparent />
-                   <stop offset=40% stop-color=var(--gold) />
-                   <stop offset=60% stop-color=var(--gold) />
-                   <stop offset=100% stop-color=transparent />
-                 </linearGradient>
-               </defs>
-               <path class=wave-glow d="M0 15 C15 5,25 25,40 15 C55 5,65 25,80 15 C95 5,105 25,120 15" />
-             </svg> </div>
            <div class=philosophy-quotes role=group aria-label="Frasi filosofiche">
              <div class=container>
                <div class=quote-wrapper><span class=quote-mark>“</span>
@@ -8258,26 +8285,17 @@
      </div>
      <div class=echi-music-card role=group aria-label="Anteprima audio: Gymnopédie n. 1 di Erik Satie, eseguita da Edward Rosser, pianoforte">
        <div class="echi-music-info" aria-hidden="true">
-  <span class="echi-music-label">♪ Brano in ascolto</span>
-  <span class="echi-music-title">Gymnopédie n. 1</span>
-  <span class="echi-music-author">Erik Satie · 1888</span>
-  <span class="echi-music-performer">Edward Rosser, pianoforte</span>
-</div>
+         <span class="echi-music-label">♪ Brano in ascolto</span>
+         <span class="echi-music-title">Gymnopédie n. 1</span>
+         <span class="echi-music-author">Erik Satie · 1888</span>
+         <span class="echi-music-performer">Edward Rosser, pianoforte</span>
+       </div>
 
-<img
-  class="echi-cookie-image"
-  id="hoverElement"
-  src="/immagini/echi-cookie-image.avif"
-  alt="Vaso greco antico"
-  width="180"
-  height="101"
-  loading="lazy"
-  decoding="async"
->
+       <img class="echi-cookie-image" id="hoverElement" src="/immagini/echi-cookie-image.avif" alt="Vaso greco antico" width="180" height="101" loading="lazy" decoding="async">
 
-</div>
+     </div>
 
-<audio id="audio" preload="none" loop></audio>
+     <audio id="audio" preload="none" loop></audio>
      <script>
        ! function() {
          "use strict";
