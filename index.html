@@ -1378,6 +1378,10 @@
          overflow: hidden;
          text-align: center;
          background-color: #080a12;
+         background-image: url("/immagini/hero-filosofia.avif");
+         background-repeat: no-repeat;
+         background-position: center calc(30% - 20px);
+         background-size: cover;
          transition: opacity .08s linear;
        }
 
@@ -1427,26 +1431,7 @@
          line-height: 1.5;
        }
 
-       /* ---------------------------------------------------------------
-   SFONDO HERO
-   --------------------------------------------------------------- */
-       /* Immagine di fondo animata */
-       .hero::after {
-         content: "";
-         position: absolute;
-         inset: 0;
-         z-index: -1;
-         pointer-events: none;
-         background-image: url("/immagini/hero-filosofia.avif");
-         background-repeat: no-repeat;
-         background-position: center;
-         background-size: cover;
-         opacity: var(--hero-op, 1);
-         animation: filosofiaBreath 9s ease-in-out infinite alternate;
-         transform-origin: center;
-       }
-
-       /* Velo atmosferico */
+       /* Strati decorativi dell'hero */
        .hero::before {
          content: "";
          position: absolute;
@@ -1462,104 +1447,21 @@
              rgba(10, 26, 46, .55) 0,
              rgba(10, 26, 46, .85) 60%,
              #080a12 100%),
-           linear-gradient(to bottom,
-             rgba(10, 26, 46, .4),
-             #080a12);
+           linear-gradient(to bottom, rgba(10, 26, 46, .4), #080a12);
          animation: heroBreathe 8s ease-in-out infinite;
        }
 
-       /* ---------------------------------------------------------------
-   ANIMAZIONI
-   --------------------------------------------------------------- */
-       @keyframes filosofiaBreath {
-         from {
-           transform: scale(1);
-           opacity: .88;
-         }
-
-         to {
-           transform: scale(1.025);
-           opacity: 1;
-         }
-       }
-
-       /* ---------------------------------------------------------------
-   MOVIMENTO RIDOTTO
-   --------------------------------------------------------------- */
-       @media (prefers-reduced-motion: reduce) {
-
-         .hero::after,
-         .hero::before {
-           animation: none;
-         }
-       }
-
-       /* -------------------------------------------------------
-   ORBITE COSMICHE - HERO
-   ------------------------------------------------------- */
-       .hero-orbits {
+       .hero::after {
+         content: "";
          position: absolute;
          inset: 0;
-         z-index: 1;
-         overflow: hidden;
+         z-index: -1;
          pointer-events: none;
-         opacity: .48;
-       }
-
-       .hero-orbits svg {
-         position: absolute;
-         width: 112%;
-         height: 112%;
-         left: -6%;
-         top: -6%;
-         overflow: visible;
-       }
-
-       /* Rotazione delle orbite */
-       .hero-orbits .orbit {
-         transform-box: view-box;
-         transform-origin: 500px 250px;
-         will-change: transform;
-       }
-
-       .hero-orbits .orbit-one {
-         animation: orbitClockwise 70s linear infinite;
-       }
-
-       .hero-orbits .orbit-two {
-         animation: orbitCounter 100s linear infinite;
-       }
-
-       @keyframes orbitClockwise {
-         from {
-           transform: rotate(0deg);
-         }
-
-         to {
-           transform: rotate(360deg);
-         }
-       }
-
-       @keyframes orbitCounter {
-         from {
-           transform: rotate(0deg);
-         }
-
-         to {
-           transform: rotate(-360deg);
-         }
-       }
-
-       /* Tema chiaro: orbite più delicate */
-       .light-theme .hero-orbits {
-         opacity: .25;
-       }
-
-       /* Rispetto delle preferenze di movimento */
-       @media (prefers-reduced-motion: reduce) {
-         .hero-orbits .orbit {
-           animation: none;
-         }
+         background-image: url("/immagini/hero-filosofia.avif");
+         background-repeat: no-repeat;
+         background-position: center calc(30% - 20px);
+         background-size: cover;
+         opacity: var(--hero-op, 1);
        }
 
        /* ---------------------------------------------------------------
@@ -1641,6 +1543,35 @@
          .home-owl-section .hero-owl {
            max-width: 70px
          }
+       }
+
+       .wave-glow {
+         fill: none;
+         stroke: url(#waveGlow);
+         stroke-width: 2.5;
+         stroke-linecap: round;
+         opacity: .8;
+         transform-box: fill-box;
+         transform-origin: center;
+         animation: waveSinusoidal 7s ease-in-out infinite
+       }
+
+       .hero-line,
+       .wave-svg {
+         width: 100%;
+         overflow: visible
+       }
+
+       .hero-line {
+         max-width: 220px;
+         margin: 6px auto 0;
+         height: 18px;
+         position: relative
+       }
+
+       .wave-svg {
+         height: 100%;
+         display: block
        }
 
        /* ---------------------------------------------------------------
@@ -7255,6 +7186,7 @@
        to {
          transform: translate3d(-600px, -600px, 0);
        }
+       }
 
        @media (prefers-reduced-motion: reduce) {
          .seno-stars {
@@ -7549,36 +7481,6 @@
      <div class=vignette aria-hidden=true></div>
      <div class=progress id=progress aria-hidden=true></div>
      <header class=site-header>
-
-       <!-- ORBITE COSMICHE HERO -->
-       <div class="hero-orbits" aria-hidden="true">
-         <svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet">
-
-           <defs>
-             <linearGradient id="orbitGold" x1="0%" y1="0%" x2="100%" y2="100%">
-               <stop offset="0%" stop-color="#d6ae52" stop-opacity=".12" />
-               <stop offset="50%" stop-color="#f2d58a" stop-opacity=".8" />
-               <stop offset="100%" stop-color="#d6ae52" stop-opacity=".12" />
-             </linearGradient>
-           </defs>
-
-           <!-- Prima orbita -->
-           <g class="orbit orbit-one">
-             <ellipse cx="500" cy="250" rx="455" ry="175" fill="none" stroke="url(#orbitGold)" stroke-width="1.2" />
-
-             <circle cx="955" cy="250" r="3" fill="#e8ca80" />
-           </g>
-
-           <!-- Seconda orbita -->
-           <g class="orbit orbit-two">
-             <ellipse cx="500" cy="250" rx="425" ry="205" fill="none" stroke="#d6ae52" stroke-width="1" stroke-opacity=".38" />
-
-             <circle cx="925" cy="250" r="2.5" fill="#d6ae52" />
-           </g>
-
-         </svg>
-       </div>
-
        <div class="container header-inner"><a href=/ class=logo>ECHI DI SOFIA<span class=logo-sub>Dove il pensiero attraversa i secoli</span></a>
          <nav class=main-nav aria-label="Navigazione principale"> <a href=https://casi0048.github.io/pagine/benvenuti.html>INCIPIT</a> <a href=filosofia/index.html>FILOSOFIA</a> <a href=/atlante/index.html>ATLANTE</a> <a href=pagine/risorse.html>RISORSE</a> <a href=/articoli/#lista-articoli>ARTICOLI</a> <button type=button class=search-toggle-btn id=searchToggleBtn aria-label="Apri la ricerca" aria-expanded=false aria-controls=siteSearch><svg width=19 height=19 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.7 stroke-linecap=round stroke-linejoin=round aria-hidden=true>
                <circle cx=11 cy=11 r=7></circle>
@@ -7612,6 +7514,17 @@
            <div class=hero-kicker data-i18n=heroKicker>Filosofia · Pensiero · Cultura</div>
            <h1>Echi di <span>Sofia</span></h1>
            <p class=hero-lead data-i18n=heroLead>Un viaggio attraverso le domande che l'uomo continua a porre a se stesso, al mondo e alla verità.</p>
+           <div class=hero-line> <svg class=wave-svg viewBox="0 0 120 30" preserveAspectRatio=none aria-hidden=true>
+               <defs>
+                 <linearGradient id=waveGlow x1=0% y1=0% x2=100% y2=0%>
+                   <stop offset=0% stop-color=transparent />
+                   <stop offset=40% stop-color=var(--gold) />
+                   <stop offset=60% stop-color=var(--gold) />
+                   <stop offset=100% stop-color=transparent />
+                 </linearGradient>
+               </defs>
+               <path class=wave-glow d="M0 15 C15 5,25 25,40 15 C55 5,65 25,80 15 C95 5,105 25,120 15" />
+             </svg> </div>
            <div class=philosophy-quotes role=group aria-label="Frasi filosofiche">
              <div class=container>
                <div class=quote-wrapper><span class=quote-mark>“</span>
