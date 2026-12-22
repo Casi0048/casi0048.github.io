@@ -1378,11 +1378,28 @@
          overflow: hidden;
          text-align: center;
          background-color: #080a12;
-         background-image: url("/immagini/hero-filosofia.avif");
-         background-repeat: no-repeat;
-         background-position: center calc(30% - 20px);
-         background-size: cover;
          transition: opacity .08s linear;
+       }
+
+       /* L'immagine ora è nel <picture>: il vecchio ::after si spegne */
+       .hero::after {
+         display: none;
+       }
+
+       .hero-art {
+         position: absolute;
+         inset: 0;
+         z-index: -1;
+         pointer-events: none;
+       }
+
+       .hero-art img {
+         display: block;
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+         object-position: center calc(30% - 20px);
+         opacity: var(--hero-op, 1);
        }
 
        .hero .container {
@@ -1451,13 +1468,12 @@
          animation: heroBreathe 8s ease-in-out infinite;
        }
 
-   .hero::after {
+       .hero::after {
          content: "";
          position: absolute;
          inset: 0;
          z-index: -1;
          pointer-events: none;
-         background-image: url("/immagini/hero-filosofia.avif");
          background-repeat: no-repeat;
          background-position: center calc(30% - 20px);
          background-size: cover;
@@ -5735,7 +5751,7 @@
            background-size: cover;
            background-position: center 80%;
            padding-top: 40px;
-           padding-bottom: 30px
+           padding-bottom: 30px <picture class="hero-art" aria-hidden="true" > <source media="(max-width: 640px)" srcset="/immagini/hero-mobile.svg" type="image/svg+xml" > <img src="/immagini/hero-filosofia.svg" alt="" width="830" height="90" fetchpriority="high" > </picture>
          }
 
          .gtranslate_wrapper {
