@@ -1438,12 +1438,8 @@
          z-index: -1;
          pointer-events: none;
          background-image: url("/immagini/hero-filosofia.avif");
-
-background-size: 100% auto;
-background-position: center bottom;
-
-
-
+         background-size: 100% auto;
+         background-position: center bottom;
          background-repeat: no-repeat;
          background-position: center;
          background-size: cover;
@@ -7089,18 +7085,16 @@ background-position: center bottom;
          }
        }
 
-       .progress-bar {
+       #progress {
          position: fixed;
          top: 0;
          left: 0;
          width: 100%;
-         /* ← era 0% */
          height: 3px;
-         background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+         background: linear-gradient(90deg, #d4af37, #ffd966);
          z-index: 999;
-         box-shadow: 0 0 12px var(--accent-glow);
+         box-shadow: 0 0 12px rgba(255, 215, 102, 0.7);
          transform-origin: left center;
-         /* ← senza, scala dal centro */
          transform: scaleX(0);
          will-change: transform;
        }
@@ -11323,6 +11317,43 @@ background-position: center bottom;
        }))
      </script>
 
+     <script>
+       (function() {
+         var bar = document.getElementById('progress');
+         if (!bar) return;
+         var docH = 0;
+         var ticking = false;
+
+         function measure() {
+           docH = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+         }
+
+         function update() {
+           var pct = docH > 0 ? Math.min(1, window.scrollY / docH) : 0;
+           bar.style.transform = 'scaleX(' + pct + ')';
+         }
+         window.addEventListener('scroll', function() {
+           if (!ticking) {
+             ticking = true;
+             requestAnimationFrame(function() {
+               update();
+               ticking = false;
+             });
+           }
+         }, {
+           passive: true
+         });
+         window.addEventListener('resize', function() {
+           measure();
+           update();
+         }, {
+           passive: true
+         });
+         measure();
+         update();
+         window.addEventListener('load', measure);
+       })();
+     </script>
    </body>
 
  </html>
