@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 830 190" width="1660" height="380" role="img"
+     aria-labelledby="title desc">
+  <title id="title">Echi di Sofia — Filosofia</title>
+  <desc id="desc">Banner animato con il Partenone, il simbolo Phi, la civetta di Atena e una lampada antica. Animazioni: fiamma verticale, scintille, bagliore del tempio, respiro dell'astrolabio, testa della civetta, polvere luminosa.</desc>
+
+  <defs>
+    <!-- ============ GRADIENTI ============ -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset=".52" stop-color="#121d2c"/>
+      <stop offset="1" stop-color="#080d17"/>
+    </linearGradient>
+
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0c8"/>
+      <stop offset=".34" stop-color="#e4c47d"/>
+      <stop offset=".72" stop-color="#bd9650"/>
+      <stop offset="1" stop-color="#806438"/>
+    </linearGradient>
+
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8e8"/>
+      <stop offset="1" stop-color="#c9b991"/>
+    </linearGradient>
+
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#e9c77d" stop-opacity=".16"/>
+      <stop offset=".62" stop-color="#d9b66d" stop-opacity=".045"/>
+      <stop offset="1" stop-color="#d9b66d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Alone caldo della fiamma -->
+    <radialGradient id="flameAura" cx="50%" cy="60%" r="60%">
+      <stop offset="0" stop-color="#fff6c8" stop-opacity=".98"/>
+      <stop offset=".28" stop-color="#ffd35a" stop-opacity=".65"/>
+      <stop offset=".6" stop-color="#ff8a2a" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Luce che si raccoglie a terra sotto la lampada -->
+    <radialGradient id="lampGround" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb84d" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffb84d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Bagliore caldo dietro il tempio -->
+    <radialGradient id="templeAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e9c77d" stop-opacity=".22"/>
+      <stop offset=".6" stop-color="#d9b66d" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#d9b66d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- ============ FILTRI ============ -->
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.1" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glowWide" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="5.2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="s"/>
+      <feOffset dy="2" result="o"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".28"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- ============ STILI / ANIMAZIONI ============ -->
+    <style>
+      /* --- Tratti comuni --- */
+      .line  { fill: none; stroke: url(#gold); stroke-linecap: round; stroke-linejoin: round; }
+      .fine  { fill: none; stroke: #d9bd82; stroke-opacity: .55; stroke-width: .7; }
+      .muted { fill: none; stroke: #b99a61; stroke-opacity: .42; stroke-width: .8; }
+
+      /* --- Alone di fondo: respiro ampio --- */
+      .skyHalo {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: haloBreath 14s ease-in-out infinite;
+      }
+
+      /* --- Astrolabio: rotazioni lente attorno al centro del Phi (415, 84) --- */
+      .rotA { transform-origin: 415px 84px; animation: turnA 110s linear infinite; }
+      .rotB { transform-origin: 415px 84px; animation: turnB 150s linear infinite; }
+
+      /* --- Aureola del Phi: respira dietro il disco --- */
+      .phiAura {
+        opacity: .7;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: haloBreath 12s ease-in-out infinite;
+      }
+
+      /* --- Lancetta dell'astrolabio: 360° in 90 s --- */
+      .needle {
+        transform-origin: 415px 84px;
+        animation: needleTurn 90s linear infinite;
+      }
+
+      /* --- Phi: respiro d'opacità --- */
+      .phi {
+        transform-origin: 415px 84px;
+        animation: breath 6.5s ease-in-out infinite;
+      }
+
+      /* --- Massima delfica: pulsa leggermente --- */
+      .maxim { animation: maximBreath 8s ease-in-out infinite; }
+
+     /* --- Civetta: testa che oscilla ±4° --- */
+.owl-head {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: owlTilt 7s ease-in-out infinite;
+}
+
+      /* --- Civetta: palpebre --- */
+      .owl-blink {
+        fill: #101a29;
+        stroke: #d9bd82;
+        stroke-width: 1;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: owlBlink 3s infinite;
+      }
+
+      /* --- Fiamma: pulsazione SOLO verticale, ancorata alla base --- */
+      .flame {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: flameBreath 2.4s ease-in-out infinite;
+        will-change: transform, opacity;
+      }
+
+      /* --- Alone lampada: si espande e si intensifica --- */
+      .light {
+        transform-box: fill-box;
+        transform-origin: 50% 65%;
+        animation: lampGlow 2.8s ease-in-out infinite;
+        will-change: transform, opacity;
+      }
+
+      /* --- Luce a terra e riflesso: stessa pulsazione dell'alone --- */
+      .lampGround {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: lampGlow 2.8s ease-in-out infinite;
+        animation-delay: -.4s;
+      }
+
+      /* --- Scintille che salgono dalla fiamma --- */
+      .spark {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: sparkRise 4.2s ease-out infinite;
+      }
+      .spark.s1 { animation-delay: 0s; }
+      .spark.s2 { animation-delay: -1.4s; }
+      .spark.s3 { animation-delay: -2.8s; }
+
+      /* --- Tempio: bagliore caldo dietro --- */
+      .templeGlow {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: templeBreath 10s ease-in-out infinite;
+      }
+
+      /* --- Stelle sul frontone: brillano a turno --- */
+      .templeStar {
+        opacity: .55;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: twinkle 4.5s ease-in-out infinite;
+      }
+      .templeStar:nth-child(2) { animation-delay: -1.5s; }
+      .templeStar:nth-child(3) { animation-delay: -3s; }
+
+      /* --- Polvere luminosa --- */
+      .dust { animation: drift 9s ease-in-out infinite; }
+      .dust.d2 { animation-delay: -3s; }
+      .dust.d3 { animation-delay: -6s; }
+      .dust.d4 { animation: driftX 11s ease-in-out infinite -4s; }
+      .dust.d5 { animation: driftX 13s ease-in-out infinite -8s; }
+
+      /* ============ KEYFRAMES ============ */
+      @keyframes turnA { to { transform: rotate(360deg); } }
+      @keyframes turnB { from { transform: rotate(360deg); } to { transform: rotate(0); } }
+      @keyframes needleTurn { to { transform: rotate(360deg); } }
+
+      @keyframes breath {
+        0%, 100% { opacity: .82; }
+        50%      { opacity: 1; }
+      }
+
+      @keyframes haloBreath {
+        0%, 100% { opacity: .55; transform: scale(.96); }
+        50%      { opacity: 1;   transform: scale(1.06); }
+      }
+
+      @keyframes maximBreath {
+        0%, 100% { opacity: .7; }
+        50%      { opacity: 1; }
+      }
+
+      @keyframes owlBlink {
+        0%, 42%, 46%, 100% { transform: scaleY(0); }
+        44%                { transform: scaleY(1); }
+      }
+
+     @keyframes owlTilt {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+      @keyframes flameBreath {
+        0%, 100% { transform: scale(0.96, 0.92); opacity: .92; }
+        22%      { transform: scale(1.02, 1.06); opacity: 1; }
+        48%      { transform: scale(0.98, 1.14); opacity: 1; }
+        70%      { transform: scale(1.03, 1.03); opacity: .96; }
+        85%      { transform: scale(0.99, 1.09); opacity: 1; }
+      }
+
+      @keyframes lampGlow {
+        0%, 100% { opacity: .55; transform: scale(0.94, 0.96); }
+        45%      { opacity: 1;   transform: scale(1.06, 1.12); }
+        70%      { opacity: .82; transform: scale(1.00, 1.05); }
+      }
+
+      @keyframes sparkRise {
+        0%   { transform: translate(0, 0) scale(.7); opacity: 0; }
+        12%  { opacity: 1; }
+        100% { transform: translate(var(--sx, 0px), -24px) scale(.15); opacity: 0; }
+      }
+
+      @keyframes templeBreath {
+        0%, 100% { opacity: .4; transform: scale(.96); }
+        50%      { opacity: .85; transform: scale(1.04); }
+      }
+
+      @keyframes twinkle {
+        0%, 100% { opacity: .3; transform: scale(.8); }
+        50%      { opacity: 1;  transform: scale(1.25); }
+      }
+
+      @keyframes drift {
+        0%, 100% { transform: translateY(4px);  opacity: 0; }
+        25%, 70% { opacity: .55; }
+        80%      { transform: translateY(-13px); opacity: .2; }
+      }
+
+      @keyframes driftX {
+        0%, 100% { transform: translate(0, 4px); opacity: 0; }
+        30%, 70% { opacity: .5; }
+        80%      { transform: translate(6px, -12px); opacity: .2; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rotA, .rotB, .needle, .phi, .phiAura, .maxim,
+        .flame, .light, .lampGround, .spark,
+        .templeGlow, .templeStar,
+        .owl-head, .owl-blink,
+        .dust,
+        .skyHalo {
+          animation: none !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- ============ FONDO E CORNICE ============ -->
+  <rect width="830" height="190" fill="url(#bg)"/>
+  <circle class="skyHalo" cx="415" cy="91" r="190" fill="url(#halo)"/>
+
+  <rect x="8"  y="8"  width="814" height="174" rx="2" fill="none" stroke="#c6a568" stroke-opacity=".42"/>
+  <rect x="13" y="13" width="804" height="164" rx="1" fill="none" stroke="#c6a568" stroke-opacity=".18" stroke-dasharray="1 5"/>
+
+  <path d="M22 35V22H35 M795 22h13v13 M22 155v13h13 M795 168h13v-13"
+        class="line" stroke-width="1" opacity=".65"/>
+
+  <!-- ============ PARTENONE ============ -->
+  <!-- Bagliore caldo dietro il tempio -->
+  <ellipse class="templeGlow" cx="145" cy="105" rx="130" ry="58" fill="url(#templeAura)"/>
+
+  <g transform="translate(30 28)" filter="url(#softShadow)">
+    <path d="M10 58L112 20 214 58Z" class="line" stroke-width="1.55"/>
+    <path d="M25 55L112 24 199 55" class="fine"/>
+
+    <path d="M17 60H207 M22 65H202" class="line" stroke-width="1.2"/>
+    <path d="M30 66H194" class="fine"/>
+
+    <g class="line" stroke-width="2.2" opacity=".88">
+      <path d="M38 68V119 M60 68V119 M82 68V119 M104 68V119 M126 68V119 M148 68V119 M170 68V119 M192 68V119"/>
+    </g>
+    <g class="fine">
+      <path d="M34 70h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8"/>
+      <path d="M34 116h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8"/>
+    </g>
+
+    <path d="M25 121H205 M19 126H211 M12 131H218" class="line" stroke-width="1.25"/>
+
+    <path d="M0 143Q52 132 108 137T226 143" class="muted"/>
+    <path d="M14 147Q83 139 150 144T218 148" class="fine" opacity=".55"/>
+
+    <!-- Stelle sul frontone: brillano a turno -->
+    <g fill="#e9d39f">
+      <circle class="templeStar" cx="112" cy="20" r="1.8"/>
+      <circle class="templeStar" cx="30"  cy="58" r="1"/>
+      <circle class="templeStar" cx="194" cy="58" r="1"/>
+    </g>
+  </g>
+
+  <!-- ============ SEPARATORI ORNAMENTALI ============ -->
+  <path d="M278 85H337 M493 85H552" class="muted"/>
+  <circle cx="278" cy="85" r="2" fill="#d9bd82" opacity=".7"/>
+  <circle cx="552" cy="85" r="2" fill="#d9bd82" opacity=".7"/>
+  <path d="M326 81l5 4-5 4 M504 81l-5 4 5 4" class="fine"/>
+
+  <!-- ============ ASTROLABIO + PHI ============ -->
+  <g>
+    <!-- Anello esterno ruotante (orario) -->
+    <g class="rotA">
+      <circle cx="415" cy="84" r="57" fill="none" stroke="#c7a568" stroke-width=".8"
+              stroke-dasharray="1 5" opacity=".78"/>
+      <circle cx="415" cy="27"  r="2" fill="#f3dfb2"/>
+      <circle cx="415" cy="141" r="2" fill="#f3dfb2"/>
+      <path d="M415 21v5 M415 142v5 M352 84h5 M473 84h5" class="fine"/>
+    </g>
+
+    <!-- Anello interno ruotante (antiorario) -->
+    <g class="rotB">
+      <circle cx="415" cy="84" r="47" fill="none" stroke="#c7a568" stroke-width=".65"
+              stroke-dasharray="3 7" opacity=".65"/>
+      <path d="M415 36l4 4-4 4-4-4z M415 124l4 4-4 4-4-4z"
+            fill="none" stroke="#d7bb80" stroke-width=".7"/>
+    </g>
+
+    <!-- Aureola del Phi che respira dietro il disco -->
+    <circle class="phiAura" cx="415" cy="84" r="50" fill="url(#halo)"/>
+
+    <!-- Disco centrale -->
+    <circle cx="415" cy="84" r="37" fill="#0c1421" fill-opacity=".72"
+            stroke="url(#gold)" stroke-width="1.25"/>
+    <circle cx="415" cy="84" r="31" fill="none" stroke="#d9bd82" stroke-opacity=".22" stroke-width=".6"/>
+
+    <!-- Lancetta che gira lentamente (sotto il Phi) -->
+    <g class="needle">
+      <line x1="415" y1="84" x2="415" y2="34"
+            stroke="#e9c77d" stroke-width=".8" stroke-opacity=".7" stroke-linecap="round"/>
+      <circle cx="415" cy="34" r="2" fill="#fff0c8"/>
+    </g>
+
+    <!-- Simbolo Phi con bagliore -->
+    <g class="phi" filter="url(#glow)">
+      <path d="M415 51V117 M407 51H423 M407 117H423" class="line" stroke-width="2.8"/>
+      <ellipse cx="415" cy="84" rx="20" ry="14.5" fill="none" stroke="url(#gold)" stroke-width="2.8"/>
+    </g>
+
+    <!-- Massima delfica che pulsa -->
+    <text class="maxim" x="415" y="144" text-anchor="middle" fill="#e4cf9f"
+          font-family="Georgia,serif" font-size="9.5" letter-spacing="3.1">ΓΝΩΘΙ ΣΑΥΤΟΝ</text>
+  </g>
+
+  <!-- ============ CIVETTA DI ATENA ============ -->
+  <g transform="translate(474 12)">
+    <!-- Corpo (silhouette) -->
+    <path d="M42 36Q49 22 58 31L65 38 72 31Q81 22 88 36L83 52Q91 74 82 100Q75 119 65 126Q55 119 48 100Q39 74 47 52Z"
+          fill="#c6a568" fill-opacity=".07"
+          stroke="url(#gold)" stroke-width="1.35" stroke-linejoin="round"/>
+
+    <!-- Testa: oscilla di ±1.2° attorno al collo -->
+    <g class="owl-head">
+      <path d="M45 39L55 48 65 41 75 48 85 39" class="fine"/>
+      <path d="M48 54Q65 67 82 54" class="line" stroke-width="1"/>
+
+      <g class="owl-eyes">
+        <!-- Occhio sinistro -->
+        <g>
+          <circle cx="56" cy="58" r="10" fill="#101a29" stroke="#ead8b1" stroke-width="1.2"/>
+          <circle cx="56" cy="58" r="4.1" fill="#d9b66d"/>
+          <circle cx="56" cy="58" r="1.7" fill="#111827"/>
+          <circle cx="54.8" cy="56.7" r="1" fill="#fff3d4"/>
+        </g>
+        <!-- Occhio destro -->
+        <g>
+          <circle cx="74" cy="58" r="10" fill="#101a29" stroke="#ead8b1" stroke-width="1.2"/>
+          <circle cx="74" cy="58" r="4.1" fill="#d9b66d"/>
+          <circle cx="74" cy="58" r="1.7" fill="#111827"/>
+          <circle cx="72.8" cy="56.7" r="1" fill="#fff3d4"/>
+        </g>
+        <!-- Palpebre -->
+        <path class="owl-blink"
+              d="M46 58Q56 48 66 58Q56 68 46 58Z
+                 M64 58Q74 48 84 58Q74 68 64 58Z"/>
+      </g>
+
+      <!-- Becco -->
+      <path d="M62 68L65 75 68 68Z" fill="#d9b66d" stroke="#f0dfb8" stroke-width=".5"/>
+    </g>
+
+    <!-- Petto e zampe -->
+    <path d="M49 78Q65 88 81 78 M51 89Q65 99 79 89 M55 100Q65 108 75 100 M59 110l-4 8m16-8 4 8" class="fine"/>
+    <path d="M57 126l-3 5m19-5 3 5 M53 132h9m8 0h9" class="line" stroke-width="1"/>
+
+    <!-- Piume laterali -->
+    <path d="M46 76l-9 7 11 1 M84 76l9 7-11 1" class="fine"/>
+  </g>
+
+  <!-- ============ LAMPADA ANTICA + FIAMMA ============ -->
+  <g transform="translate(705 30)">
+    <!-- Alone potenziato, pulsante -->
+    <g class="light" filter="url(#glowWide)">
+      <ellipse cx="30" cy="24" rx="36" ry="32" fill="url(#flameAura)"/>
+      <ellipse cx="30" cy="18" rx="16" ry="27" fill="#ffd05a" opacity=".38"/>
+    </g>
+
+    <!-- Fiamma verticale: base a y=45, punta a y=4.
+         transform-origin 50% 100% → cresce verso l'alto, mai di lato. -->
+    <g class="flame" filter="url(#glow)">
+      <path d="M30 4 C41 18 44 32 30 45 C16 32 19 18 30 4 Z" fill="#ef5a1a"/>
+      <path d="M30 9 C38 21 40 33 30 41 C20 33 22 21 30 9 Z" fill="#ffb52e"/>
+      <path d="M30 19 C34.5 27 35 34 30 38 C25 34 25.5 27 30 19 Z" fill="#fff0a8"/>
+      <path d="M30 26 C32.2 30 32.2 34 30 36.5 C27.8 34 27.8 30 30 26 Z" fill="#fffdf0"/>
+      <path d="M29.2 27 Q27.8 32 30 35" fill="none"
+            stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+
+    <!-- Scintille che salgono dalla punta -->
+    <g fill="#ffd27a">
+      <circle class="spark s1" cx="30" cy="7" r="0.9" style="--sx:-3px"/>
+      <circle class="spark s2" cx="30" cy="8" r="0.7" style="--sx:2px"/>
+      <circle class="spark s3" cx="30" cy="6" r="0.8" style="--sx:-1px"/>
+    </g>
+
+    <!-- Corpo della lampada -->
+    <path d="M13 57Q30 49 47 57L54 68Q49 81 30 82Q11 81 6 68Z"
+          fill="#c6a568" fill-opacity=".12"
+          stroke="url(#gold)" stroke-width="1.3"/>
+
+    <!-- Riflesso caldo sul ventre -->
+    <ellipse cx="30" cy="66" rx="10" ry="6" fill="#ffb52e" opacity=".18"/>
+
+    <path d="M6 67Q30 74 54 67
+             M13 57Q30 64 47 57
+             M18 82l-3 7h30l-3-7"
+          class="line" stroke-width="1"/>
+
+    <path d="M21 59q9 5 18 0
+             M22 72q8 4 16 0"
+          class="fine"/>
+
+    <!-- Stoppino -->
+    <path d="M30 45v7" class="line" stroke-width="1.1"/>
+
+    <!-- Base -->
+    <path d="M8 92H52" class="muted"/>
+
+    <!-- Luce che si raccoglie a terra -->
+    <ellipse class="lampGround" cx="30" cy="96" rx="30" ry="7" fill="url(#lampGround)"/>
+  </g>
+
+  <!-- ============ POLVERE LUMINOSA ============ -->
+  <g fill="#f0d9a5">
+    <circle class="dust"    cx="265" cy="54"  r="1.1"/>
+    <circle class="dust d2" cx="548" cy="125" r=".9"/>
+    <circle class="dust d3" cx="690" cy="45"  r="1"/>
+    <circle class="dust d4" cx="330" cy="140" r=".8"/>
+    <circle class="dust d5" cx="600" cy="60"  r=".85"/>
+  </g>
+
+  <!-- ============ FIRMA ============ -->
+  <text x="415" y="151" text-anchor="middle" fill="#bda574" opacity=".72"
+        font-family="Georgia,serif" font-size="6.5" letter-spacing="2.3">ECHI DI SOFIA  ·  PHILOSOPHIA</text>
+</svg>
