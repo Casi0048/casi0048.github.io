@@ -1,0 +1,637 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 830 190" width="1660" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">Echi di Sofia — Filosofia</title>
+  <desc id="desc">Banner animato con il Partenone, il simbolo Phi, la civetta di Atena e una lampada antica. Animazioni: fiamma verticale, scintille, bagliore del tempio, fascio di luce, respiro dell'astrolabio, eco del Phi, testa e piume della civetta, stelle cadenti, polvere luminosa.</desc>
+  <defs>
+    <!-- ============ GRADIENTI ============ -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset=".52" stop-color="#121d2c"/>
+      <stop offset="1" stop-color="#080d17"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0c8"/>
+      <stop offset=".34" stop-color="#e4c47d"/>
+      <stop offset=".72" stop-color="#bd9650"/>
+      <stop offset="1" stop-color="#806438"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8e8"/>
+      <stop offset="1" stop-color="#c9b991"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0c8" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#e9c77d" stop-opacity="0.14"/>
+      <stop offset="0.85" stop-color="#d9b66d" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#d9b66d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="starTrail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff0c8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff0c8" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#e9c77d" stop-opacity=".16"/>
+      <stop offset=".62" stop-color="#d9b66d" stop-opacity=".045"/>
+      <stop offset="1" stop-color="#d9b66d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flameAura" cx="50%" cy="60%" r="60%">
+      <stop offset="0" stop-color="#fff6c8" stop-opacity=".98"/>
+      <stop offset=".28" stop-color="#ffd35a" stop-opacity=".65"/>
+      <stop offset=".6" stop-color="#ff8a2a" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampGround" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb84d" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffb84d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="templeAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e9c77d" stop-opacity=".22"/>
+      <stop offset=".6" stop-color="#d9b66d" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#d9b66d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- ============ FILTRI ============ -->
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.1" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowWide" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="5.2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="s"/>
+      <feOffset dy="2" result="o"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".28"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- ============ STILI / ANIMAZIONI ============ -->
+ <style>
+/* ================================================================
+   CLASSI SVG DI BASE
+   ================================================================ */
+.line  { fill: none; stroke: url(#gold); stroke-linecap: round; stroke-linejoin: round; }
+.fine  { fill: none; stroke: #d9bd82; stroke-opacity: .55; stroke-width: .7; }
+.muted { fill: none; stroke: #b99a61; stroke-opacity: .42; stroke-width: .8; }
+
+/* ================================================================
+   CIELO, TEMPIO, DECORAZIONI
+   ================================================================ */
+.skyHalo  { transform-box: fill-box; transform-origin: center; animation: haloBreath 14s ease-in-out infinite; }
+.shootingStar       { opacity: 0; animation: shoot 16s ease-in infinite; }
+.shootingStar.st2   { animation-delay: -8s; animation-duration: 21s; }
+
+.rotA { transform-origin: 415px 84px; animation: turnA 110s linear infinite; }
+.rotB { transform-origin: 415px 84px; animation: turnB 150s linear infinite; }
+
+.phiAura  { opacity: .7; transform-box: fill-box; transform-origin: center; animation: haloBreath 12s ease-in-out infinite; }
+.phiPulse { transform-origin: 415px 84px; animation: echoRipple 8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+
+.flowLeft  { stroke-dasharray: 12 48; animation: dashFlowLeft 4s linear infinite; }
+.flowRight { stroke-dasharray: 12 48; animation: dashFlowRight 4s linear infinite; }
+
+.needle { transform-origin: 415px 84px; animation: needleTurn 90s linear infinite; }
+.phi    { transform-origin: 415px 84px; animation: breath 6.5s ease-in-out infinite; }
+.maxim  { animation: maximBreath 8s ease-in-out infinite; }
+
+.flame        { transform-box: fill-box; transform-origin: 50% 100%; animation: flameBreath 2.4s ease-in-out infinite; will-change: transform, opacity; }
+.light        { transform-box: fill-box; transform-origin: 50% 65%;  animation: lampGlow 2.8s ease-in-out infinite; will-change: transform, opacity; }
+.lampBodyGlow { animation: bodyFlicker 2.4s ease-in-out infinite; }
+.lampGround   { transform-box: fill-box; transform-origin: center; animation: lampGlow 2.8s ease-in-out infinite; animation-delay: -.4s; }
+
+.spark      { opacity: 0; transform-box: fill-box; transform-origin: center; animation: sparkRise 4.2s ease-out infinite; }
+.spark.s1   { animation-delay: 0s; }
+.spark.s2   { animation-delay: -1.4s; }
+.spark.s3   { animation-delay: -2.8s; }
+
+.templeGlow { transform-box: fill-box; transform-origin: center; animation: templeBreath 10s ease-in-out infinite; }
+.templeBeam { animation: beamFade 12s ease-in-out infinite; }
+.templeStar { opacity: .55; transform-box: fill-box; transform-origin: center; animation: twinkle 4.5s ease-in-out infinite; }
+.templeStar:nth-child(2) { animation-delay: -1.5s; }
+.templeStar:nth-child(3) { animation-delay: -3s; }
+
+.dust      { animation: drift 9s ease-in-out infinite; }
+.dust.d2   { animation-delay: -3s; }
+.dust.d3   { animation-delay: -6s; }
+.dust.d4   { animation: driftX 11s ease-in-out infinite -4s; }
+.dust.d5   { animation: driftX 13s ease-in-out infinite -8s; }
+
+/* ================================================================
+   CIVETTA DI ATENA
+   ================================================================ */
+.owl {
+  overflow: visible;
+  pointer-events: none;
+}
+
+.owl-aura {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: owlAura 3.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.owl-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: owlBreathe 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.owl-wing {
+  transform-box: fill-box;
+  transform-origin: 50% 15%;
+  will-change: transform;
+}
+.owl-wing-l { animation: owlWingL 4.6s ease-in-out infinite; }
+.owl-wing-r { animation: owlWingR 4.6s ease-in-out infinite; }
+
+.owl-head {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: owlHead 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.owl-tuft   { transform-box: fill-box; transform-origin: 50% 100%; animation: owlTuft 6s ease-in-out infinite; }
+.owl-tuft-r { animation-delay: -.7s; }
+
+/* Blink: doppio battito (5.6s), sincronizzato con pupilla e riflesso */
+.owl-blink {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  opacity: 0;
+  animation: owlEyelids 5.6s ease-in-out infinite;
+}
+
+/* Pupilla: anticipa e si contrae durante il blink (stesso ciclo 5.6s) */
+.owl-pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: owlPupil 5.6s ease-in-out infinite;
+}
+
+/* Riflesso: pulsazione 3.4s + spegnimento durante blink 5.6s */
+.owl-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    owlGlint 3.4s ease-in-out infinite,
+    owlGlintBlink 5.6s ease-in-out infinite;
+}
+.owl-eye-r .owl-glint {
+  /* il primo ritardo sfasa la pulsazione (varietà visiva),
+     il secondo resta 0s perché lo spegnimento sia in sync col blink */
+  animation-delay: -1.3s, 0s;
+}
+
+.owl-beak {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: owlBeak 6.2s ease-in-out infinite;
+}
+
+/* ================================================================
+   KEYFRAMES — ambiente
+   ================================================================ */
+@keyframes turnA       { to { transform: rotate(360deg); } }
+@keyframes turnB       { from { transform: rotate(360deg); } to { transform: rotate(0); } }
+@keyframes needleTurn  { to { transform: rotate(360deg); } }
+@keyframes breath      { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+@keyframes haloBreath  { 0%, 100% { opacity: .55; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes maximBreath { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+
+@keyframes echoRipple {
+  0%   { transform: scale(0.65); opacity: 0.7; stroke-width: 1.2; }
+  100% { transform: scale(1.65); opacity: 0;   stroke-width: 0.2; }
+}
+@keyframes dashFlowLeft  { to { stroke-dashoffset: -60; } }
+@keyframes dashFlowRight { to { stroke-dashoffset:  60; } }
+@keyframes beamFade      { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+@keyframes bodyFlicker   { 0%, 100% { opacity: 0.14; } 45% { opacity: 0.32; } 70% { opacity: 0.2; } }
+
+@keyframes shoot {
+  0%, 88%   { transform: translate(0, 0);     opacity: 0; }
+  91%       { opacity: 0.9; }
+  96%, 100% { transform: translate(85px, 32px); opacity: 0; }
+}
+
+@keyframes flameBreath {
+  0%, 100% { transform: scale(0.96, 0.92); opacity: .92; }
+  22%      { transform: scale(1.02, 1.06); opacity: 1; }
+  48%      { transform: scale(0.98, 1.14); opacity: 1; }
+  70%      { transform: scale(1.03, 1.03); opacity: .96; }
+  85%      { transform: scale(0.99, 1.09); opacity: 1; }
+}
+
+@keyframes lampGlow {
+  0%, 100% { opacity: .55; transform: scale(0.94, 0.96); }
+  45%      { opacity: 1;   transform: scale(1.06, 1.12); }
+  70%      { opacity: .82; transform: scale(1.00, 1.05); }
+}
+
+@keyframes sparkRise {
+  0%   { transform: translate(0, 0) scale(.7); opacity: 0; }
+  12%  { opacity: 1; }
+  100% { transform: translate(var(--sx, 0px), -24px) scale(.15); opacity: 0; }
+}
+
+@keyframes templeBreath {
+  0%, 100% { opacity: .4;  transform: scale(.96); }
+  50%      { opacity: .85; transform: scale(1.04); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: .3; transform: scale(.8); }
+  50%      { opacity: 1;  transform: scale(1.25); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(4px); opacity: 0; }
+  25%, 70% { opacity: .55; }
+  80%      { transform: translateY(-13px); opacity: .2; }
+}
+
+@keyframes driftX {
+  0%, 100% { transform: translate(0, 4px); opacity: 0; }
+  30%, 70% { opacity: .5; }
+  80%      { transform: translate(6px, -12px); opacity: .2; }
+}
+
+/* ================================================================
+   KEYFRAMES — civetta
+   ================================================================ */
+@keyframes owlAura {
+  0%, 100% { opacity: .55; transform: scale(.90); }
+  50%      { opacity: 1;   transform: scale(1.10); }
+}
+
+@keyframes owlBreathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.03, 1.018) translateY(-.5px); }
+}
+
+@keyframes owlWingL {
+  0%, 100% { transform: rotate(0deg)  translateX(0); }
+  30%      { transform: rotate(-7deg) translateX(-2px); }
+  55%      { transform: rotate(2deg)  translateX(1px); }
+  75%      { transform: rotate(-3deg) translateX(-1px); }
+}
+
+@keyframes owlWingR {
+  0%, 100% { transform: rotate(0deg)  translateX(0); }
+  30%      { transform: rotate(7deg)  translateX(2px); }
+  55%      { transform: rotate(-2deg) translateX(-1px); }
+  75%      { transform: rotate(3deg)  translateX(1px); }
+}
+
+@keyframes owlHead {
+  0%, 100% { transform: rotate(0deg); }
+  22%      { transform: rotate(-2.2deg); }
+  78%      { transform: rotate(2.2deg); }
+}
+
+@keyframes owlTuft {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  92%           { transform: rotate(-8deg); }
+  96%           { transform: rotate(5deg); }
+}
+
+/* Ciclo blink 5.6s: doppio battito tra 50% e 72% */
+@keyframes owlEyelids {
+  0%, 50%   { opacity: 0; transform: scaleY(0); }
+  52%       { opacity: 1; transform: scaleY(0.7); }
+  54%, 57%  { opacity: 1; transform: scaleY(1); }
+  59%       { opacity: 1; transform: scaleY(0.4); }
+  61%, 62%  { opacity: 0; transform: scaleY(0); }
+  64%       { opacity: 1; transform: scaleY(0.7); }
+  66%, 68%  { opacity: 1; transform: scaleY(1); }
+  70%       { opacity: 1; transform: scaleY(0.4); }
+  72%, 100% { opacity: 0; transform: scaleY(0); }
+}
+
+/* Pupilla sincronizzata con il blink (stesso ciclo 5.6s) */
+@keyframes owlPupil {
+  0%, 46%   { transform: scale(1); }
+  49%       { transform: scale(1.12); }
+  54%, 57%  { transform: scale(0.82); }
+  62%       { transform: scale(0.92); }
+  66%, 68%  { transform: scale(0.82); }
+  76%, 100% { transform: scale(1); }
+}
+
+@keyframes owlGlint {
+  0%, 100% { opacity: 1;  transform: scale(1); }
+  50%      { opacity: .5; transform: scale(.65); }
+}
+
+/* Riflesso: si spegne durante il blink (5.6s, sync con eyelid) */
+@keyframes owlGlintBlink {
+  0%, 47%   { opacity: 1; }
+  54%, 68%  { opacity: 0.15; }
+  76%, 100% { opacity: 1; }
+}
+
+@keyframes owlBeak {
+  0%, 96%, 100% { transform: rotate(0deg); }
+  98%           { transform: rotate(7deg); }
+}
+
+/* ================================================================
+   PREFERS-REDUCED-MOTION (blocco unico)
+   ================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .owl *,
+  .rotA,
+  .rotB,
+  .needle,
+  .phi,
+  .phiAura,
+  .phiPulse,
+  .flowLeft,
+  .flowRight,
+  .maxim,
+  .flame,
+  .light,
+  .lampBodyGlow,
+  .lampGround,
+  .spark,
+  .templeGlow,
+  .templeBeam,
+  .templeStar,
+  .skyHalo,
+  .shootingStar,
+  .dust {
+    animation: none !important;
+  }
+}
+</style>
+  </defs>
+
+  <!-- ============ FONDO E CORNICE ============ -->
+  <rect width="830" height="190" fill="url(#bg)"/>
+  <circle class="skyHalo" cx="415" cy="91" r="190" fill="url(#halo)"/>
+
+  <!-- Stelle cadenti -->
+  <g class="shootingStar">
+    <line x1="210" y1="22" x2="245" y2="35" stroke="url(#starTrail)" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="245" cy="35" r="1" fill="#fff8e8"/>
+  </g>
+  <g class="shootingStar st2">
+    <line x1="615" y1="18" x2="645" y2="29" stroke="url(#starTrail)" stroke-width=".9" stroke-linecap="round"/>
+    <circle cx="645" cy="29" r=".9" fill="#fff8e8"/>
+  </g>
+
+  <rect x="8" y="8" width="814" height="174" rx="2" fill="none" stroke="#c6a568" stroke-opacity=".42"/>
+  <rect x="13" y="13" width="804" height="164" rx="1" fill="none" stroke="#c6a568" stroke-opacity=".18" stroke-dasharray="1 5"/>
+  <path d="M22 35V22H35 M795 22h13v13 M22 155v13h13 M795 168h13v-13" class="line" stroke-width="1" opacity=".65"/>
+
+  <!-- ============ PARTENONE ============ -->
+  <ellipse class="templeGlow" cx="145" cy="105" rx="130" ry="58" fill="url(#templeAura)"/>
+  <polygon class="templeBeam" points="115,15 170,15 245,165 40,165" fill="url(#beamGrad)"/>
+
+  <g transform="translate(30 28)" filter="url(#softShadow)">
+    <path d="M10 58L112 20 214 58Z" class="line" stroke-width="1.55"/>
+    <path d="M25 55L112 24 199 55" class="fine"/>
+    <path d="M17 60H207 M22 65H202" class="line" stroke-width="1.2"/>
+    <path d="M30 66H194" class="fine"/>
+    <g class="line" stroke-width="2.2" opacity=".88">
+      <path d="M38 68V119 M60 68V119 M82 68V119 M104 68V119 M126 68V119 M148 68V119 M170 68V119 M192 68V119"/>
+    </g>
+    <g class="fine">
+      <path d="M34 70h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8"/>
+      <path d="M34 116h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8"/>
+    </g>
+    <path d="M25 121H205 M19 126H211 M12 131H218" class="line" stroke-width="1.25"/>
+    <path d="M0 143Q52 132 108 137T226 143" class="muted"/>
+    <path d="M14 147Q83 139 150 144T218 148" class="fine" opacity=".55"/>
+    <g fill="#e9d39f">
+      <circle class="templeStar" cx="112" cy="20" r="1.8"/>
+      <circle class="templeStar" cx="30" cy="58" r="1"/>
+      <circle class="templeStar" cx="194" cy="58" r="1"/>
+    </g>
+  </g>
+
+  <!-- ============ SEPARATORI ORNAMENTALI ============ -->
+  <path d="M278 85H337 M493 85H552" class="muted"/>
+  <path d="M278 85H337" class="line flowLeft" stroke-width="1.1"/>
+  <path d="M493 85H552" class="line flowRight" stroke-width="1.1"/>
+  <circle cx="278" cy="85" r="2" fill="#d9bd82" opacity=".7"/>
+  <circle cx="552" cy="85" r="2" fill="#d9bd82" opacity=".7"/>
+  <path d="M326 81l5 4-5 4 M504 81l-5 4 5 4" class="fine"/>
+
+  <!-- ============ ASTROLABIO + PHI ============ -->
+  <g>
+    <circle class="phiPulse" cx="415" cy="84" r="37" fill="none" stroke="#e9c77d"/>
+
+    <g class="rotA">
+      <circle cx="415" cy="84" r="57" fill="none" stroke="#c7a568" stroke-width=".8" stroke-dasharray="1 5" opacity=".78"/>
+      <circle cx="415" cy="27" r="2" fill="#f3dfb2"/>
+      <circle cx="415" cy="141" r="2" fill="#f3dfb2"/>
+      <path d="M415 21v5 M415 142v5 M352 84h5 M473 84h5" class="fine"/>
+    </g>
+    <g class="rotB">
+      <circle cx="415" cy="84" r="47" fill="none" stroke="#c7a568" stroke-width=".65" stroke-dasharray="3 7" opacity=".65"/>
+      <path d="M415 36l4 4-4 4-4-4z M415 124l4 4-4 4-4-4z" fill="none" stroke="#d7bb80" stroke-width=".7"/>
+    </g>
+    <circle class="phiAura" cx="415" cy="84" r="50" fill="url(#halo)"/>
+    <circle cx="415" cy="84" r="37" fill="#0c1421" fill-opacity=".72" stroke="url(#gold)" stroke-width="1.25"/>
+    <circle cx="415" cy="84" r="31" fill="none" stroke="#d9bd82" stroke-opacity=".22" stroke-width=".6"/>
+    <g class="needle">
+      <line x1="415" y1="84" x2="415" y2="34" stroke="#e9c77d" stroke-width=".8" stroke-opacity=".7" stroke-linecap="round"/>
+      <circle cx="415" cy="34" r="2" fill="#fff0c8"/>
+    </g>
+    <g class="phi" filter="url(#glow)">
+      <path d="M415 51V117 M407 51H423 M407 117H423" class="line" stroke-width="2.8"/>
+      <ellipse cx="415" cy="84" rx="20" ry="14.5" fill="none" stroke="url(#gold)" stroke-width="2.8"/>
+    </g>
+    <text class="maxim" x="415" y="144" text-anchor="middle" fill="#e4cf9f" font-family="Georgia,serif" font-size="9.5" letter-spacing="3.1">ΓΝΩΘΙ ΣΑΥΤΟΝ</text>
+  </g>
+
+  <!-- ============ CIVETTA DI ATENA ============ -->
+<g class="owl" transform="translate(474 12)" aria-hidden="true">
+  <defs>
+    <radialGradient id="owlAuraGrad" cx="50%" cy="42%" r="55%">
+      <stop offset="0%"   stop-color="#ffe9a8" stop-opacity=".38"/>
+      <stop offset="55%"  stop-color="#d9b66d" stop-opacity=".14"/>
+      <stop offset="100%" stop-color="#d9b66d" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="owlBodyGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%"   stop-color="#f0d9a0"/>
+      <stop offset="45%"  stop-color="#c6a568"/>
+      <stop offset="100%" stop-color="#7d6236"/>
+    </linearGradient>
+
+    <linearGradient id="owlWingGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%"   stop-color="#e8c98a"/>
+      <stop offset="100%" stop-color="#6f5730"/>
+    </linearGradient>
+
+    <radialGradient id="owlIrisGrad" cx="42%" cy="38%" r="65%">
+      <stop offset="0%"   stop-color="#fffbe8"/>
+      <stop offset="35%"  stop-color="#f0c86e"/>
+      <stop offset="70%"  stop-color="#c9922f"/>
+      <stop offset="100%" stop-color="#5c421a"/>
+    </radialGradient>
+
+    <radialGradient id="owlFaceGrad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%"   stop-color="#fbeec8" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#fbeec8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Aura luminosa -->
+  <circle class="owl-aura" cx="65" cy="72" r="62" fill="url(#owlAuraGrad)"/>
+
+  <!-- Ala sinistra -->
+  <g class="owl-wing owl-wing-l">
+    <path d="M50 56 Q26 68 18 96 Q24 102 32 98 Q38 86 44 78 Q48 68 50 56Z"
+          fill="url(#owlWingGrad)" stroke="#f0d9a0" stroke-width="1"
+          stroke-linejoin="round"/>
+    <g fill="none" stroke="#f0d9a0" stroke-width=".6" opacity=".65" stroke-linecap="round">
+      <path d="M22 92 Q30 92 36 86"/>
+      <path d="M20 84 Q28 86 34 81"/>
+      <path d="M24 100 Q32 98 38 92"/>
+    </g>
+  </g>
+
+  <!-- Ala destra -->
+  <g class="owl-wing owl-wing-r">
+    <path d="M80 56 Q104 68 112 96 Q106 102 98 98 Q92 86 86 78 Q82 68 80 56Z"
+          fill="url(#owlWingGrad)" stroke="#f0d9a0" stroke-width="1"
+          stroke-linejoin="round"/>
+    <g fill="none" stroke="#f0d9a0" stroke-width=".6" opacity=".65" stroke-linecap="round">
+      <path d="M108 92 Q100 92 94 86"/>
+      <path d="M110 84 Q102 86 96 81"/>
+      <path d="M106 100 Q98 98 92 92"/>
+    </g>
+  </g>
+
+  <!-- Corpo -->
+  <g class="owl-body">
+    <path d="M42 36 Q49 22 58 31 L65 38 72 31 Q81 22 88 36 L83 52
+             Q91 74 82 100 Q75 119 65 126 Q55 119 48 100 Q39 74 47 52Z"
+          fill="url(#owlBodyGrad)" fill-opacity=".95"
+          stroke="url(#gold)" stroke-width="1.4" stroke-linejoin="round"/>
+
+    <!-- Petto: piume -->
+    <g class="owl-chest" fill="none" stroke="#fff3d4"
+       stroke-width=".75" opacity=".5" stroke-linecap="round">
+      <path d="M51 77 Q65 85 79 77"/>
+      <path d="M53 87 Q65 95 77 87"/>
+      <path d="M56 97 Q65 103 74 97"/>
+      <path d="M60 107 Q65 111 70 107"/>
+    </g>
+
+    <!-- Testa -->
+    <g class="owl-head">
+      <!-- Orecchie -->
+      <path class="owl-tuft owl-tuft-l"
+            d="M46 40 Q42 24 50 25 Q55 30 53 40Z"
+            fill="url(#owlBodyGrad)" stroke="#f0d9a0"
+            stroke-width=".9" stroke-linejoin="round"/>
+      <path class="owl-tuft owl-tuft-r"
+            d="M84 40 Q88 24 80 25 Q75 30 77 40Z"
+            fill="url(#owlBodyGrad)" stroke="#f0d9a0"
+            stroke-width=".9" stroke-linejoin="round"/>
+
+      <!-- Disco facciale -->
+      <path d="M47 46 Q65 42 83 46 Q86 56 82 66 Q65 72 48 66 Q44 56 47 46Z"
+            fill="url(#owlFaceGrad)"/>
+
+      <!-- Sopracciglio -->
+      <path d="M48 52 Q65 62 82 52" fill="none"
+            stroke="#f0d9a0" stroke-width="1" opacity=".85"
+            stroke-linecap="round"/>
+
+      <!-- Occhio sinistro -->
+<g class="owl-eye owl-eye-l">
+  <circle cx="56" cy="58" r="10.5" fill="#0b1424" stroke="#fbeec8" stroke-width="1.3"/>
+  <circle cx="56" cy="58" r="6" fill="url(#owlIrisGrad)"/>
+  <circle class="owl-pupil" cx="56" cy="58" r="3.2" fill="#0b1424"/>
+  <circle class="owl-glint" cx="54.2" cy="56" r="1.5" fill="#fff"/>
+</g>
+
+<!-- Occhio destro -->
+<g class="owl-eye owl-eye-r">
+  <circle cx="74" cy="58" r="10.5" fill="#0b1424" stroke="#fbeec8" stroke-width="1.3"/>
+  <circle cx="74" cy="58" r="6" fill="url(#owlIrisGrad)"/>
+  <circle class="owl-pupil" cx="74" cy="58" r="3.2" fill="#0b1424"/>
+  <circle class="owl-glint" cx="72.2" cy="56" r="1.5" fill="#fff"/>
+</g>
+
+      <!-- Palpebre (blink) -->
+      <path class="owl-blink"
+            d="M45 47 Q56 68 67 47 Z M63 47 Q74 68 85 47 Z"
+            fill="#c6a568" stroke="#e8c98a" stroke-width=".5"/>
+
+      <!-- Becco -->
+      <path class="owl-beak" d="M61 67 L65 75 L69 67 Z"
+            fill="#f0d9a0" stroke="#c9922f"
+            stroke-width=".6" stroke-linejoin="round"/>
+      <path d="M65 68 L65 74" stroke="#c9922f"
+            stroke-width=".5" opacity=".7"/>
+    </g>
+
+    <!-- Artigli -->
+    <g class="owl-feet" fill="none" stroke="#f0d9a0"
+       stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M58 124 L55 130 M55 130 L52 133 M55 130 L58 133"/>
+      <path d="M72 124 L75 130 M75 130 L72 133 M75 130 L78 133"/>
+    </g>
+  </g>
+</g>
+
+  <!-- ============ LAMPADA ANTICA + FIAMMA ============ -->
+  <g transform="translate(705 55)">
+    <g class="light" filter="url(#glowWide)">
+      <ellipse cx="30" cy="24" rx="36" ry="32" fill="url(#flameAura)"/>
+      <ellipse cx="30" cy="18" rx="16" ry="27" fill="#ffd05a" opacity=".38"/>
+    </g>
+    <g class="flame" filter="url(#glow)">
+      <path d="M30 4 C41 18 44 32 30 45 C16 32 19 18 30 4 Z" fill="#ef5a1a"/>
+      <path d="M30 9 C38 21 40 33 30 41 C20 33 22 21 30 9 Z" fill="#ffb52e"/>
+      <path d="M30 19 C34.5 27 35 34 30 38 C25 34 25.5 27 30 19 Z" fill="#fff0a8"/>
+      <path d="M30 26 C32.2 30 32.2 34 30 36.5 C27.8 34 27.8 30 30 26 Z" fill="#fffdf0"/>
+      <path d="M29.2 27 Q27.8 32 30 35" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+    <g fill="#ffd27a">
+      <circle class="spark s1" cx="30" cy="7" r="0.9" style="--sx:-3px"/>
+      <circle class="spark s2" cx="30" cy="8" r="0.7" style="--sx:2px"/>
+      <circle class="spark s3" cx="30" cy="6" r="0.8" style="--sx:-1px"/>
+    </g>
+    <path d="M13 57Q30 49 47 57L54 68Q49 81 30 82Q11 81 6 68Z" fill="#c6a568" fill-opacity=".12" stroke="url(#gold)" stroke-width="1.3"/>
+    <ellipse class="lampBodyGlow" cx="30" cy="66" rx="10" ry="6" fill="#ffb52e" opacity=".18"/>
+    <path d="M6 67Q30 74 54 67 M13 57Q30 64 47 57 M18 82l-3 7h30l-3-7" class="line" stroke-width="1"/>
+    <path d="M21 59q9 5 18 0 M22 72q8 4 16 0" class="fine"/>
+    <path d="M30 45v7" class="line" stroke-width="1.1"/>
+    <path d="M8 92H52" class="muted"/>
+    <ellipse class="lampGround" cx="30" cy="96" rx="30" ry="7" fill="url(#lampGround)"/>
+  </g>
+
+  <!-- ============ POLVERE LUMINOSA ============ -->
+  <g fill="#f0d9a5">
+    <circle class="dust" cx="265" cy="54" r="1.1"/>
+    <circle class="dust d2" cx="548" cy="125" r=".9"/>
+    <circle class="dust d3" cx="690" cy="45" r="1"/>
+    <circle class="dust d4" cx="330" cy="140" r=".8"/>
+    <circle class="dust d5" cx="600" cy="60" r=".85"/>
+  </g>
+
+  <!-- ============ FIRMA ============ -->
+  <text x="415" y="151" text-anchor="middle" fill="#bda574" opacity=".72" font-family="Georgia,serif" font-size="6.5" letter-spacing="2.3">ECHI DI SOFIA · PHILOSOPHIA</text>
+</svg>
