@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 600" width="100%" height="100%"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Il Viandante sul Mare di Nebbia</title>
+  <desc id="desc">Paesaggio romantico ispirato a Caspar David Friedrich: un viandante di spalle contempla montagne lontane e un mare di nebbia sotto un cielo crepuscolare, evocando il Sublime e l'infinito.</desc>
+
+  <defs>
+    <!-- Cielo crepuscolare: scuro in alto, bagliore all'orizzonte, scuro in basso -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#050813"/>
+      <stop offset="28%"  stop-color="#0f1a35"/>
+      <stop offset="52%"  stop-color="#2d3e5f"/>
+      <stop offset="60%"  stop-color="#8a9bb8"/>
+      <stop offset="72%"  stop-color="#3f4c63"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </linearGradient>
+
+    <!-- Bagliore del Sublime / Assoluto -->
+    <radialGradient id="sublimeGlow" cx="50%" cy="55%" r="55%">
+      <stop offset="0%"   stop-color="#fff7cc" stop-opacity="0.95"/>
+      <stop offset="15%"  stop-color="#fde68a" stop-opacity="0.7"/>
+      <stop offset="35%"  stop-color="#f59e0b" stop-opacity="0.3"/>
+      <stop offset="65%"  stop-color="#64748b" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0b1021" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Nebbia (2 varianti per profondità) -->
+    <linearGradient id="mistGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#f8fafc" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="mistGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#e2e8f0" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#64748b" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <filter id="blurMist" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blurMistSmall" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <!-- Vignetta -->
+    <radialGradient id="vignette" cx="50%" cy="45%" r="78%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    /* --- Animazioni --- */
+    @keyframes floatMistLeft  { 0%,100% { transform: translateX(-30px); } 50% { transform: translateX(30px); } }
+    @keyframes floatMistRight { 0%,100% { transform: translateX(35px); }  50% { transform: translateX(-35px); } }
+
+    @keyframes pulseStar {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50%      { opacity: 1;    transform: scale(1.25); }
+    }
+    @keyframes sunBreathe {
+      0%, 100% { transform: scale(1);    opacity: 0.85; }
+      50%      { transform: scale(1.08); opacity: 1; }
+    }
+    /* Mantello e capelli via transform (cross-browser), non via CSS `d:` */
+    @keyframes cloakWind {
+      0%, 100% { transform: rotate(0deg) skewX(0deg); }
+      50%      { transform: rotate(-4deg) skewX(-3deg); }
+    }
+    @keyframes hairWind {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-7deg); }
+    }
+    @keyframes birdDrift {
+      0%, 100% { transform: translate(0, 0); }
+      50%      { transform: translate(10px, -5px); }
+    }
+
+    .mist-1 { animation: floatMistLeft  14s ease-in-out infinite; }
+    .mist-2 { animation: floatMistRight 18s ease-in-out infinite; }
+    .mist-3 { animation: floatMistLeft  22s ease-in-out infinite; }
+
+    .star { transform-box: fill-box; transform-origin: center; }
+    .star-1 { animation: pulseStar 3s   infinite ease-in-out; }
+    .star-2 { animation: pulseStar 4.5s infinite ease-in-out 1s; }
+    .star-3 { animation: pulseStar 5.5s infinite ease-in-out 2s; }
+
+    .sublime-sun {
+      transform-origin: 400px 275px;
+      animation: sunBreathe 8s ease-in-out infinite;
+    }
+
+    .cloak {
+      transform-origin: 390px 312px;
+      animation: cloakWind 4s ease-in-out infinite;
+    }
+    .head-hair {
+      transform-origin: 400px 303px;
+      animation: hairWind 4s ease-in-out infinite;
+    }
+    .bird-1 { animation: birdDrift 6s ease-in-out infinite; }
+    .bird-2 { animation: birdDrift 7s ease-in-out infinite 1s; }
+    .bird-3 { animation: birdDrift 8s ease-in-out infinite 2s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mist-1, .mist-2, .mist-3, .star-1, .star-2, .star-3,
+      .sublime-sun, .cloak, .head-hair, .bird-1, .bird-2, .bird-3 {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- 1. CIELO (copre tutto il viewBox 800×600) -->
+  <rect width="800" height="600" fill="url(#skyGrad)"/>
+
+  <!-- 2. STELLE -->
+  <g fill="#ffffff">
+    <circle class="star star-1" cx="150" cy="70"  r="1.5"/>
+    <circle class="star star-2" cx="240" cy="40"  r="2"/>
+    <circle class="star star-3" cx="320" cy="95"  r="1.2"/>
+    <circle class="star star-1" cx="480" cy="50"  r="1.8"/>
+    <circle class="star star-2" cx="590" cy="85"  r="1.5"/>
+    <circle class="star star-3" cx="680" cy="45"  r="2.2"/>
+    <circle class="star star-1" cx="100" cy="130" r="1.2"/>
+    <circle class="star star-2" cx="720" cy="120" r="1.5"/>
+    <circle class="star star-3" cx="60"  cy="90"  r="1"/>
+    <circle class="star star-1" cx="360" cy="30"  r="1"/>
+    <circle class="star star-2" cx="520" cy="110" r="0.9"/>
+    <circle class="star star-3" cx="760" cy="70"  r="1.3"/>
+    <circle class="star star-1" cx="200" cy="120" r="0.8"/>
+    <circle class="star star-2" cx="440" cy="20"  r="1.1"/>
+    <circle class="star star-3" cx="660" cy="140" r="0.9"/>
+    <circle class="star star-1" cx="300" cy="60"  r="0.7"/>
+  </g>
+
+  <!-- 3. BAGLIORE SUBLIME + RAGGI -->
+  <circle class="sublime-sun" cx="400" cy="275" r="260" fill="url(#sublimeGlow)"/>
+  <g opacity="0.18" stroke="#fef3c7" stroke-width="1" fill="none">
+    <line x1="400" y1="275" x2="120" y2="40"/>
+    <line x1="400" y1="275" x2="260" y2="20"/>
+    <line x1="400" y1="275" x2="400" y2="0"/>
+    <line x1="400" y1="275" x2="540" y2="20"/>
+    <line x1="400" y1="275" x2="680" y2="40"/>
+  </g>
+
+  <!-- 4. MONTAGNE LONTANE (prospettiva aerea) -->
+  <polygon points="0,330 130,210 270,300 410,185 560,295 700,200 800,310 800,600 0,600"
+           fill="#1e293b" opacity="0.55"/>
+  <polygon points="0,355 190,245 350,340 510,235 660,330 800,260 800,600 0,600"
+           fill="#0f172a" opacity="0.75"/>
+  <polygon points="0,395 200,300 340,380 500,290 650,370 800,320 800,600 0,600"
+           fill="#090d16" opacity="0.9"/>
+
+  <!-- 5. MARE DI NEBBIA (dietro il viandante) -->
+  <g filter="url(#blurMist)">
+    <ellipse class="mist-1" cx="250" cy="345" rx="320" ry="45" fill="url(#mistGrad)"/>
+    <ellipse class="mist-2" cx="550" cy="360" rx="350" ry="50" fill="url(#mistGrad)"/>
+    <ellipse class="mist-3" cx="400" cy="390" rx="450" ry="55" fill="#e2e8f0" opacity="0.55"/>
+  </g>
+
+  <!-- 6. UCCELLI IN LONTANANZA -->
+  <g fill="none" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round" opacity="0.7">
+    <g transform="translate(560,150)">
+      <path class="bird-1" d="M 0 0 Q 4 -4 8 0 Q 12 -4 16 0"/>
+    </g>
+    <g transform="translate(600,175)">
+      <path class="bird-2" d="M 0 0 Q 3 -3 6 0 Q 9 -3 12 0"/>
+    </g>
+    <g transform="translate(535,185)">
+      <path class="bird-3" d="M 0 0 Q 3 -3 6 0 Q 9 -3 12 0"/>
+    </g>
+  </g>
+
+  <!-- 7. ROCCIA IN PRIMO PIANO (estesa fino a y=600) -->
+  <g id="rock">
+    <polygon points="140,600 220,470 310,395 375,378 430,380 490,418 590,480 660,600"
+             fill="#05070c"/>
+    <!-- Facette con luce radente -->
+    <polygon points="310,395 375,378 400,398 360,470 260,530 220,470"
+             fill="#0a0e18"/>
+    <polygon points="430,380 490,418 520,470 470,530 420,500 410,420"
+             fill="#0a0e18"/>
+    <!-- Rim light sullo spigolo superiore -->
+    <polyline points="310,395 375,378 430,380 490,418"
+              fill="none" stroke="#94a3b8" stroke-width="0.8" opacity="0.45"/>
+  </g>
+
+  <!-- 8. IL VIANDANTE (di spalle, in contemplazione) -->
+  <g id="wanderer">
+    <!-- Bastone -->
+    <line x1="418" y1="315" x2="430" y2="380"
+          stroke="#05070c" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Mantello mosso dal vento (animato via transform) -->
+    <g class="cloak">
+      <path d="M 390 312 Q 372 342 360 374 L 392 376 Z" fill="#05070c"/>
+    </g>
+    <!-- Soprabito -->
+    <path d="M 388 308 Q 400 300 412 308 L 415 352 Q 400 356 385 352 Z" fill="#0a0e18"/>
+    <!-- Gambe -->
+    <line x1="394" y1="350" x2="390" y2="380"
+          stroke="#0a0e18" stroke-width="5" stroke-linecap="round"/>
+    <line x1="406" y1="350" x2="410" y2="378"
+          stroke="#0a0e18" stroke-width="5" stroke-linecap="round"/>
+    <!-- Testa e chioma scompigliata -->
+    <g class="head-hair">
+      <circle cx="400" cy="296" r="8" fill="#05070c"/>
+      <path d="M 392 296 Q 385 290 389 286 Q 397 284 405 288 Q 410 292 408 298 Z"
+            fill="#05070c"/>
+    </g>
+  </g>
+
+  <!-- 9. NEBBIA LEGGERA IN PRIMISSIMO PIANO -->
+  <g filter="url(#blurMistSmall)">
+    <ellipse class="mist-2" cx="400" cy="465" rx="480" ry="45"
+             fill="#cbd5e1" opacity="0.35"/>
+  </g>
+
+  <!-- 10. VIGNETTA FINALE -->
+  <rect width="800" height="600" fill="url(#vignette)" pointer-events="none"/>
+</svg>
