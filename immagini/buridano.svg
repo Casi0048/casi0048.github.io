@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 500"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Paradoxum Asini Buridani</title>
+  <desc id="desc">Illustrazione medievale del paradosso dell'asino di Buridano:
+    un asino affamato e assetato, equidistante tra un mucchio di fieno e un
+    secchio d'acqua, non riesce a scegliere.</desc>
+
+  <defs>
+    <!-- Sfondo pergamena medievale -->
+    <radialGradient id="parchment" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#fdf6e3"/>
+      <stop offset="70%" stop-color="#f3e5c2"/>
+      <stop offset="100%" stop-color="#d8c08d"/>
+    </radialGradient>
+
+    <!-- Ombra morbida -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3"
+                    flood-color="#4a3520" flood-opacity="0.3"/>
+    </filter>
+
+    <style>
+      .title-text {
+        font-family: "Georgia", "Times New Roman", serif;
+        font-weight: bold;
+        fill: #4a2e16;
+        letter-spacing: 2px;
+      }
+      .latin-text {
+        font-family: "Georgia", serif;
+        font-style: italic;
+        fill: #6e4726;
+      }
+
+      /* Testa dell'asino che oscilla indecisa */
+      @keyframes indecision {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(-16deg); }
+        50% { transform: rotate(0deg); }
+        75% { transform: rotate(16deg); }
+      }
+      .donkey-head {
+        transform-box: view-box;
+        transform-origin: 400px 285px;
+        animation: indecision 4s ease-in-out infinite;
+      }
+
+      /* Orecchie */
+      @keyframes earTwitch {
+        0%, 90%, 100% { transform: rotate(0deg); }
+        95% { transform: rotate(-10deg); }
+      }
+      .ear-left {
+        transform-box: view-box;
+        transform-origin: 385px 255px;
+        animation: earTwitch 3s infinite;
+      }
+      .ear-right {
+        transform-box: view-box;
+        transform-origin: 415px 255px;
+        animation: earTwitch 3s infinite;
+        animation-delay: -1.5s;
+      }
+
+      /* Bilancia logica */
+      @keyframes scaleTilt {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(-8deg); }
+        50% { transform: rotate(0deg); }
+        75% { transform: rotate(8deg); }
+      }
+      .logic-beam {
+        transform-box: view-box;
+        transform-origin: 400px 145px;
+        animation: scaleTilt 4s ease-in-out infinite;
+      }
+
+      /* Pulsazione fieno e acqua */
+      @keyframes pulseChoice {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.06); }
+      }
+      .hay-group {
+        transform-box: view-box;
+        transform-origin: 170px 350px;
+        animation: pulseChoice 4s ease-in-out infinite;
+        animation-delay: 1s;
+      }
+      .water-group {
+        transform-box: view-box;
+        transform-origin: 630px 350px;
+        animation: pulseChoice 4s ease-in-out infinite;
+        animation-delay: 3s;
+      }
+
+      /* Fluttuazione simboli logici */
+      @keyframes floatLogic {
+        0%, 100% { transform: translateY(0px); opacity: 0.75; }
+        50% { transform: translateY(-7px); opacity: 1; }
+      }
+      .logic-symbol {
+        animation: floatLogic 3.5s ease-in-out infinite;
+      }
+
+      /* Accessibilità: rispetta reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        .donkey-head, .ear-left, .ear-right, .logic-beam,
+        .hay-group, .water-group, .logic-symbol {
+          animation: none;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Sfondo e Cornice Miniata -->
+  <rect width="800" height="500" fill="url(#parchment)"/>
+  <rect x="16" y="16" width="768" height="468" fill="none"
+        stroke="#8b261d" stroke-width="4" rx="8"/>
+  <rect x="24" y="24" width="752" height="452" fill="none"
+        stroke="#b8860b" stroke-width="1.5" stroke-dasharray="8 4" rx="4"/>
+
+  <!-- Intestazione Medievale -->
+  <text x="400" y="62" text-anchor="middle" font-size="22"
+        class="title-text">PARADOXUM ASINI BURIDANI</text>
+  <text x="400" y="84" text-anchor="middle" font-size="14"
+        class="latin-text">"Inter duo aequalia, voluntas non potest eligere" — Logica Scholastica, XIV sec.</text>
+
+  <!-- Terreno -->
+  <path d="M 50 390 Q 400 375 750 390 L 750 450 L 50 450 Z"
+        fill="#c7b282" opacity="0.6"/>
+  <line x1="70" y1="388" x2="730" y2="388"
+        stroke="#6e4726" stroke-width="2"/>
+
+  <!-- Linee di Equidistanza -->
+  <g stroke="#8b261d" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7">
+    <line x1="170" y1="415" x2="395" y2="415"/>
+    <line x1="405" y1="415" x2="630" y2="415"/>
+    <line x1="170" y1="408" x2="170" y2="422"/>
+    <line x1="400" y1="405" x2="400" y2="425"/>
+    <line x1="630" y1="408" x2="630" y2="422"/>
+  </g>
+  <text x="282" y="433" text-anchor="middle" font-size="13"
+        class="latin-text">d₁ = x</text>
+  <text x="518" y="433" text-anchor="middle" font-size="13"
+        class="latin-text">d₂ = x</text>
+
+  <!-- IL FILOSOFO (Jean Buridan) -->
+  <g transform="translate(65, 110)" filter="url(#shadow)">
+    <path d="M 20 130 L 35 65 L 65 65 L 80 130 Z" fill="#3a2618"/>
+    <path d="M 35 65 L 50 85 L 65 65" fill="#8b261d"/>
+    <circle cx="50" cy="45" r="18" fill="#eec591"/>
+    <path d="M 30 45 C 30 20, 70 20, 70 45 C 70 32, 30 32, 30 45 Z"
+          fill="#3a2618"/>
+    <path d="M 35 50 Q 50 72 65 50 Q 50 58 35 50 Z" fill="#dcdcdc"/>
+    <circle cx="57" cy="43" r="2" fill="#222"/>
+    <path d="M 65 75 L 95 60 L 105 55"
+          stroke="#3a2618" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <circle cx="107" cy="54" r="4" fill="#eec591"/>
+  </g>
+
+  <!-- Simboli Logici Fluttuanti (Quadrato degli Opposti) -->
+  <!-- BUG FIX: il translate è sul wrapper, l'animazione sull'inner group -->
+  <g transform="translate(185, 115)">
+    <g class="logic-symbol">
+      <rect x="0" y="0" width="54" height="54" fill="none"
+            stroke="#8b261d" stroke-width="1.2"/>
+      <line x1="0" y1="0" x2="54" y2="54" stroke="#b8860b" stroke-width="1"/>
+      <line x1="54" y1="0" x2="0" y2="54" stroke="#b8860b" stroke-width="1"/>
+      <text x="-8" y="-3" font-size="11" font-weight="bold" fill="#8b261d">A</text>
+      <text x="56" y="-3" font-size="11" font-weight="bold" fill="#8b261d">E</text>
+      <text x="-8" y="64" font-size="11" font-weight="bold" fill="#8b261d">I</text>
+      <text x="56" y="64" font-size="11" font-weight="bold" fill="#8b261d">O</text>
+    </g>
+  </g>
+
+  <!-- BILANCIA DELLA RAGIONE SOPRA L'ASINO -->
+  <g filter="url(#shadow)">
+    <polygon points="400,130 390,155 410,155" fill="#b8860b"/>
+    <line x1="400" y1="155" x2="400" y2="195" stroke="#6e4726" stroke-width="3"/>
+    <rect x="380" y="195" width="40" height="6" rx="2" fill="#6e4726"/>
+
+    <g class="logic-beam">
+      <line x1="320" y1="145" x2="480" y2="145"
+            stroke="#4a2e16" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="400" cy="145" r="5" fill="#8b261d"/>
+
+      <!-- Piatto sinistro (Fieno) -->
+      <line x1="320" y1="145" x2="310" y2="170" stroke="#6e4726" stroke-width="1.2"/>
+      <line x1="320" y1="145" x2="330" y2="170" stroke="#6e4726" stroke-width="1.2"/>
+      <path d="M 305 170 Q 320 180 335 170 Z" fill="#b8860b"/>
+      <text x="320" y="136" text-anchor="middle" font-size="11"
+            class="latin-text">Fames</text>
+
+      <!-- Piatto destro (Acqua) -->
+      <line x1="480" y1="145" x2="470" y2="170" stroke="#6e4726" stroke-width="1.2"/>
+      <line x1="480" y1="145" x2="490" y2="170" stroke="#6e4726" stroke-width="1.2"/>
+      <path d="M 465 170 Q 480 180 495 170 Z" fill="#b8860b"/>
+      <text x="480" y="136" text-anchor="middle" font-size="11"
+            class="latin-text">Sitis</text>
+    </g>
+  </g>
+
+  <!-- MUCCHIO DI FIENO -->
+  <g class="hay-group" filter="url(#shadow)">
+    <path d="M 110 388 C 115 325, 145 305, 170 305 C 195 305, 225 325, 230 388 Z"
+          fill="#d4a017" stroke="#8b6508" stroke-width="2"/>
+    <path d="M 135 375 L 150 325 M 165 380 L 170 315 M 195 375 L 185 330
+             M 125 355 L 145 340 M 205 355 L 185 345"
+          stroke="#f5d042" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="170" y="292" text-anchor="middle" font-size="14"
+          font-weight="bold" fill="#7a5600">FOENUM</text>
+  </g>
+
+  <!-- SECCHIO D'ACQUA -->
+  <g class="water-group" filter="url(#shadow)">
+    <ellipse cx="630" cy="332" rx="36" ry="10" fill="#3b82f6"/>
+    <path d="M 615 332 Q 630 327 645 332"
+          stroke="#93c5fd" stroke-width="2" fill="none"/>
+    <path d="M 592 332 L 602 388 L 658 388 L 668 332 Z"
+          fill="#7c4a21" stroke="#4a2e16" stroke-width="2"/>
+    <ellipse cx="630" cy="332" rx="38" ry="11" fill="none"
+             stroke="#4a2e16" stroke-width="3"/>
+    <path d="M 595 348 Q 630 356 665 348"
+          fill="none" stroke="#333" stroke-width="3"/>
+    <path d="M 599 370 Q 630 378 661 370"
+          fill="none" stroke="#333" stroke-width="3"/>
+    <text x="630" y="308" text-anchor="middle" font-size="14"
+          font-weight="bold" fill="#1e40af">AQUA</text>
+  </g>
+
+  <!-- L'ASINO DI BURIDANO -->
+  <g filter="url(#shadow)">
+    <!-- Coda -->
+    <path d="M 355 315 Q 335 330 340 355"
+          stroke="#5c534e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M 340 355 L 335 368 M 340 355 L 344 368"
+          stroke="#2b2623" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Zampe posteriori -->
+    <rect x="362" y="335" width="11" height="53" rx="4" fill="#6b625c"/>
+    <rect x="377" y="335" width="11" height="53" rx="4" fill="#574f4a"/>
+
+    <!-- Zampe anteriori -->
+    <rect x="415" y="335" width="11" height="53" rx="4" fill="#574f4a"/>
+    <rect x="430" y="335" width="11" height="53" rx="4" fill="#6b625c"/>
+
+    <!-- Zoccoli -->
+    <rect x="362" y="382" width="11" height="6" fill="#222"/>
+    <rect x="377" y="382" width="11" height="6" fill="#222"/>
+    <rect x="415" y="382" width="11" height="6" fill="#222"/>
+    <rect x="430" y="382" width="11" height="6" fill="#222"/>
+
+    <!-- Corpo -->
+    <ellipse cx="400" cy="318" rx="46" ry="26"
+             fill="#7d746d" stroke="#4a433e" stroke-width="2"/>
+    <path d="M 368 334 Q 400 346 432 334"
+          fill="none" stroke="#b5aba4" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Collo e Testa Animata -->
+    <g class="donkey-head">
+      <!-- Collo -->
+      <path d="M 386 305 L 390 265 L 410 265 L 414 305 Z" fill="#7d746d"/>
+
+      <!-- Orecchio sinistro -->
+      <g class="ear-left">
+        <ellipse cx="386" cy="232" rx="6" ry="24"
+                 transform="rotate(-15 386 232)"
+                 fill="#7d746d" stroke="#4a433e" stroke-width="1.5"/>
+        <ellipse cx="386" cy="234" rx="2.5" ry="16"
+                 transform="rotate(-15 386 234)" fill="#c49a9a"/>
+      </g>
+
+      <!-- Orecchio destro -->
+      <g class="ear-right">
+        <ellipse cx="414" cy="232" rx="6" ry="24"
+                 transform="rotate(15 414 232)"
+                 fill="#7d746d" stroke="#4a433e" stroke-width="1.5"/>
+        <ellipse cx="414" cy="234" rx="2.5" ry="16"
+                 transform="rotate(15 414 234)" fill="#c49a9a"/>
+      </g>
+
+      <!-- Testa -->
+      <ellipse cx="400" cy="242" rx="22" ry="28"
+               fill="#7d746d" stroke="#4a433e" stroke-width="2"/>
+      <!-- Ciuffo sulla fronte -->
+      <path d="M 392 220 Q 396 210 400 216 Q 404 210 408 220"
+            fill="none" stroke="#4a433e" stroke-width="3" stroke-linecap="round"/>
+      <!-- Muso -->
+      <ellipse cx="400" cy="265" rx="14" ry="10"
+               fill="#c4a58e" stroke="#4a433e" stroke-width="1.5"/>
+      <!-- Narici -->
+      <ellipse cx="395" cy="266" rx="2" ry="3" fill="#3a2618"/>
+      <ellipse cx="405" cy="266" rx="2" ry="3" fill="#3a2618"/>
+      <!-- Bocca -->
+      <path d="M 393 272 Q 400 277 407 272"
+            stroke="#3a2618" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Occhi -->
+      <ellipse cx="389" cy="237" rx="4.5" ry="5.5" fill="#fff"/>
+      <circle cx="390" cy="238" r="2.5" fill="#222"/>
+      <circle cx="391" cy="237" r="0.8" fill="#fff"/>
+      <ellipse cx="411" cy="237" rx="4.5" ry="5.5" fill="#fff"/>
+      <circle cx="410" cy="238" r="2.5" fill="#222"/>
+      <circle cx="409" cy="237" r="0.8" fill="#fff"/>
+    </g>
+  </g>
+</svg>
